@@ -111,10 +111,12 @@ class Blender:
                 json.dump({'stage': entry['stage'], **entry['split']}, f)
             staging_file = os.path.join(self.work, 'split', slug + '-staging.json')
             self.run('split.py', src, body, piece, rule, staging_file)
-            if entry['split'].get('chains'):  # the body staged as the original was (the piece may have reached past it)
+            # The body staged as the original was, where the piece may have reached past it, or it's one figure or
+            #  thing of several the original has (as big as it was there). One that only drops is staged by its own
+            #  box, as without a split (split.py holds that box where it was: the stance's joints were fitted to it).
+            if entry['split'].get('chains') or 'keep' in entry['split']:
                 staging = json.load(open(staging_file, encoding='utf-8'))
-            else:  # it only drops: no piece (nor a stale one from an earlier build), and the body staged by its own box,
-                #  as without a split (split.py holds that box where it was: the stance's joints were fitted to it)
+            if not entry['split'].get('chains'):  # no piece (nor a stale one from an earlier build)
                 piece = None
             src = body
         cut = self.cut(src, os.path.join(self.work, 'cut', slug), entry['cut'])

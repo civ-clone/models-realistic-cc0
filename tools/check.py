@@ -96,7 +96,7 @@ TOP = {'set', 'date', 'scale', 'generated', 'sources', 'models', 'extras'}
 SOURCE = {'work', 'author', 'url', 'licence', 'note', 'ai', 'generated', 'made', 'prompt', 'file', 'sha256'}
 MODEL = {'units', 'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'scale', 'budget', 'made'}
 EXTRA = {'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'made'}
-SPLIT = {'chains', 'drop', 'depth', 'mirror'}
+SPLIT = {'chains', 'drop', 'keep', 'depth', 'mirror'}
 CUT = {'mode', 'tris', 'texture', 'depth', 'solidify', 'close'}
 STAGE = {'measure', 'size', 'turn', 'mirror', 'draught', 'pose', 'keep'}
 PROP = {'mode', 'source', 'options', 'cut'}
@@ -197,7 +197,8 @@ def finite_vec(value, n):
 
 def check_split(where, split):
     """A split rule, as blender/split.py reads it: chains of at least two stations [place, across, deep, gap] (the
-    piece's, and what to `drop`; a rule may only drop, with no chains)."""
+    piece's, and what to `drop`; a rule may only drop, with no chains), and the box of the original's pieces it keeps
+    (`keep`)."""
     if not keys_ok(where, split, SPLIT):
         return
     chains = split.get('chains', [])
@@ -208,8 +209,12 @@ def check_split(where, split):
     if not (isinstance(drop, list) and all(isinstance(c, list) and len(c) >= 2 for c in drop)):
         problem(f'{where}: drop should be a list of chains, each of two or more stations')
         return
-    if not chains and not drop:
-        problem(f'{where}: should have chains (a piece to split off), or drop, or both')
+    keep = split.get('keep')
+    if 'keep' in split and not (isinstance(keep, dict) and keep and set(keep) <= {'x', 'y', 'z'} and all(
+            span(r, -math.inf, math.inf) and r[0] <= r[1] for r in keep.values())):
+        problem(f'{where}.keep: should be a box, with ranges of x, y or z, low to high')
+    if not chains and not drop and 'keep' not in split:
+        problem(f'{where}: should have chains (a piece to split off), drop or keep, or several')
         return
     depth = split.get('depth', [0, 0, 1])
     if 'depth' in split and not (finite_vec(depth, 3) and any(depth)):
