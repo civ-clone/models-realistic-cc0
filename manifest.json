@@ -434,7 +434,7 @@
    "made": "generated; rewrapped; the owner's colour on the surcoat, caparison and shield; posed, on his horse, his sword held whole",
    "rigged": {
     "file": "models/rigged/crusader.glb",
-    "sha256": "2faec2cec22d2d8dd1ca5f71cee9ed4dd8013a4d6817f298591952857ebd6596",
+    "sha256": "006a52057bf4f13ac621e17a7545baad1ff927159a6a39fa897fce8e99dba4dd",
     "clips": {
      "idle": "idle",
      "move": "move",

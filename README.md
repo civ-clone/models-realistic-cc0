@@ -148,11 +148,13 @@ map draws each type from one set.
   60°), and his lance comes to lie along his side, pointing forward, clear of the ground.
 
   The Crusaders are rigged as the Knights are, their caparisons held and draped the same way (their hems higher, at
-  about 0.45 m, and the horses' knees and hocks with them), and their horses idle, trot and fall as the Knights' do. In
-  `fight` (1.5 s) he raises his sword back over his right shoulder, his chest turned to his right, and cuts down and
-  forward at his right front, turning to his left: the blow lands at 0.55 s (`strike`). He follows through down past his
-  horse's right shoulder, comes up to a guard, its point up and ahead (1.0 s), and back. The blade stays at least 24 cm
-  from his horse and from his own head. In `die` his sword comes to lie along his side, as the Knights' lance does.
+  about 0.45 m, and the horses' knees and hocks with them), and their horses idle, trot and fall as the Knights' do (the
+  trot's keys scaled to their longer cannons). In `fight` (1.5 s) he raises his sword back over his right shoulder, his
+  chest turned to his right, and cuts down and forward at his right front, turning to his left: the blow lands at 0.55 s
+  (`strike`). He follows through down and forward past his horse's right shoulder (0.72 s), brings it back up out to his
+  right, clear of its head (1.0 s), to a guard, its point up and ahead (1.25 s), and back. The blade stays at least 31
+  cm from his horse and 25 cm from his own head. In `die` his sword comes to lie along his side, as the Knights' lance
+  does.
 
   A figure is rigged by `tools/blender/rig.py`, as its `rig` in `roster.json` says. Each point keeps the four biggest of
   the weights it was posed with (a leg's fading out above the hip, so a step doesn't drag the chest). Each clip is made
