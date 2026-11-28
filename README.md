@@ -62,15 +62,17 @@ map draws each type from one set.
   it stands in the file, the way each bone should point, any pieces that move whole (the Partisan's molotov, the rifles
   and muskets in their hands, the Warriors' club and shield, the Engineers' drawing, the Cavalry's sabre, the Dragoons'
   carbine, the Knights' lance, with the fist round it, the riders' reins, with their horses' necks, and the Knights'
-  caparison, with the horse's back), and how a hand's fingers curl, where it's made open
+  caparison, with the horse's back). A box or line held whole may instead give its bone a `share` of its points'
+  weights, so boxes nested within each other ease a piece from one bone to another: the Knights' caparison's left
+  skirts, below the horse's belly, are eased from its back at their corners to its left legs' `lower` bones, hinged
+  there, so they can drape when it falls. The stance also says how a hand's fingers curl, where it's made open
   (`fingers`: the Cavalry's right hand, round his sabre's grip, and the Dragoons', round his carbine's stock;
-  models-realistic-by's Fanatics' too). The Riflemen's rifle was
-  split off the back it was generated slung across (`split`); the Marines' and the Alpine Troops' rifles and the
-  Musketmen's musket (the Dragoons' carbine too) were generated apart from them. The Explorer's coil of rope, which
-  the cut to 2,000 triangles drew as jagged slivers, was dropped before the cut (a `split` that only drops), as was the
-  foot of the Knights' lance. Blender
-  weights each point to the bones near it, and the file's points and normals are moved; nothing else in it changes but
-  a mark on the mesh (`extras.posed`).
+  models-realistic-by's Fanatics' too). The Riflemen's rifle was split off the back it was generated slung across
+  (`split`); the Marines' and the Alpine Troops' rifles and the Musketmen's musket (the Dragoons' carbine too) were
+  generated apart from them. The Explorer's coil of rope, which the cut to 2,000 triangles drew as jagged slivers, was
+  dropped before the cut (a `split` that only drops), as was the foot of the Knights' lance. Blender weights each point
+  to the bones near it, and the file's points and normals are moved; nothing else in it changes but a mark on the mesh
+  (`extras.posed`).
 - **Rigged and animated:** the Partisans, Riflemen, Marines, Musketmen, Alpine Troops, Explorer, Spy, Warriors,
   Engineers, Cavalry, Dragoons and Knights, so far.
   Each `models/rigged/<model>.glb` is the model as it stands, bound to the skeleton it was posed with, with its clips.
@@ -132,16 +134,18 @@ map draws each type from one set.
   bullet (`"kind": "bullet"`), leaving from his carbine's `muzzle`: the tip of its bayonet, as the Musketmen's is.
 
   The Knights are rigged as the Cavalry are, but for the caparison. Weighted by the bones near it, it tore into strips
-  between the legs as they moved, so it's held whole with the horse's back, with everything under it above its hem,
-  and the horse's knees and hocks are put at the hem, where the legs come out from under it: only the legs below it
-  move. In `idle` (3 s) the horse lowers and raises its head and swishes its tail as he looks about, as the Cavalry's
-  does. In `move` it trots (1 s), its lower legs in diagonal pairs half a stride apart, each swinging forward to land,
-  under him, back as it pushes off, and lifted, folded back, as it swings through, its tail swishing a little. In
-  `fight` (1.5 s) he lowers his lance from upright and couches it under his right arm, leaning into it, its point ahead
-  and a little down, about 6° to the right of straight ahead, past his horse's head on its right (clear of it by about
-  17 cm, and of its neck by 14 cm), and drives it forward: the blow lands at 0.55 s (`strike`). He holds it there, then raises it upright again. In
-  `die` the horse goes over as the Cavalry's does, its legs moving only below the hem, and his lance comes to lie along
-  his side, pointing forward, clear of the ground.
+  between the legs as they moved, so it's held whole with the horse's back, with everything under it above its hem, and
+  the horse's knees and hocks are put at the hem, where the legs come out from under it: only the legs below it move. In
+  `idle` (3 s) the horse lowers and raises its head and swishes its tail as he looks about, as the Cavalry's does. In
+  `move` it trots (1 s), its lower legs in diagonal pairs half a stride apart. On the ground each reaches as far below
+  its knee or hock as the others, so the horse doesn't rise or fall; off it, each hoof is folded back until its cannon
+  is far enough forward to unfold it clear of the ground. In `fight` (1.5 s) he lowers his lance from upright and
+  couches it under his right arm, leaning into it, its point ahead and a little down, about 6° to the right of straight
+  ahead, past his horse's head on its right (clear of it by about 16 cm, and of the reins on its neck by about 12 cm),
+  and drives it forward: the blow lands at 0.55 s (`strike`). He holds it there, then raises it upright again. In `die`
+  the horse goes over as the Cavalry's does, its legs moving only below the hem. As it lands, its left skirts, on top,
+  fold down from its belly over its legs, which go with them (the left legs' `lower` bones, hinged at the belly, turned
+  60°), and his lance comes to lie along his side, pointing forward, clear of the ground.
 
   A figure is rigged by `tools/blender/rig.py`, as its `rig` in `roster.json` says. Each point keeps the four biggest of
   the weights it was posed with (a leg's fading out above the hip, so a step doesn't drag the chest). Each clip is made

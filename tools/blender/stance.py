@@ -24,7 +24,11 @@ The rule gives the figure's skeleton as it stands in the file, and how to pose i
 - `whole`: boxes (metres, as `owner`'s), lines (`line`, two places, and a `radius`: the points within the radius of
   the line between them) or parts (`part`, a primitive, counted through the mesh's primitives as the file has them,
   after owner.py has added its own), each with a `bone`: their points (of a part, those its faces use) move with that
-  bone alone, for things that must stay rigid, such as a slung rifle or a held torch.
+  bone alone, for things that must stay rigid, such as a slung rifle or a held torch. A box or a line may instead
+  give its bone a `share` of its points' weights (over 0, under 1), the rest as they were (the bone heat's, or an
+  earlier entry's; a point with none, which the bone heat didn't reach, goes to the bone alone): boxes nested within
+  each other, each taking a share, ease a piece from one bone to another, as a caparison's skirt that folds from where
+  it hangs. A part is always held by its bone alone.
 - `fingers`: for a hand (`L`, `R`), its fingers curled, as a figure made with its hands open can't hold a prop or let
   a hand hang naturally: `palm`, the way the palm faces as the figure stands in the file; `knuckles`, where the
   fingers start, a share of the way from the wrist to the fingertips; and how they curl, round an axis across the hand
@@ -266,8 +270,12 @@ def main():
             inside = in_box(welded, b)
         if not inside.any():
             fail(f'whole: {b!r} holds no points')
-        w[inside] = 0
-        w[inside, names.index(b['bone'])] = 1
+        if 'share' in b:  # that share of its bone, the rest as they were
+            w[inside] *= 1 - b['share']
+            w[inside, names.index(b['bone'])] += b['share']
+        else:
+            w[inside] = 0
+            w[inside, names.index(b['bone'])] = 1
         held |= inside
     if held.any():
         # Round each rigid piece, the weights eased from its bone to the bone heat's over a few rings of points (no
