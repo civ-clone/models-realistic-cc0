@@ -133,13 +133,17 @@ def read_rule(rule):
         if ok and 'part' in b:
             ok = set(b) == {'bone', 'part'} and isinstance(b['part'], int) and not isinstance(b['part'], bool)
         elif ok and 'line' in b:
-            ok = (set(b) == {'bone', 'line', 'radius'} and isinstance(b['line'], list) and len(b['line']) == 2 and
-                  all(finite(e, 3) for e in b['line']) and finite([b['radius']]) and b['radius'] > 0)
+            ok = (set(b) - {'share'} == {'bone', 'line', 'radius'} and isinstance(b['line'], list) and
+                  len(b['line']) == 2 and all(finite(e, 3) for e in b['line']) and finite([b['radius']]) and
+                  b['radius'] > 0)
         elif ok:
-            ok = len(b) > 1 and set(b) <= {'bone', 'x', 'y', 'z'} and all(
+            ok = len(set(b) - {'share'}) > 1 and set(b) <= {'bone', 'x', 'y', 'z', 'share'} and all(
                 finite(b[k], 2) and b[k][0] <= b[k][1] for k in 'xyz' if k in b)
+        if ok and 'share' in b:
+            ok = finite([b['share']]) and 0 < b['share'] < 1
         if not ok:
-            fail(f'whole: {b!r} should be a bone with a part, a line and radius, or a box of x, y or z ranges'
+            fail(f'whole: {b!r} should be a bone with a part, a line and radius, or a box of x, y or z ranges (a line or'
+                 ' box may give the bone a share of its weights, over 0 and under 1)'
                  + (f' (not the figure\'s: {b["bone"]})' if isinstance(b, dict) and isinstance(b.get('bone'), str)
                     and b['bone'] not in shape[1] else ''))
     return J, skeleton

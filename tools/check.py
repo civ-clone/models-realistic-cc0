@@ -336,15 +336,17 @@ def check_stance(where, rule):
     if not isinstance(whole_, list) or not all(
             isinstance(b, dict) and b.get('bone') in bones and (
                 (set(b) == {'bone', 'part'} and whole(b['part'], -1)) or
-                (set(b) == {'bone', 'line', 'radius'} and isinstance(b['line'], list) and len(b['line']) == 2 and all(
+                (set(b) - {'share'} == {'bone', 'line', 'radius'} and isinstance(b['line'], list) and
+                 len(b['line']) == 2 and all(
                     isinstance(e, list) and len(e) == 3 and all(number(v) for v in e) for e in b['line'])
                  and number(b['radius'], 0)) or
-                (len(b) > 1 and set(b) <= {'bone', 'x', 'y', 'z'} and all(
-                    span(b[k], -math.inf, math.inf) and b[k][0] <= b[k][1] for k in 'xyz' if k in b)))
+                (len(set(b) - {'share'}) > 1 and set(b) <= {'bone', 'x', 'y', 'z', 'share'} and all(
+                    span(b[k], -math.inf, math.inf) and b[k][0] <= b[k][1] for k in 'xyz' if k in b))) and
+            ('share' not in b or (number(b['share'], 0) and b['share'] < 1))
             for b in whole_):
         named = {b['bone']: 1 for b in whole_ if isinstance(b, dict) and isinstance(b.get('bone'), str)} if isinstance(whole_, list) else {}
         problem(f'{where}: whole should be a list, each a bone with a part, a line and radius, or a box of x, y or z ranges'
-                f'{strangers(named, bones)}')
+                f' (a line or box may give the bone a share of its weights, over 0 and under 1){strangers(named, bones)}')
     fingers = rule.get('fingers', {})
     if not isinstance(fingers, dict) or set(fingers) - {'L', 'R'} or not all(
             isinstance(f, dict) and FINGERS <= set(f) <= FINGERS | {'together', 'grip'} and direction(f['palm']) and
