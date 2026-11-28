@@ -50,31 +50,31 @@ map draws each type from one set.
   the reins, the saddle and his left fist, so it couldn't leave them. Meshy stretched out his left arm instead, so he's
   mirrored (`stage.mirror`), which leaves his empty scabbard on his right hip. His own sabre's hilt is dropped, and he
   holds Poly Haven's sabre in his right hand at the carry, upright, its back by his right shoulder, his hand on his
-  thigh. The dragoon was generated again too, his horse standing (the Meshy community model I had galloped, its
-  forelegs tucked up) and both his arms held straight out, clear of the reins and saddle; they're brought down to his
-  sides, his left hand forward by the reins and his right fist round the small of his carbine's stock, at the advance:
-  its butt on his right thigh, upright, leaning a little forward and out. His carbine is the Musketmen's musket, its
-  bayonet fixed, scaled down whole to 1.15 m (so it's slimmer too); his sabre stays sheathed at his left hip. The
-  knight holds his lance upright in his right fist, as he was made; its foot, which lay on his horse's shoulder, is
-  dropped, so it ends in the air below his fist.
+  thigh. The dragoon was generated again too, his horse standing (the Meshy community model I had galloped, its forelegs
+  tucked up) and both his arms held straight out, clear of the reins and saddle; they're brought down to his sides, his
+  left hand forward by the reins and his right fist round the small of his carbine's stock, at the advance: its butt on
+  his right thigh, upright, leaning a little forward and out. His carbine is the Musketmen's musket, its bayonet fixed,
+  scaled down whole to 1.15 m (so it's slimmer too); his sabre stays sheathed at his left hip. The knight holds his
+  lance upright in his right fist, as he was made; its foot, which lay on his horse's shoulder, is dropped, so it ends
+  in the air below his fist. The crusader holds his sword in his right fist as he was made, its point up and forward.
 
   A figure is posed by `tools/blender/stance.py`, as its `stance` in `roster.json` says: a skeleton fitted to it where
   it stands in the file, the way each bone should point, any pieces that move whole (the Partisan's molotov, the rifles
   and muskets in their hands, the Warriors' club and shield, the Engineers' drawing, the Cavalry's sabre, the Dragoons'
-  carbine, the Knights' lance, with the fist round it, the riders' reins, with their horses' necks, and the Knights'
-  caparison, with the horse's back). A box or line held whole may instead give its bone a `share` of its points'
-  weights, so boxes nested within each other ease a piece from one bone to another: the Knights' caparison's left
-  skirts, below the horse's belly, are eased from its back at their corners to its left legs' `lower` bones, hinged
-  there, so they can drape when it falls. The stance also says how a hand's fingers curl, where it's made open
-  (`fingers`: the Cavalry's right hand, round his sabre's grip, and the Dragoons', round his carbine's stock;
-  models-realistic-by's Fanatics' too). The Riflemen's rifle was split off the back it was generated slung across
-  (`split`); the Marines' and the Alpine Troops' rifles and the Musketmen's musket (the Dragoons' carbine too) were
-  generated apart from them. The Explorer's coil of rope, which the cut to 2,000 triangles drew as jagged slivers, was
-  dropped before the cut (a `split` that only drops), as was the foot of the Knights' lance. Blender weights each point
-  to the bones near it, and the file's points and normals are moved; nothing else in it changes but a mark on the mesh
-  (`extras.posed`).
+  carbine, the Knights' lance and the Crusaders' sword, each with the fist round it, the riders' reins, with their
+  horses' necks, and the Knights' and Crusaders' caparisons, with the horse's back). A box or line held whole may
+  instead give its bone a `share` of its points' weights, so boxes nested within each other ease a piece from one bone
+  to another: the Knights' and Crusaders' caparisons' left skirts, below the horse's belly, are eased from its back at
+  their corners to its left legs' `lower` bones, hinged there, so they can drape when it falls. The stance also says how
+  a hand's fingers curl, where it's made open (`fingers`: the Cavalry's right hand, round his sabre's grip, and the
+  Dragoons', round his carbine's stock; models-realistic-by's Fanatics' too). The Riflemen's rifle was split off the
+  back it was generated slung across (`split`); the Marines' and the Alpine Troops' rifles and the Musketmen's musket
+  (the Dragoons' carbine too) were generated apart from them. The Explorer's coil of rope, which the cut to 2,000
+  triangles drew as jagged slivers, was dropped before the cut (a `split` that only drops), as was the foot of the
+  Knights' lance. Blender weights each point to the bones near it, and the file's points and normals are moved; nothing
+  else in it changes but a mark on the mesh (`extras.posed`).
 - **Rigged and animated:** the Partisans, Riflemen, Marines, Musketmen, Alpine Troops, Explorer, Spy, Warriors,
-  Engineers, Cavalry, Dragoons and Knights, so far.
+  Engineers, Cavalry, Dragoons, Knights and Crusaders, so far.
   Each `models/rigged/<model>.glb` is the model as it stands, bound to the skeleton it was posed with, with its clips.
   The Partisans': `idle` (3 s, breathing, looking about and shifting his weight) and `move` (a 1 s stride in place),
   which loop, and `fight` (1.5 s: he steps into the throw and the molotov leaves his hand at 0.5 s, back in it by the
@@ -147,6 +147,13 @@ map draws each type from one set.
   fold down from its belly over its legs, which go with them (the left legs' `lower` bones, hinged at the belly, turned
   60°), and his lance comes to lie along his side, pointing forward, clear of the ground.
 
+  The Crusaders are rigged as the Knights are, their caparisons held and draped the same way (their hems higher, at
+  about 0.45 m, and the horses' knees and hocks with them), and their horses idle, trot and fall as the Knights' do. In
+  `fight` (1.5 s) he raises his sword back over his right shoulder, his chest turned to his right, and cuts down and
+  forward at his right front, turning to his left: the blow lands at 0.55 s (`strike`). He follows through down past his
+  horse's right shoulder, comes up to a guard, its point up and ahead (1.0 s), and back. The blade stays at least 24 cm
+  from his horse and from his own head. In `die` his sword comes to lie along his side, as the Knights' lance does.
+
   A figure is rigged by `tools/blender/rig.py`, as its `rig` in `roster.json` says. Each point keeps the four biggest of
   the weights it was posed with (a leg's fading out above the hip, so a step doesn't drag the chest). Each clip is made
   from key poses, in the stance's terms (which way each bone points, and how it's twisted), with the whole figure turned
@@ -175,8 +182,8 @@ map draws each type from one set.
     what was done to it;
   - a rigged model's rigged file, its SHA-256, its clips by role, and its shots by clip: when each leaves, the joint
     or node it leaves from, and what flies, where the roster says (`kind`; a bottle without one); and, for a fight
-    with no shots, when its blow lands (`strikes`, by clip: the Warriors', the Cavalry's and the
-    Knights') (`rigged`);
+    with no shots, when its blow lands (`strikes`, by clip: the Warriors', the Cavalry's, the
+    Knights' and the Crusaders') (`rigged`);
   - which unit types each model draws (`names.unit`, by the engine's names for them).
 - **`roster.json`:** what's built, and how:
   - each source: its page, author and licence, where its file came from and that file's SHA-256, and, for the ones I
