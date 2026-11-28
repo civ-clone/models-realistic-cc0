@@ -152,8 +152,8 @@ map draws each type from one set.
   trot's keys scaled to their longer cannons). In `fight` (1.5 s) he raises his sword back over his right shoulder, his
   chest turned to his right, and cuts down and forward at his right front, turning to his left: the blow lands at 0.55 s
   (`strike`). He follows through down and forward past his horse's right shoulder (0.72 s), brings it back up out to his
-  right, clear of its head (1.0 s), to a guard, its point up and ahead (1.25 s), and back. The blade stays at least 31
-  cm from his horse and 25 cm from his own head. In `die` his sword comes to lie along his side, as the Knights' lance
+  right, clear of its head (1.0 s), to a guard, its point up and ahead (1.25 s), and back. The blade stays about 30
+  cm or more from his horse and its caparison, and 25 cm from his own head. In `die` his sword comes to lie along his side, as the Knights' lance
   does.
 
   A figure is rigged by `tools/blender/rig.py`, as its `rig` in `roster.json` says. Each point keeps the four biggest of
