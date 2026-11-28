@@ -415,7 +415,7 @@
   "crusader": {
    "file": "models/crusader.glb",
    "scale": 0.087866,
-   "sha256": "2a7ceb12ae4e710812391e713ed7c6bd4c037a066ff0c0eab968e6eb36813717",
+   "sha256": "db5ce64700fd6767dbb162df99413039639b33358d7965e30f9965cba99cc849",
    "extent": {
     "across": [
      -0.491,
@@ -431,7 +431,20 @@
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "generated; rewrapped; the owner's colour on the surcoat, caparison and shield"
+   "made": "generated; rewrapped; the owner's colour on the surcoat, caparison and shield; posed, on his horse, his sword held whole",
+   "rigged": {
+    "file": "models/rigged/crusader.glb",
+    "sha256": "006a52057bf4f13ac621e17a7545baad1ff927159a6a39fa897fce8e99dba4dd",
+    "clips": {
+     "idle": "idle",
+     "move": "move",
+     "die": "die",
+     "fight": "fight"
+    },
+    "strikes": {
+     "fight": 0.55
+    }
+   }
   },
   "musketman": {
    "file": "models/musketman.glb",
