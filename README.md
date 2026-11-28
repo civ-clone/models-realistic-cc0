@@ -139,7 +139,7 @@ map draws each type from one set.
   `idle` (3 s) the horse lowers and raises its head and swishes its tail as he looks about, as the Cavalry's does. In
   `move` it trots (1 s), its lower legs in diagonal pairs half a stride apart. On the ground each reaches as far below
   its knee or hock as the others, so the horse doesn't rise or fall; off it, each hoof is folded back until its cannon
-  is far enough forward to unfold it clear of the ground. In `fight` (1.5 s) he lowers his lance from upright and
+  is far enough forward to unfold it as it comes down to land. In `fight` (1.5 s) he lowers his lance from upright and
   couches it under his right arm, leaning into it, its point ahead and a little down, about 6° to the right of straight
   ahead, past his horse's head on its right (clear of it by about 16 cm, and of the reins on its neck by about 12 cm),
   and drives it forward: the blow lands at 0.55 s (`strike`). He holds it there, then raises it upright again. In `die`

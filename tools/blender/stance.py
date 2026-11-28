@@ -28,7 +28,10 @@ The rule gives the figure's skeleton as it stands in the file, and how to pose i
   give its bone a `share` of its points' weights (over 0, under 1), the rest as they were (the bone heat's, or an
   earlier entry's; a point with none, which the bone heat didn't reach, goes to the bone alone): boxes nested within
   each other, each taking a share, ease a piece from one bone to another, as a caparison's skirt that folds from where
-  it hangs. A part is always held by its bone alone.
+  it hangs. Shares compound: a point in boxes with shares s1, s2, ... of one bone keeps (1 - s1)(1 - s2)... of the
+  weights it had and gives the rest to that bone, so n boxes that step evenly from none of it to all of it take 1/n,
+  1/(n - 1), ..., 1/2, and the last no share (all of it). A part can't take a share (though an entry after it that
+  takes in its points still weights them as it says, as without one).
 - `fingers`: for a hand (`L`, `R`), its fingers curled, as a figure made with its hands open can't hold a prop or let
   a hand hang naturally: `palm`, the way the palm faces as the figure stands in the file; `knuckles`, where the
   fingers start, a share of the way from the wrist to the fingertips; and how they curl, round an axis across the hand
