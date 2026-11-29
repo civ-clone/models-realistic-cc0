@@ -81,7 +81,7 @@
    "made": "generated; the man, the woman and the boy taken from the three, the cart cut free of the old Settlers and its wheel split off; rewrapped; the owner's colour on the cart's load; posed, the man with a shovel to dig; joined, the wheel rounded and put on both sides",
    "rigged": {
     "file": "models/rigged/settlers.glb",
-    "sha256": "14d08928a1d532067d8a16f3966d6bcfc007954220073919fa1941ab9e7087ea",
+    "sha256": "9c5e047d342c6f87b278ba01ced005ceaa4bbe5cae64c780e4551c4761e3dd37",
     "clips": {
      "idle": "idle",
      "move": "move",

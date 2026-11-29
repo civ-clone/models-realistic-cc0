@@ -163,14 +163,14 @@ map draws each type from one set.
   The Settlers are a group (`members` and `place` in `roster.json`, joined by `tools/blender/join.py`): a man, a woman
   and a boy, generated standing apart, each taken from the three by a split that keeps only the pieces in a box
   (`keep`), so they keep the sizes they had together (the man 1.80 m, the woman 1.69 m, the boy 1.50 m); and the
-  handcart from the old Settlers model, cut free of the people who held it (the man's fists and the boy's hand
-  dropped), its wheels cut off at the axle's ends. One wheel turns on the cart, mirrored for the other side, rounded
-  about its hub: Meshy made it a little oval and the cut left its rim jagged, so each of its points is moved out or in
-  to make its outline a circle (`round`), and it never sinks into the ground as it turns, though its rim's straight
-  edges lift it up to 4.5 cm between their corners. Each person is posed and rigged as a figure of their own, and the
-  rigged file keeps each one's skin, their joints prefixed with their name (`woman_`, `boy_`) but the man's, with the
-  cart and its wheels on nodes of their own. The man holds the shafts at his sides, and the cart tips about its axle,
-  frame by frame, to keep them in his hands (`follow`). Their clips:
+  handcart from the old Settlers model, cut free of the people who held it (the man's fists and the boy's hand dropped),
+  its wheels cut off at the axle's ends. One wheel turns on the cart, mirrored for the other side, rounded about its
+  hub: Meshy made it a little oval and the cut left its rim jagged, so each of its points is moved out or in to put its
+  outline's corners on a circle (`round`): it never sinks into the ground as it turns, though its rim's longest straight
+  edge lifts it up to 5 cm between its corners. Each person is posed and rigged as a figure of their own, and the rigged
+  file keeps each one's skin, their joints prefixed with their name (`woman_`, `boy_`) but the man's, with the cart and
+  its wheels on nodes of their own. The man holds the shafts at his sides, and the cart tips about its axle, frame by
+  frame, to keep them in his hands (`follow`). Their clips:
   - `idle` (3 s): the Partisans' weight-shift, the man's hands staying on the shafts.
   - `move` (1 s, a stride; the map plays half of it for each square walked): the man leans into the pull and the
     wheels turn once. The woman's skirt is held whole by her hips, her knees at its hem, so only her boots step beneath
@@ -178,8 +178,8 @@ map draws each type from one set.
   - `work` (2 s, while they build): the man digs with a shovel (a Meshy community model, CC0, shown only in this clip:
     a prop's `only`), setting it in, levering, lifting and tossing the earth to his right; the woman stoops to sow;
     the boy crouches to plant and tosses a stone aside; and the cart rests on its front.
-  - `settle` (1.5 s, held at its end): the man lets go and the cart tips onto its front; they look about, and the boy
-    points ahead.
+  - `settle` (1.5 s, held at its end): the man lets go and, as the cart tips onto its front, steps forward clear of
+    it; they look about, and the boy points ahead.
   - `die` (1.5 s): the man falls forward on his face, clear of the cart, the woman topples over backwards, stiffly,
     and the boy falls back as the Partisans do, his arm flung out away from the cart; the cart tips onto its front.
 
