@@ -88,12 +88,13 @@ UNITS = {
     'Partisan', 'Pikeman', 'Spy', 'StealthBomber', 'StealthFighter',
 }
 # The specials civ.one's 3D map draws (web-renderer's models-builtin/specials.ts), by the engine's names for them. A
-#  set names one as a feature (`Horse`) or as that feature on a terrain of its own (`Tundra:Game`), letters only.
+#  set names one as a feature (`Horse`) or as that feature on a terrain of its own (`Tundra:Game`, the terrain's name
+#  capitalised, as the engine's are), letters only.
 SPECIALS = {
     'Coal', 'Gold', 'Gems', 'Iron', 'Wheat', 'Spice', 'Wine', 'Silk', 'Fruit', 'Horse', 'Buffalo', 'Game', 'Furs',
     'Ivory', 'Seal', 'Pheasant', 'Fish', 'Whales', 'Oil', 'Oasis', 'Peat', 'Shield',
 }
-SPECIAL = re.compile(r'(?:[A-Za-z]+:)?([A-Za-z]+)\Z')
+SPECIAL = re.compile(r'(?:[A-Z][A-Za-z]*:)?([A-Za-z]+)\Z')
 LICENCES = {
     'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
@@ -102,7 +103,8 @@ ALLOWED = {'CC0 1.0': {'CC0 1.0'}, 'CC BY 4.0': {'CC0 1.0', 'CC BY 4.0'}}
 NAME = re.compile(r'[a-z0-9][a-z0-9-]*\Z')
 SHA = re.compile(r'[0-9a-f]{64}\Z')
 TOP = {'set', 'date', 'scale', 'generated', 'sources', 'models', 'extras'}
-SOURCE = {'work', 'author', 'url', 'licence', 'note', 'ai', 'generated', 'made', 'prompt', 'file', 'sha256', 'member'}
+SOURCE = {'work', 'author', 'url', 'licence', 'note', 'ai', 'ai_with', 'generated', 'made', 'prompt', 'file', 'sha256',
+          'member'}
 MODEL = {'units', 'specials', 'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'scale', 'budget',
          'made'}
 GROUP = {'units', 'members', 'place', 'scale', 'budget', 'made'}
@@ -724,8 +726,10 @@ def expected_extras(roster, entry):
     out = {'credits': [credit_line(credit_of(roster, k)) for k in keys],
            'licence': roster['set']['licence']['name'],
            'modifications': f'{entry["made"]}; by dom111 for civ.one, {roster["date"]}'}
-    if any(roster['sources'][k].get('ai') for k in keys):
-        out['ai'] = 'Made with AI (Meshy)'
+    tools = {roster['sources'][k].get('ai_with', 'Meshy') for k in keys if roster['sources'][k].get('ai')}
+    if tools:  # by what, where its sources say (Meshy, unless one says otherwise or, with "", nothing)
+        named = sorted(x for x in tools if x)
+        out['ai'] = 'Made with AI' + (f' ({", ".join(named)})' if named and '' not in tools else '')
     return out
 
 
@@ -1445,6 +1449,8 @@ def main():
             problem(f'{where}: a generated source is CC0 1.0, gives its prompt and says it is made with AI ("ai": true)')
         if 'ai' in src and not isinstance(src['ai'], bool):
             problem(f'{where}: ai should be true or false')
+        if 'ai_with' in src and not (src.get('ai') is True and isinstance(src['ai_with'], str)):
+            problem(f'{where}: ai_with names what a source made with AI was made with ("" where its page doesn\'t say)')
     models = roster.get('models', {})
     drawn = {}
     for mid, e in models.items():
@@ -1467,6 +1473,14 @@ def main():
                 problem(f'{where}: {k!r} is not a special civ.one draws, as a feature or a feature on a terrain')
         if len(set(map(str, specials))) != len(specials):
             problem(f'{where}: names a special twice')
+        if specials and 'scale' in e:
+            problem(f'{where}: a special\'s model has no scale of its own: the map sizes its herd')
+        stage = e.get('stage') if isinstance(e.get('stage'), dict) else {}
+        named = {k.split(':')[-1] for k in specials if isinstance(k, str)}
+        if 'Fish' in named and not stage.get('centre'):
+            problem(f'{where}: a fish is centred on its middle (stage.centre), as the map\'s shoals swim about it')
+        if 'Whales' in named and 'draught' not in stage:
+            problem(f'{where}: a whale floats with its origin at the waterline (stage.draught)')
         for u in e.get('units', []):
             if u not in UNITS:
                 problem(f'{where}: {u!r} is not one of the engine\'s unit types')

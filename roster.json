@@ -470,7 +470,7 @@
       "sha256": "439ac208be4eedccc6f360bd29396267beb9e4ac606381cb2ba077a24068ed4e"
     },
     "generated-caribou": {
-      "work": "A caribou bull in velvet for the caribou special (generated for civ.one)",
+      "work": "A caribou bull in velvet for the caribou special, Tundra:Game (generated for civ.one)",
       "author": "dom111",
       "url": "https://github.com/civ-clone/models-realistic-cc0",
       "licence": {
@@ -26467,7 +26467,7 @@
       "stage": {
         "measure": "height",
         "size": 0.55,
-        "turn": 90
+        "turn": 45
       },
       "budget": 800,
       "made": "generated; simplified"

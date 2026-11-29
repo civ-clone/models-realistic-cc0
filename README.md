@@ -29,7 +29,7 @@ map draws each type from one set.
 - **Standing and floating:** a model stands on its origin, centred across and along, at its real size in metres (a
   group, the Settlers, stands where its members are placed about it). A ship floats with its origin at the waterline,
   its draught under it (`extent.draught`). A fish, the tuna, has its origin at its middle (`centre`), as the map's
-  shoals swim and leap about it.
+  shoals swim and leap about it, so half its height is under it (`extent.draught` too).
 - **The owner's colour:** each model takes its owner's colour on one part, as models-0ad and models-cimpletoon do:
   - **people and riders:** their coat, jacket or other main garment, the Cavalry's and Dragoons' saddle cloths, the
     Knight's caparison, the Crusader's surcoat, caparison and shield, and the Settlers' load;
