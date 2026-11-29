@@ -249,7 +249,10 @@ def only_mesh(g):
 
 
 def turned(at, turn):
-    return {'translation': [float(at[0]), 0.0, float(at[1])], **({'rotation': quat_axis([0, 1, 0], turn)} if turn else {})}
+    out = {'translation': [float(at[0]), 0.0, float(at[1])]}
+    if turn:
+        out['rotation'] = quat_axis([0, 1, 0], turn)
+    return out
 
 
 # The members' files, and each thing placed: what it is.
@@ -382,7 +385,8 @@ for key in [k for k in place if kinds[k] == 'roller']:
     # The tip (front down) at which its body first touches the ground: its points (but its wheels') turned about its
     #  axle, grown, until the lowest is at the ground.
     g_, b_ = loaded[p.get('member', key)]['static']
-    pts = np.concatenate([array(g_, b_, pr['attributes']['POSITION']) for pr in g_['meshes'][only_mesh(g_)]['primitives']])
+    pts = np.concatenate([array(g_, b_, pr['attributes']['POSITION'])
+                          for pr in g_['meshes'][only_mesh(g_)]['primitives']])
 
     def lowest(deg):
         th = math.radians(deg)
@@ -513,8 +517,8 @@ def build(rigged):
                         ins[s['input']] = out.copy_accessor(g, b, s['input'])
                     anim['samplers'].append({'input': ins[s['input']], 'output': out.copy_accessor(g, b, s['output']),
                                              'interpolation': s.get('interpolation', 'LINEAR')})
-                    anim['channels'].append({'sampler': len(anim['samplers']) - 1,
-                                             'target': {'node': remap[c['target']['node']], 'path': c['target']['path']}})
+                    target = {'node': remap[c['target']['node']], 'path': c['target']['path']}
+                    anim['channels'].append({'sampler': len(anim['samplers']) - 1, 'target': target})
             times = clip_times(lead_g, lead_b, role)
             tin = out.add(times.astype(np.float32).reshape(-1, 1), 'SCALAR', 5126, minmax=True)
             for (what, key), node in keyed.items():
