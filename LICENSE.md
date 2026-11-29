@@ -11,8 +11,10 @@ They come from four kinds of source, all CC0:
 - **Made for civ.one:** I generated these in [Meshy](https://www.meshy.ai) on a paid plan: from each text prompt,
   Meshy made an image with Google's Nano Banana, then a model from the image. Meshy's terms (section 3.2) make what I
   generate on a paid plan mine, and I dedicate them to the public domain. They're made with AI.
-- **A Meshy community model:** the Frigate is a post on Meshy's community, CC0 under section 3.3 of Meshy's Terms of
-  Service (as updated on 19 September 2026), as the post's own record says. It's made with AI.
+- **Two Meshy community models:** the Frigate is a post on Meshy's community, CC0 under section 3.3 of Meshy's Terms of
+  Service (as updated on 19 September 2026), as the post's own record says. The Settlers' shovel, "Worn Iron Digging
+  Shovel", is a post its author, Nope, dedicated to the public domain under CC0, as its page and its record say. Both
+  are made with AI.
 - **Lowpoly Molotov:** by [Lucian Pavel](https://opengameart.org/content/lowpoly-molotov) on OpenGameArt, CC0.
 - **Wooden Handle Saber:** by Ulan Cabanilla on [Poly Haven](https://polyhaven.com/a/wooden_handle_saber), CC0, for
   the Cavalry.
@@ -32,9 +34,9 @@ I made these changes, and dedicate them to the public domain under CC0 1.0 too:
 
 You may use, change and share them, for any purpose, with no conditions. A credit, though none is needed:
 
-> Models generated for civ.one by dom111 with Meshy, a Meshy community model, Lucian Pavel's Lowpoly Molotov and Ulan
-> Cabanilla's Wooden Handle Saber (Poly Haven), all CC0 1.0: reduced, rebaked, given their owner's colour and converted
-> by dom111. All but the molotov and the sabre are made with AI.
+> Models generated for civ.one by dom111 with Meshy, two Meshy community models, Lucian Pavel's Lowpoly Molotov and
+> Ulan Cabanilla's Wooden Handle Saber (Poly Haven), all CC0 1.0: reduced, rebaked, given their owner's colour and
+> converted by dom111. All but the molotov and the sabre are made with AI.
 > Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md
 
 [CREDITS.md](CREDITS.md) lists every source.

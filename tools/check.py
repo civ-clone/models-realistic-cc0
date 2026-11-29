@@ -95,8 +95,12 @@ SHA = re.compile(r'[0-9a-f]{64}\Z')
 TOP = {'set', 'date', 'scale', 'generated', 'sources', 'models', 'extras'}
 SOURCE = {'work', 'author', 'url', 'licence', 'note', 'ai', 'generated', 'made', 'prompt', 'file', 'sha256'}
 MODEL = {'units', 'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'scale', 'budget', 'made'}
+GROUP = {'units', 'members', 'place', 'scale', 'budget', 'made'}
+MEMBER = {'source', 'drop', 'split', 'piece', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig'}
+PLACE_NAME = re.compile(r'^[A-Za-z][A-Za-z0-9_]*$')
+MEMBER_NAME = re.compile(r'^[a-z][a-z0-9]*$')
 EXTRA = {'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'made'}
-SPLIT = {'chains', 'drop', 'depth', 'mirror'}
+SPLIT = {'chains', 'drop', 'keep', 'depth', 'mirror'}
 CUT = {'mode', 'tris', 'texture', 'depth', 'solidify', 'close'}
 STAGE = {'measure', 'size', 'turn', 'mirror', 'draught', 'pose', 'keep'}
 PROP = {'mode', 'source', 'options', 'cut'}
@@ -197,7 +201,8 @@ def finite_vec(value, n):
 
 def check_split(where, split):
     """A split rule, as blender/split.py reads it: chains of at least two stations [place, across, deep, gap] (the
-    piece's, and what to `drop`; a rule may only drop, with no chains)."""
+    piece's, and what to `drop`; a rule may only drop, with no chains), and the box of the original's pieces it keeps
+    (`keep`)."""
     if not keys_ok(where, split, SPLIT):
         return
     chains = split.get('chains', [])
@@ -208,8 +213,12 @@ def check_split(where, split):
     if not (isinstance(drop, list) and all(isinstance(c, list) and len(c) >= 2 for c in drop)):
         problem(f'{where}: drop should be a list of chains, each of two or more stations')
         return
-    if not chains and not drop:
-        problem(f'{where}: should have chains (a piece to split off), or drop, or both')
+    keep = split.get('keep')
+    if 'keep' in split and not (isinstance(keep, dict) and keep and set(keep) <= {'x', 'y', 'z'} and all(
+            span(r, -math.inf, math.inf) and r[0] <= r[1] for r in keep.values())):
+        problem(f'{where}.keep: should be a box, with ranges of x, y or z, low to high')
+    if not chains and not drop and 'keep' not in split:
+        problem(f'{where}: should have chains (a piece to split off), drop or keep, or several')
         return
     depth = split.get('depth', [0, 0, 1])
     if 'depth' in split and not (finite_vec(depth, 3) and any(depth)):
@@ -408,13 +417,18 @@ def check_rig(where, rig, stance):
     bones = shape[1] if shape else BONES | MOUNT_BONES  # (joints that are neither, the stance's check reports)
     mounted = shape is not None and shape[1] != BONES
     prop = rig.get('prop')
-    if prop is not None and not (isinstance(prop, dict) and {'part', 'bone'} <= set(prop) <= {'part', 'bone', 'muzzle', 'back', 'grounded', 'slides'}
+    if prop is not None and not (isinstance(prop, dict) and {'part', 'bone'} <= set(prop) <= {'part', 'bone', 'muzzle', 'back', 'grounded', 'slides', 'only'}
                                  and {'part': prop.get('part'), 'bone': prop.get('bone')} in stance.get('whole', []) and
                                  all(direction(prop[k]) for k in ('muzzle', 'back') if k in prop) and
                                  all(isinstance(prop.get(k, True), bool) for k in ('grounded', 'slides'))):
         problem(f'{where}.prop: should be a part and its bone, as the stance holds it whole, and may have a muzzle and a '
                 'back (ways [x, y, z]) and grounded (true or false) and slides (true or false)')
         prop = None
+    if prop is not None and 'only' in prop and not (
+            isinstance(prop['only'], list) and prop['only'] and len(set(map(str, prop['only']))) == len(prop['only'])
+            and isinstance(rig.get('clips'), dict) and all(r in rig['clips'] and r in LOOPS for r in prop['only'])):
+        problem(f'{where}.prop.only: should be some of its looping clips ({", ".join(sorted(LOOPS))}), each once: '
+                'those it\'s shown in (hidden as the figure stands, a clip played once starts without it)')
     muzzle = rig.get('muzzle')
     if 'muzzle' in rig and not muzzle_rule_ok(muzzle, bones):
         problem(f'{where}.muzzle: should be the bone that carries it and where it is (at, [x, y, z], as the posed figure '
@@ -539,7 +553,8 @@ def check_rig(where, rig, stance):
                     'before it is thrown again')
 
 
-def check_build_entry(where, e, allowed, sources):
+def check_build_entry(where, e, allowed, sources, member=False):
+    """A model's, extra's or group member's entry (a member says nothing of what was made: its group does)."""
     if not keys_ok(where, e, allowed):
         return
     if e.get('source') not in sources:
@@ -560,10 +575,12 @@ def check_build_entry(where, e, allowed, sources):
     splits = (bool(chains) if isinstance(chains, list) else None) if 'split' in e else False
     if 'split' in e:
         check_split(f'{where}.split', e['split'])
-        if splits and 'prop' not in e:
+        if splits and 'prop' not in e and not e.get('piece'):
             problem(f'{where}: a piece split off should be put back as its prop')
         if isinstance(st, dict) and set(st) & {'draught', 'keep', 'pose'}:
             problem(f'{where}: split.py stages a figure as it stands, so its stage can\'t have draught, keep or pose')
+    if 'piece' in e and not (e['piece'] is True and splits and 'prop' not in e):
+        problem(f'{where}: piece (true) takes the piece a split cuts off (with chains) as the member, so it has no prop')
     if 'prop' in e and keys_ok(f'{where}.prop', e['prop'], PROP):
         p = e['prop']
         if p.get('mode') not in ('hand', 'chute', 'hat', 'bonehat') or p.get('source') not in set(sources) | {'split'}:
@@ -624,6 +641,8 @@ def check_build_entry(where, e, allowed, sources):
         check_stance(f'{where}.stance', e['stance'])
     if 'rig' in e:
         check_rig(f'{where}.rig', e['rig'], e.get('stance'))
+    if member:
+        return
     if not isinstance(e.get('made'), str) or not e['made']:
         problem(f'{where}: made should say what was done')
     elif splits is not None and splits != ('split off' in e['made']):
@@ -651,6 +670,12 @@ def credit_line(c):
 
 
 def keys_of(entry):
+    """The sources a model is made from (a group's, its members', in order, each once)."""
+    if 'members' in entry:
+        keys = []
+        for member in entry['members'].values():
+            keys += [k for k in keys_of(member) if k not in keys]
+        return keys
     return [entry['source']] + ([entry['prop']['source']] if 'prop' in entry and entry['prop']['source'] != 'split' else [])
 
 
@@ -696,8 +721,9 @@ def credits_md(roster, credits):
     return '\n'.join(lines) + '\n'
 
 
-def check_file(rel, skinned_ok, texture, owner, posed):
-    """Checks one GLB; returns its gltf and measurements, or None."""
+def check_file(rel, skinned_ok, texture, owner, posed, group=False):
+    """Checks one GLB; returns its gltf and measurements, or None. A group's (several members' meshes, each baked to a
+    texture of its own) has no image bigger than its largest member's texture, which its first needn't be."""
     path = os.path.join(ROOT, 'models', rel)
     try:
         gltf, binary = glb.read(path)
@@ -740,7 +766,7 @@ def check_file(rel, skinned_ok, texture, owner, posed):
             view = glb.item(gltf, 'bufferViews', img.get('bufferView'))
             data = binary[view.get('byteOffset', 0):view.get('byteOffset', 0) + view.get('byteLength', 0)]
             if i in tinted:
-                if i == 0:
+                if i == 0 and not group:
                     raise glb.Bad('image 0, the baked texture, is drawn in the owner\'s colour, not kept as a JPEG')
                 read = imgsize.png_pixels(data)
                 if read is None or img.get('mimeType') != 'image/png':
@@ -758,7 +784,7 @@ def check_file(rel, skinned_ok, texture, owner, posed):
             if data[:3] != b'\xff\xd8\xff' or img.get('mimeType') != 'image/jpeg':
                 raise glb.Bad(f'image {i} is not a JPEG, or says it is something else')
             sides = imgsize.size(data)
-            if sides is None or max(sides) > texture or (i == 0 and max(sides) != texture):
+            if sides is None or max(sides) > texture or (i == 0 and max(sides) != texture and not group):
                 raise glb.Bad(f'image {i} is {sides}: the baked texture should be {texture} px, and no other bigger')
         for t in gltf.get('textures', []):
             glb.item(gltf, 'images', t.get('source'))
@@ -843,14 +869,18 @@ def same(a, b, path, tolerance):
     return close or (path == 'rotation' and all(abs(x + y) <= tolerance for x, y in zip(a, b)))
 
 
-def check_rigged(rel, entry):
+def check_rigged(rel, entry, view=None):
     """A rigged figure is its model bound to the stance's skeleton, with the rig's clips: checks what civ.one's player
-    and the static model need of it, adding any problem."""
+    and the static model need of it, adding any problem. A group's member is checked in a `view` of the group's files
+    (its rigged figure's and its model's, as group_view makes them), as if they were its own."""
     path = os.path.join(ROOT, 'models', rel)
     static_rel = rel.split('/', 1)[1]
     try:
-        gltf, binary = glb.read(path)
-        static, static_bin = glb.read(os.path.join(ROOT, 'models', static_rel))
+        if view is None:
+            gltf, binary = glb.read(path)
+            static, static_bin = glb.read(os.path.join(ROOT, 'models', static_rel))
+        else:
+            gltf, binary, static, static_bin = view
         rig = entry['rig']
         shape = figure((entry.get('stance') or {}).get('joints'))
         bones = shape[1] if shape else BONES  # (joints that are neither, the stance's check reports)
@@ -958,8 +988,18 @@ def check_rigged(rel, entry):
             return m if i not in parent else glb.multiply(world(parent[i], local), m)
 
         ibm = glb.accessor(gltf, binary, skins[0]['inverseBindMatrices'])
+        local = {}  # (a prop shown only in some clips stands at size 0, its joint where it's bound all the same)
+        if 'prop' in rig:
+            pn = joints[names.index('prop')]
+            if rig['prop'].get('only'):
+                if nodes[pn].get('scale') != [0, 0, 0]:
+                    raise glb.Bad('a prop shown only in some clips should be hidden as the figure stands (its joint\'s '
+                                  'scale 0)')
+                local[pn] = glb.local_matrix({k: v for k, v in nodes[pn].items() if k != 'scale'})
+            elif 'scale' in nodes[pn]:
+                raise glb.Bad('the prop\'s joint should stand at its own size (no scale)')
         for j, inv in zip(joints, ibm):
-            m = glb.multiply(world(j), [[inv[c * 4 + r] for c in range(4)] for r in range(4)])
+            m = glb.multiply(world(j, local), [[inv[c * 4 + r] for c in range(4)] for r in range(4)])
             if any(abs(m[r][c] - (r == c)) > 1e-4 for r in range(4) for c in range(4)):
                 raise glb.Bad(f'joint {nodes[j].get("name")} is not where it is bound, so the figure would not stand as models/{static_rel} does')
         if 'muzzle' in rig and math.dist([world(muzzles[0])[r][3] for r in range(3)], rig['muzzle']['at']) > 1e-3:
@@ -1017,19 +1057,21 @@ def check_rigged(rel, entry):
                 if path_ == 'rotation' and nodes[node].get('name') == 'prop' and not held and not all(
                         same(v, nodes[node].get('rotation', (0, 0, 0, 1)), path_, 1e-5) for v in values):
                     raise glb.Bad(f'clip {role} turns the prop in the hand, where it should stay as it is held')
+                shown = 1 if role in rig.get('prop', {}).get('only', [role]) else 0  # (its size where it's shown)
                 if path_ == 'scale':
                     out = [x for x in rig['clips'][role].get('shots', []) if x.get('kind', 'bottle') == 'bottle']
-                    if any(not same(v, (1, 1, 1), path_, 1e-6) for t, v in zip(times, values)
+                    if any(not same(v, (shown,) * 3, path_, 1e-6) for t, v in zip(times, values)
                            if not any(x['at'] + 1e-4 < t < x['back'] - 1e-4 for x in out)):
-                        raise glb.Bad(f'clip {role} should keep the prop in the hand, its size 1, but while it is thrown')
+                        raise glb.Bad(f'clip {role} should keep the prop in the hand, its size {shown}, but while it is '
+                                      'thrown')
                 if path_ == 'translation' and nodes[node].get('name') == root:
                     reach = max(math.hypot(v[0] - values[0][0], v[2] - values[0][2]) for v in values)
                     if reach > (0.25 if role in LOOPS else 2.5):
                         raise glb.Bad(f'clip {role} moves the figure {reach:.2f} m across the ground; clips play in '
                                       'place (a loop within 0.25 m, a clip played once within 2.5 m)')
                 if path_ == 'scale' and nodes[node].get('name') == 'prop' and not (
-                        same(values[0], (1, 1, 1), path_, 1e-6) and same(values[-1], (1, 1, 1), path_, 1e-6)):
-                    raise glb.Bad(f'clip {role} should start and end with the prop in the hand, its size 1')
+                        same(values[0], (shown,) * 3, path_, 1e-6) and same(values[-1], (shown,) * 3, path_, 1e-6)):
+                    raise glb.Bad(f'clip {role} should start and end with the prop in the hand, its size {shown}')
                 rest = nodes[node].get(path_, {'rotation': (0, 0, 0, 1), 'scale': (1, 1, 1)}.get(path_, (0, 0, 0)))
                 if role in ONCE and not same(values[0], rest, path_, 1e-4):
                     raise glb.Bad(f'clip {role} should start where the figure stands')
@@ -1064,6 +1106,250 @@ def check_rigged(rel, entry):
                 raise glb.Bad(f'clip {role} should key every joint\'s turn and the root\'s place (and the prop\'s, where a '
                               'key holds or grips it), as every clip does')
     except (glb.Bad, KeyError, TypeError, ValueError, IndexError, AttributeError) as e:
+        problem(f'models/{rel}: {e}')
+
+
+def lead_of(entry):
+    """A group's lead: its first rigged member (its joints keep their names, and every rigged member has its clips)."""
+    return next((m for m, me in entry.get('members', {}).items() if isinstance(me, dict) and 'rig' in me), None)
+
+
+def rig_of(entry):
+    """A model's rig: its own, or a group's lead's."""
+    return entry['members'][lead_of(entry)]['rig'] if 'members' in entry and lead_of(entry) else entry.get('rig')
+
+
+def place_kind(p):
+    return 'wheel' if 'on' in p else 'roller' if 'pivot' in p else 'figure'
+
+
+def check_group(where, e, sources):
+    """A group's entry: its members (each built as a model is), and where `place` puts them (see blender/join.py)."""
+    if not keys_ok(where, e, GROUP):
+        return
+    members = e.get('members')
+    if not isinstance(members, dict) or len(members) < 2:
+        problem(f'{where}.members: a group has two or more members')
+        return
+    for m, me in members.items():
+        if not MEMBER_NAME.match(m):
+            problem(f'{where}.members.{m}: a member is named with lowercase letters and digits (its joints\' prefix)')
+        check_build_entry(f'{where}.members.{m}', me, MEMBER, sources, member=True)
+    lead = lead_of(e)
+    if lead is None:
+        problem(f'{where}: a group needs a rigged member, its lead')
+        return
+    clips = {r: c.get('length') for r, c in members[lead]['rig'].get('clips', {}).items() if isinstance(c, dict)}
+    for m, me in members.items():
+        if 'rig' in me and isinstance(me['rig'].get('clips'), dict) and \
+                {r: c.get('length') for r, c in me['rig']['clips'].items() if isinstance(c, dict)} != clips:
+            problem(f'{where}.members.{m}: a rigged member has the lead\'s ({lead}\'s) clips, each as long as its')
+    made = e.get('made')
+    if not isinstance(made, str) or not made:
+        problem(f'{where}: made should say what was done')
+    elif any('owner' in me for me in members.values()) != ("the owner's colour" in made):
+        problem(f'{where}: made should mention "the owner\'s colour" exactly when a member has an owner rule')
+    elif any('stance' in me for me in members.values()) != bool(re.search(r'\bposed\b', made)):
+        problem(f'{where}: made should say "posed" exactly when a member has a stance')
+    elif any(isinstance(me.get('cut'), dict) and me['cut'].get('mode') == 'rewrap' for me in members.values()) != (
+            'rewrapped' in made):
+        problem(f'{where}: made should say "rewrapped" where, and only where, a member was rewrapped')
+    place = e.get('place')
+    if not isinstance(place, dict) or not place:
+        problem(f'{where}.place: should place the members, by name')
+        return
+    taken = BONES | MOUNT_BONES | {'prop', 'muzzle', 'skeleton'}
+    placed = {}
+    for key, p in place.items():
+        at = f'{where}.place.{key}'
+        if not PLACE_NAME.match(key) or key in taken or any(key == f'{m}_{b}' for m in members for b in taken):
+            problem(f'{at}: a place is a node\'s name: letters, digits and underscores, and no joint\'s')
+            continue
+        if not isinstance(p, dict):
+            problem(f'{at}: should be an object')
+            continue
+        m = p.get('member', key)
+        if m not in members:
+            problem(f'{at}: no member {m!r}')
+            continue
+        placed.setdefault(m, []).append(key)
+        kind = place_kind(p)
+        rigid = 'stance' not in members[m] and 'rig' not in members[m]
+        if kind == 'figure':
+            keys_ok(at, p, {'member', 'at', 'turn'})
+            if not finite_vec(p.get('at'), 2) or not number(p.get('turn', 0)):
+                problem(f'{at}: a figure is placed at [x, z], turned (turn) degrees')
+        elif kind == 'roller':
+            keys_ok(at, p, {'member', 'at', 'scale', 'pivot', 'grip', 'follow', 'pitch'})
+            if not rigid:
+                problem(f'{at}: a thing that rolls is a member with no stance or rig')
+            if not finite_vec(p.get('pivot'), 2) or not number(p.get('scale', 1), 0):
+                problem(f'{at}: needs its axle (pivot [y, z]), and any scale over 0')
+            fo = p.get('follow')
+            if fo is None and not finite_vec(p.get('at'), 2):
+                problem(f'{at}: is placed at [x, z], or follows a figure\'s hands')
+            if fo is not None:
+                fm = fo.get('member') if isinstance(fo, dict) else None
+                if 'at' in p or not finite_vec(p.get('grip'), 3) or not isinstance(fo, dict) or \
+                        not keys_ok(f'{at}.follow', fo, {'member', 'joints', 'offset'}) or fm not in members or \
+                        'rig' not in members[fm] or not isinstance(fo.get('joints'), list) or not fo['joints'] or \
+                        not set(fo['joints']) <= BONES | MOUNT_BONES or not finite_vec(fo.get('offset', [0, 0, 0]), 3):
+                    problem(f'{at}.follow: a rigged member\'s joints (and an offset [x, y, z]) its grip ([x, y, z]) is '
+                            'held at, placing it (so it has no at)')
+            for role, keys in (p.get('pitch') or {}).items():
+                ok = role in clips and isinstance(keys, list) and keys and all(
+                    isinstance(k, list) and len(k) == 2 and number(k[0]) and (number(k[1]) or k[1] == 'ground')
+                    for k in keys)
+                if ok:
+                    ts = [k[0] for k in keys]
+                    ok = ts[0] == 0 and all(b > a for a, b in zip(ts, ts[1:])) and ts[-1] <= clips[role] and (
+                        role in LOOPS or keys[0][1] == 0)
+                if not ok:
+                    problem(f'{at}.pitch.{role}: keys [time, degrees (or ground)] in order from 0 within one of the '
+                            'lead\'s clips, a clip played once starting at its rest (0)')
+        else:
+            keys_ok(at, p, {'member', 'on', 'from', 'hub', 'round', 'mirror', 'spin'})
+            if not rigid or p.get('on') not in place or not isinstance(place[p['on']], dict) or \
+                    place_kind(place[p['on']]) != 'roller':
+                problem(f'{at}: a wheel is a member with no stance or rig, on a thing that rolls')
+            if not finite_vec(p.get('from'), 3) or not finite_vec(p.get('hub'), 3) or not number(
+                    p.get('round', 1), 0) or not isinstance(p.get('mirror', False), bool):
+                problem(f'{at}: needs its hub as its file has it (from) and on the thing (hub), and any round (a '
+                        'radius over 0) and mirror (true or false)')
+            for role, deg in (p.get('spin') or {}).items():
+                if role not in clips or not number(deg) or (role in LOOPS and deg % 360):
+                    problem(f'{at}.spin.{role}: degrees it turns in one of the lead\'s clips (whole turns in a loop, '
+                            'so it ends as it starts)')
+    for m in members:
+        if m not in placed:
+            problem(f'{where}.members.{m}: isn\'t placed')
+        elif 'rig' in members[m] and len(placed[m]) != 1:
+            problem(f'{where}.members.{m}: a rigged member is placed once (its skin is its own)')
+
+
+def group_view(gltf, binary, static, static_bin, entry, member, key):
+    """A rigged member's own rigged figure and model, cut from its group's: its nodes (its place's node its root,
+    `skeleton`, with no transform; its joints' names unprefixed), its mesh and skin, and its channels of each clip; and
+    its model's mesh alone. The rest (accessors, materials, images) is the group's, as both files share it."""
+    nodes = gltf['nodes']
+    by_name = {n.get('name'): i for i, n in enumerate(nodes)}
+    if key not in by_name or f'{key}_mesh' not in by_name:
+        raise glb.Bad(f'its {member} should be a node {key} and a mesh node {key}_mesh')
+    prefix = '' if member == lead_of(entry) else f'{member}_'
+    keep, stack = [], [by_name[key]]
+    while stack:
+        i = stack.pop(0)
+        keep.append(i)
+        stack += nodes[i].get('children', [])
+    mesh_i = by_name[f'{key}_mesh']
+    order = [mesh_i] + keep
+    new = {old: i for i, old in enumerate(order)}
+    vnodes = []
+    for old in order:
+        n = dict(nodes[old])
+        if old == by_name[key]:
+            n = {k: v for k, v in n.items() if k not in ('translation', 'rotation', 'scale', 'matrix')}
+            n['name'] = 'skeleton'
+        elif old != mesh_i:
+            if not n.get('name', '').startswith(prefix) and n.get('name') != 'muzzle':
+                raise glb.Bad(f'its {member}\'s joint {n.get("name")} should be named {prefix}...')
+            if n.get('name') != 'muzzle':
+                n['name'] = n['name'][len(prefix):]
+        if 'children' in n:
+            if any(c not in new for c in n['children']):
+                raise glb.Bad(f'its {member}\'s nodes should all be under its place, {key}')
+            n['children'] = [new[c] for c in n['children']]
+        if old == mesh_i:
+            if 'skin' not in n:
+                raise glb.Bad(f'its {member}\'s mesh node should have its skin')
+            skin = dict(gltf['skins'][n['skin']])
+            n['skin'] = 0
+            n['mesh'] = 0
+        vnodes.append(n)
+    if any(j not in new for j in skin['joints']) or skin.get('skeleton') != by_name[key]:
+        raise glb.Bad(f'its {member}\'s skin should be its own joints, under its place')
+    skin['joints'] = [new[j] for j in skin['joints']]
+    skin['skeleton'] = new[by_name[key]]
+    anims = []
+    for a in gltf.get('animations', []):
+        chans, samps = [], []
+        for c in a['channels']:
+            if c['target'].get('node') in new:
+                samps.append(a['samplers'][c['sampler']])
+                chans.append({**c, 'sampler': len(samps) - 1, 'target': {**c['target'], 'node': new[c['target']['node']]}})
+        anims.append({**a, 'channels': chans, 'samplers': samps})
+    view = {**gltf, 'nodes': vnodes, 'meshes': [gltf['meshes'][nodes[mesh_i]['mesh']]], 'skins': [skin],
+            'animations': anims, 'scene': 0, 'scenes': [{'nodes': [0, 1]}]}
+    snodes = static['nodes']
+    s_i = next((i for i, n in enumerate(snodes) if n.get('name') == key and 'mesh' in n), None)
+    if s_i is None:
+        raise glb.Bad(f'models/{entry["_static"]} should have its {member} on a node {key}')
+    sview = {**static, 'nodes': [{'name': key, 'mesh': 0}], 'meshes': [static['meshes'][snodes[s_i]['mesh']]],
+             'scene': 0, 'scenes': [{'nodes': [0]}]}
+    return view, binary, sview, static_bin
+
+
+def check_group_rigged(rel, entry):
+    """A group's rigged figure: as its model stands, with each rigged member's skin and every member's clips, as
+    blender/join.py writes it. Each rigged member is checked as a rigged figure of its own is (in a view of it), and
+    the things that roll and their wheels as keyed in every clip."""
+    static_rel = rel.split('/', 1)[1]
+    try:
+        gltf, binary = glb.read(os.path.join(ROOT, 'models', rel))
+        static, static_bin = glb.read(os.path.join(ROOT, 'models', static_rel))
+        place, members = entry['place'], entry['members']
+        if gltf.get('materials') != static.get('materials') or gltf.get('textures') != static.get('textures') or \
+                len(gltf.get('meshes', [])) != len(static.get('meshes', [])):
+            raise glb.Bad(f'its meshes and materials should be models/{static_rel}\'s')
+        roots = [gltf['nodes'][i].get('name') for i in gltf['scenes'][gltf.get('scene', 0)]['nodes']]
+        if roots.count('skeleton') != 1:
+            raise glb.Bad('it should have one root node named skeleton, holding every member\'s place')
+        names = [n.get('name') for n in gltf['nodes']]
+        if len(set(names)) != len(names) or None in names:
+            raise glb.Bad('its nodes should each have a name of their own (a clip finds what it moves by name)')
+        keyed = set()
+        for key, p in place.items():
+            m = p.get('member', key)
+            if place_kind(p) == 'figure' and 'rig' in members[m]:
+                check_rigged(f'{rel} ({key})', {**members[m], '_static': static_rel},
+                             group_view(gltf, binary, static, static_bin, {**entry, '_static': static_rel}, m, key))
+            elif place_kind(p) == 'roller':
+                keyed.add(names.index(f'{key}_body'))
+            elif place_kind(p) == 'wheel':
+                keyed.add(names.index(key))
+        clips = rig_of(entry)['clips']
+        anims = {a.get('name'): a for a in gltf.get('animations', [])}
+        if set(anims) != set(clips):
+            raise glb.Bad(f'its clips should be the lead\'s, {sorted(clips)}')
+        joints = {j for sk in gltf.get('skins', []) for j in sk['joints']}
+        for role, a in anims.items():
+            length = clips[role]['length']
+            hit = set()
+            for c in a['channels']:
+                node, path_ = c['target'].get('node'), c['target'].get('path')
+                if node in joints:
+                    continue
+                if node not in keyed or path_ != 'rotation':
+                    raise glb.Bad(f'clip {role} moves {names[node]} ({path_}), which is neither a joint nor a thing '
+                                  'that rolls or its wheel turning')
+                s = a['samplers'][c['sampler']]
+                times = [t[0] for t in glb.accessor(gltf, binary, s['input'])]
+                values = glb.accessor(gltf, binary, s['output'])
+                if s.get('interpolation', 'LINEAR') != 'LINEAR' or times[0] != 0 or abs(times[-1] - length) > 1e-4 or \
+                        any(b <= a_ for a_, b in zip(times, times[1:])):
+                    raise glb.Bad(f'clip {role} should turn {names[node]} linearly, from 0 to its length, {length} s')
+                if any(abs(math.sqrt(sum(v * v for v in q)) - 1) > 1e-3 for q in values) or any(
+                        abs(sum(x * y for x, y in zip(q0, q1))) < math.cos(math.radians(45)) for q0, q1 in zip(values, values[1:])):
+                    raise glb.Bad(f'clip {role} turns {names[node]} by something not a turn, or by over 90° a frame')
+                rest = gltf['nodes'][node].get('rotation', (0, 0, 0, 1))
+                if role in ONCE and not same(values[0], rest, 'rotation', 1e-4):
+                    raise glb.Bad(f'clip {role} should start with {names[node]} as the group stands')
+                if role in LOOPS and not same(values[0], values[-1], 'rotation', 1e-5):
+                    raise glb.Bad(f'clip {role} should end {names[node]} as it starts, as it loops')
+                hit.add(node)
+            if hit != keyed:
+                raise glb.Bad(f'clip {role} should turn every thing that rolls and every wheel, as every clip does')
+    except (glb.Bad, KeyError, TypeError, ValueError, IndexError, AttributeError, StopIteration) as e:
         problem(f'models/{rel}: {e}')
 
 
@@ -1110,7 +1396,10 @@ def main():
         where = f'roster.models.{mid}'
         if not NAME.match(mid):
             problem(f'{where}: a model is named with lowercase letters, digits and dashes')
-        check_build_entry(where, e, MODEL, sources)
+        if isinstance(e, dict) and 'members' in e:
+            check_group(where, e, sources)
+        else:
+            check_build_entry(where, e, MODEL, sources)
         if not (isinstance(e.get('units'), list) and e['units']):
             problem(f'{where}: units should be a list of unit types')
         for u in e.get('units', []):
@@ -1123,7 +1412,7 @@ def main():
             problem(f'{where}: needs a budget (a whole number) and any scale over 0')
     for rel, e in roster.get('extras', {}).items():
         check_build_entry(f'roster.extras.{rel}', e, EXTRA, sources)
-    rigged = {f'rigged/{mid}.glb': mid for mid, e in models.items() if 'rig' in e}
+    rigged = {f'rigged/{mid}.glb': mid for mid, e in models.items() if rig_of(e)}
     for rel in sorted(set(rigged) & set(roster.get('extras', {}))):
         problem(f'models/{rel}: is both an extra and a rigged model\'s figure')
     if problems:
@@ -1155,22 +1444,28 @@ def main():
         problem(f'models/{rel}: is neither a model in the manifest nor an extra in the roster')
     for rel in sorted(listed - present):
         problem(f'models/{rel}: is missing')
+    def baked(entry):  # what its file's checked against: its texture's size, its owner's colour, and its pose
+        if 'members' in entry:
+            ms = entry['members'].values()
+            return {'texture': max(me['cut']['texture'] for me in ms), 'owner': any('owner' in me for me in ms),
+                    'posed': any('stance' in me for me in ms), 'group': True}
+        return {'texture': entry['cut']['texture'], 'owner': 'owner' in entry, 'posed': 'stance' in entry}
+
     for rel in sorted(listed & present):
         if rel in rigged:
             entry = models[rigged[rel]]
-            got = check_file(rel, skinned_ok=True, texture=entry['cut']['texture'], owner='owner' in entry, posed=True)
+            got = check_file(rel, skinned_ok=True, **{**baked(entry), 'posed': True})
             if got is None:
                 continue
             if got[0].get('asset', {}).get('extras') != expected_extras(roster, entry) or \
                     got[0].get('asset', {}).get('copyright') != expected_copyright(roster, entry):
                 problem(f'models/{rel}: its asset.extras and asset.copyright should be its model\'s, as build.py writes them')
             if f'{rigged[rel]}.glb' in present:
-                check_rigged(rel, entry)
+                (check_group_rigged if 'members' in entry else check_rigged)(rel, entry)
             continue
         mid = rel[:-4] if rel in {f'{m}.glb' for m in models} else None
         entry = models[mid] if mid else roster['extras'][rel]
-        got = check_file(rel, skinned_ok=mid is None, texture=entry['cut']['texture'], owner='owner' in entry,
-                         posed='stance' in entry)
+        got = check_file(rel, skinned_ok=mid is None, **baked(entry))
         if got is None:
             continue
         gltf, measured = got
@@ -1188,15 +1483,16 @@ def main():
             want['scale'] = entry['scale']
         if measured['animations']:
             want['animations'] = measured['animations']
-        if 'rig' in entry:
+        rig = rig_of(entry)
+        if rig:
             rp = os.path.join(ROOT, 'models', 'rigged', rel)
             want['rigged'] = {'file': f'models/rigged/{rel}',
                               'sha256': hashlib.sha256(open(rp, 'rb').read()).hexdigest() if os.path.exists(rp) else None,
-                              'clips': {r: r for r in entry['rig']['clips']}}
-            shots = shots_of(entry['rig'])
+                              'clips': {r: r for r in rig['clips']}}
+            shots = shots_of(rig)
             if shots:
                 want['rigged']['shots'] = shots
-            strikes = strikes_of(entry['rig'])
+            strikes = strikes_of(rig)
             if strikes:
                 want['rigged']['strikes'] = strikes
         for k in sorted(set(want) | set(m)):
@@ -1204,6 +1500,10 @@ def main():
                 problem(f'manifest: {mid}.{k} should be {json.dumps(want.get(k))[:100]}, as its file and the roster say')
         if measured['triangles'] > entry['budget']:
             problem(f'models/{rel}: {measured["triangles"]} triangles, over its budget of {entry["budget"]}')
+        if 'members' in entry:  # (its members stand on the ground where they're placed)
+            if abs(measured['lowest']) > 0.002:
+                problem(f'models/{rel}: its lowest point is {measured["lowest"]} m, not on the ground')
+            continue
         stage, ext = entry['stage'], measured['extent']
         if abs(measured['lowest'] + stage.get('draught', 0)) > 0.002:
             where = f'floats {-measured["lowest"]} deep' if measured['lowest'] < 0 else f'stands {measured["lowest"]} above the ground'

@@ -74,7 +74,7 @@ class Blender:
         if p.returncode or bad:
             sys.exit(f'{script} failed on {args[:2]}:\n' + '\n'.join(bad[:10] or (p.stdout + p.stderr).splitlines()[-10:]))
         for line in p.stdout.splitlines():
-            if line.startswith(('SPLIT ', 'CLOSE ', 'OWNER ', 'POSE ', 'RIG ')) or (
+            if line.startswith(('SPLIT ', 'CLOSE ', 'OWNER ', 'POSE ', 'RIG ', 'JOIN ')) or (
                     line.startswith('ASSEMBLED') and '"fist"' in line):  # a fist's radius beside its prop's
                 print('  ' + line, flush=True)
 
@@ -93,8 +93,19 @@ class Blender:
 
     def build(self, roster, name, entry, out):
         """Builds one model or extra into the file out (and, where it has a rig, its rigged figure into rigged/ beside
-        out)."""
+        out). A group's members are each built so, then joined (blender/join.py)."""
         slug = name.replace('/', '-').removesuffix('.glb')
+        if 'members' in entry:
+            files = {}
+            for member, me in entry['members'].items():
+                m_out = os.path.join(self.work, 'members', slug, member + '.glb')
+                self.build(roster, f'{slug}-{member}', me, m_out)
+                files[member] = {'static': m_out, **({'rigged': rigged_path(m_out)} if 'rig' in me else {})}
+            spec = os.path.join(self.work, 'members', slug + '.json')
+            with open(spec, 'w', encoding='utf-8') as f:
+                json.dump({'files': files, 'lead': lead_of(entry), 'place': entry['place']}, f)
+            self.run('join.py', spec, out, rigged_path(out))
+            return
         src = self.original(roster, entry['source'])
         if entry.get('drop'):
             fixed = os.path.join(self.work, 'fixed', slug + '.glb')
@@ -111,12 +122,16 @@ class Blender:
                 json.dump({'stage': entry['stage'], **entry['split']}, f)
             staging_file = os.path.join(self.work, 'split', slug + '-staging.json')
             self.run('split.py', src, body, piece, rule, staging_file)
-            if entry['split'].get('chains'):  # the body staged as the original was (the piece may have reached past it)
+            # The body staged as the original was, where the piece may have reached past it, or it's one figure or
+            #  thing of several the original has (as big as it was there). One that only drops is staged by its own
+            #  box, as without a split (split.py holds that box where it was: the stance's joints were fitted to it).
+            if entry['split'].get('chains') or 'keep' in entry['split']:
                 staging = json.load(open(staging_file, encoding='utf-8'))
-            else:  # it only drops: no piece (nor a stale one from an earlier build), and the body staged by its own box,
-                #  as without a split (split.py holds that box where it was: the stance's joints were fitted to it)
+            if not entry['split'].get('chains'):  # no piece (nor a stale one from an earlier build)
                 piece = None
             src = body
+            if entry.get('piece'):  # a group's member that is the piece split off (a wheel), as it was staged
+                src, piece, staging = piece, None, {'matrix': [[float(i == j) for j in range(4)] for i in range(4)]}
         cut = self.cut(src, os.path.join(self.work, 'cut', slug), entry['cut'])
         prop = entry.get('prop')
         staged = os.path.join(self.work, 'parts' if prop else 'staged', slug + '.glb')
@@ -177,6 +192,18 @@ class Blender:
                 self.run('rig.py', out, weights, rule, rig, rigged_path(out))
 
 
+def lead_of(entry):
+    """A group's lead: its first rigged member, whose joints keep their names and whose clips the others match."""
+    return next(m for m, me in entry['members'].items() if 'rig' in me)
+
+
+def rig_of(entry):
+    """A model's rig (a group's, its lead's), or None."""
+    if 'members' in entry:
+        return entry['members'][lead_of(entry)]['rig']
+    return entry.get('rig')
+
+
 def rigged_path(out):
     """Where a model's rigged figure is, beside the model."""
     return os.path.join(os.path.dirname(out), 'rigged', os.path.basename(out))
@@ -185,14 +212,14 @@ def rigged_path(out):
 def finish(roster, built):
     """Writes models/ (from built where a model was built now), manifest.json and CREDITS.md."""
     s = roster['set']
-    clash = sorted(f'rigged/{mid}.glb' for mid, e in roster['models'].items() if 'rig' in e and f'rigged/{mid}.glb' in roster['extras'])
+    clash = sorted(f'rigged/{mid}.glb' for mid, e in roster['models'].items() if rig_of(e) and f'rigged/{mid}.glb' in roster['extras'])
     if clash:
         sys.exit(f'models/{clash[0]} would be both an extra and a rigged model\'s figure')
     models, names = {}, {}
     entries = [(f'{mid}.glb', mid, e) for mid, e in roster['models'].items()]
     entries += [(rel, None, e) for rel, e in roster['extras'].items()]
     for rel, mid, e in entries:
-        files = [rel] + ([f'rigged/{rel}'] if mid is not None and 'rig' in e else [])
+        files = [rel] + ([f'rigged/{rel}'] if mid is not None and rig_of(e) else [])
         for f in files:
             dst = os.path.join(ROOT, 'models', f)
             if f in built:
@@ -212,14 +239,15 @@ def finish(roster, built):
                   'from': [check.credit_of(roster, k)['url'] for k in check.keys_of(e)], 'made': e['made']})
         if measured['animations']:
             m['animations'] = measured['animations']
-        if 'rig' in e:
+        rig = rig_of(e)
+        if rig:
             rigged = os.path.join(ROOT, 'models', 'rigged', rel)
             m['rigged'] = {'file': f'models/rigged/{rel}', 'sha256': sha256(rigged),
-                           'clips': {role: role for role in e['rig']['clips']}}
-            if check.shots_of(e['rig']):
-                m['rigged']['shots'] = check.shots_of(e['rig'])
-            if check.strikes_of(e['rig']):
-                m['rigged']['strikes'] = check.strikes_of(e['rig'])
+                           'clips': {role: role for role in rig['clips']}}
+            if check.shots_of(rig):
+                m['rigged']['shots'] = check.shots_of(rig)
+            if check.strikes_of(rig):
+                m['rigged']['strikes'] = check.strikes_of(rig)
         models[mid] = m
         for u in e['units']:
             names[u] = mid
@@ -261,7 +289,7 @@ def main():
             print('building', rel, flush=True)
             b.build(roster, rel, e, out)
             built[rel] = out
-            if 'rig' in e and rel.removesuffix('.glb') in roster['models']:
+            if rig_of(e) and rel.removesuffix('.glb') in roster['models']:
                 built[f'rigged/{rel}'] = rigged_path(out)
         print('steps in between are in', work)
     finish(roster, built)

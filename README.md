@@ -3,11 +3,11 @@
 Realistic units for [civ.one](https://civ.one)'s 3D map, under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 Most of these I made for civ.one in [Meshy](https://www.meshy.ai): from each text prompt, Meshy made an image with
-Google's Nano Banana, then a model from the image. The rest are a Meshy community model (the Frigate), a molotov from
-OpenGameArt and the Cavalry's sabre from Poly Haven, all CC0. All but the molotov and the sabre are made with AI, and
-each file says so. The set draws 20 unit types: Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen,
-Riflemen, Cavalry, Dragoons, Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate,
-Ironclad and Transport.
+Google's Nano Banana, then a model from the image. The rest are two Meshy community models (the Frigate and the
+Settlers' shovel), a molotov from OpenGameArt and the Cavalry's sabre from Poly Haven, all CC0. All but the molotov and
+the sabre are made with AI, and each file says so. The set draws 20 unit types: Settlers, Warriors, Knights, Explorer,
+Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons, Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber,
+Stealth Bomber, Frigate, Ironclad and Transport.
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D
@@ -18,12 +18,14 @@ map draws each type from one set.
 - **`models/*.glb`:** one glTF binary for each model, facing `+z`, with one baked colour texture (JPEG, 512 px for
   people and 1024 px for the rest), and a PNG at half that size for its owner's colour; the Partisans, Riflemen,
   Marines, Musketmen, Alpine Troops, Cavalry and Dragoons have a second JPEG (256 px), for their molotov, rifle, musket,
-  sabre or carbine. Each was cut
-  down to its budget where it was over (2,000 triangles for a person, 3,000 for a rider or the Settlers' group, 2,500
-  for an aircraft, 3,500 for a ship), and its colour baked into the texture. Each carries its credit in
+  sabre or carbine. The Settlers, a group, have one for each member: the man, the woman and the boy (512 px), the
+  man's shovel and the cart's wheel (256 px) and the cart (1024 px). Each was cut down to its budget where it was over
+  (2,000 triangles for a person, 3,000 for a rider, 4,500 for the Settlers, 2,500 for an aircraft, 3,500 for a ship),
+  and its colour baked into the texture. Each carries its credit in
   `asset.copyright`, and its credit, licence and what was done to it in `asset.extras`.
-- **Standing and floating:** a model stands on its origin, centred across and along, at its real size in metres. A
-  ship floats with its origin at the waterline, its draught under it (`extent.draught`).
+- **Standing and floating:** a model stands on its origin, centred across and along, at its real size in metres (a
+  group, the Settlers, stands where its members are placed about it). A ship floats with its origin at the waterline,
+  its draught under it (`extent.draught`).
 - **The owner's colour:** each model takes its owner's colour on one part, as models-0ad and models-cimpletoon do:
   - **people and riders:** their coat, jacket or other main garment, the Cavalry's and Dragoons' saddle cloths, the
     Knight's caparison, the Crusader's surcoat, caparison and shield, and the Settlers' load;
@@ -45,18 +47,20 @@ map draws each type from one set.
   The Alpine Troops, generated again without ski poles, stand with their arms at their sides and their rifles at the
   trail in their right hands, muzzle forward and a little up, the hand along it (grounded by the foot, its muzzle would
   run up into their thick sleeves); their skis are short, about 0.75 m, all ahead of the heel, as Meshy made them. The
-  Settlers stood naturally already, and the riders sit their horses. The Cavalry trooper was generated again with his
-  right arm stretched out, clear of everything: made with both hands on the reins, his right fist was one surface with
-  the reins, the saddle and his left fist, so it couldn't leave them. Meshy stretched out his left arm instead, so he's
-  mirrored (`stage.mirror`), which leaves his empty scabbard on his right hip. His own sabre's hilt is dropped, and he
-  holds Poly Haven's sabre in his right hand at the carry, upright, its back by his right shoulder, his hand on his
-  thigh. The dragoon was generated again too, his horse standing (the Meshy community model I had galloped, its forelegs
-  tucked up) and both his arms held straight out, clear of the reins and saddle; they're brought down to his sides, his
-  left hand forward by the reins and his right fist round the small of his carbine's stock, at the advance: its butt on
-  his right thigh, upright, leaning a little forward and out. His carbine is the Musketmen's musket, its bayonet fixed,
-  scaled down whole to 1.15 m (so it's slimmer too); his sabre stays sheathed at his left hip. The knight holds his
-  lance upright in his right fist, as he was made; its foot, which lay on his horse's shoulder, is dropped, so it ends
-  in the air below his fist. The crusader holds his sword in his right fist as he was made, its point up and forward.
+  Settlers' man stands between the cart's shafts, holding them at his sides, the woman with her hands folded in front of
+  her waist and the boy with his arms at his sides; and the riders sit their horses. The Cavalry trooper was generated
+  again with his right arm stretched out, clear of everything: made with both hands on the reins, his right fist was one
+  surface with the reins, the saddle and his left fist, so it couldn't leave them. Meshy stretched out his left arm
+  instead, so he's mirrored (`stage.mirror`), which leaves his empty scabbard on his right hip. His own sabre's hilt is
+  dropped, and he holds Poly Haven's sabre in his right hand at the carry, upright, its back by his right shoulder, his
+  hand on his thigh. The dragoon was generated again too, his horse standing (the Meshy community model I had galloped,
+  its forelegs tucked up) and both his arms held straight out, clear of the reins and saddle; they're brought down to
+  his sides, his left hand forward by the reins and his right fist round the small of his carbine's stock, at the
+  advance: its butt on his right thigh, upright, leaning a little forward and out. His carbine is the Musketmen's
+  musket, its bayonet fixed, scaled down whole to 1.15 m (so it's slimmer too); his sabre stays sheathed at his left
+  hip. The knight holds his lance upright in his right fist, as he was made; its foot, which lay on his horse's
+  shoulder, is dropped, so it ends in the air below his fist. The crusader holds his sword in his right fist as he was
+  made, its point up and forward.
 
   A figure is posed by `tools/blender/stance.py`, as its `stance` in `roster.json` says: a skeleton fitted to it where
   it stands in the file, the way each bone should point, any pieces that move whole (the Partisan's molotov, the rifles
@@ -74,7 +78,7 @@ map draws each type from one set.
   Knights' lance. Blender weights each point to the bones near it, and the file's points and normals are moved; nothing
   else in it changes but a mark on the mesh (`extras.posed`).
 - **Rigged and animated:** the Partisans, Riflemen, Marines, Musketmen, Alpine Troops, Explorer, Spy, Warriors,
-  Engineers, Cavalry, Dragoons, Knights and Crusaders, so far.
+  Engineers, Cavalry, Dragoons, Knights, Crusaders and Settlers, so far.
   Each `models/rigged/<model>.glb` is the model as it stands, bound to the skeleton it was posed with, with its clips.
   The Partisans': `idle` (3 s, breathing, looking about and shifting his weight) and `move` (a 1 s stride in place),
   which loop, and `fight` (1.5 s: he steps into the throw and the molotov leaves his hand at 0.5 s, back in it by the
@@ -152,9 +156,32 @@ map draws each type from one set.
   trot's keys scaled to their longer cannons). In `fight` (1.5 s) he raises his sword back over his right shoulder, his
   chest turned to his right, and cuts down and forward at his right front, turning to his left: the blow lands at 0.55 s
   (`strike`). He follows through down and forward past his horse's right shoulder (0.72 s), brings it back up out to his
-  right, clear of its head (1.0 s), to a guard, its point up and ahead (1.25 s), and back. The blade stays about 30
-  cm or more from his horse and its caparison, and 25 cm from his own head. In `die` his sword comes to lie along his side, as the Knights' lance
-  does.
+  right, clear of its head (1.0 s), to a guard, its point up and ahead (1.25 s), and back. The blade stays about 30 cm
+  or more from his horse and its caparison, and 25 cm from his own head. In `die` his sword comes to lie along his
+  side, as the Knights' lance does.
+
+  The Settlers are a group (`members` and `place` in `roster.json`, joined by `tools/blender/join.py`): a man, a woman
+  and a boy, generated standing apart, each taken from the three by a split that keeps only the pieces in a box
+  (`keep`), so they keep the sizes they had together (the man 1.80 m, the woman 1.69 m, the boy 1.50 m); and the
+  handcart from the old Settlers model, cut free of the people who held it (the man's fists and the boy's hand dropped),
+  its wheels cut off at the axle's ends. One wheel turns on the cart, mirrored for the other side, rounded about its
+  hub: Meshy made it a little oval and the cut left its rim jagged, so each of its points is moved out or in to put its
+  outline's corners on a circle (`round`): it never sinks into the ground as it turns, though its rim's longest straight
+  edge lifts it up to 5 cm between its corners. Each person is posed and rigged as a figure of their own, and the rigged
+  file keeps each one's skin, their joints prefixed with their name (`woman_`, `boy_`) but the man's, with the cart and
+  its wheels on nodes of their own. The man holds the shafts at his sides, and the cart tips about its axle, frame by
+  frame, to keep them in his hands (`follow`). Their clips:
+  - `idle` (3 s): the Partisans' weight-shift, the man's hands staying on the shafts.
+  - `move` (1 s, a stride; the map plays half of it for each square walked): the man leans into the pull and the
+    wheels turn once. The woman's skirt is held whole by her hips, her knees at its hem, so only her boots step beneath
+    it.
+  - `work` (2 s, while they build): the man digs with a shovel (a Meshy community model, CC0, shown only in this clip:
+    a prop's `only`), setting it in, levering, lifting and tossing the earth to his right; the woman stoops to sow;
+    the boy crouches to plant and tosses a stone aside; and the cart rests on its front.
+  - `settle` (1.5 s, held at its end): the man lets go and, as the cart tips onto its front, steps forward clear of
+    it; they look about, and the boy points ahead.
+  - `die` (1.5 s): the man falls forward on his face, clear of the cart, the woman topples over backwards, stiffly,
+    and the boy falls back as the Partisans do, his arm flung out away from the cart; the cart tips onto its front.
 
   A figure is rigged by `tools/blender/rig.py`, as its `rig` in `roster.json` says. Each point keeps the four biggest of
   the weights it was posed with (a leg's fading out above the hip, so a step doesn't drag the chest). Each clip is made
@@ -169,14 +196,15 @@ map draws each type from one set.
   off to move on its own (the Partisans', Riflemen's, Musketmen's, Marines', Alpine Troops' and Dragoons'), the piece's,
   `prop`, a child of his right hand's. Each clip keys every joint's turn, the root's place, and any prop's size (the
   molotov's is 0 from just after the throw until it grows back in his hand). A key can also hold the prop as it says
-  rather than as the hand does: where it points, which way its back faces and where its butt goes, carried by the
-  chest as it turns. The hand that holds it, and the other hand, are then bent to reach it, each lying along it as its
-  forearm carries it at the keys, and every clip keys the prop's place on the hand as well. As a hold eases on or off,
-  the elbow's bend is eased with it, the hand sliding along the prop to keep it so; a prop whose `slides` is false
-  (the Marine's rifle, held by its pistol grip) moves with the hand instead. A prop whose `grounded` is false (as
-  these weapons' are) is left out of standing the figure on the ground, so it can leave the ground, or dip into it, as
-  he moves. A clip that plays once starts as the model stands (its feet can be planted there from the start, so they
-  don't slide as it begins), and a loop ends where it starts.
+  rather than as the hand does: where it points, which way its back faces and where its butt goes, carried by the chest
+  as it turns. The hand that holds it, and the other hand, are then bent to reach it, each lying along it as its forearm
+  carries it at the keys, and every clip keys the prop's place on the hand as well. As a hold eases on or off, the
+  elbow's bend is eased with it, the hand sliding along the prop to keep it so; a prop whose `slides` is false (the
+  Marine's rifle, held by its pistol grip) moves with the hand instead. A prop whose `grounded` is false (as these
+  weapons' are) is left out of standing the figure on the ground, so it can leave the ground, or dip into it, as he
+  moves. A prop with `only` is shown only in those loops (the Settlers' shovel, in `work`): its size is 0 in the rest,
+  and as the figure stands. A clip that plays once starts as the model stands (its feet can be planted there from the
+  start, so they don't slide as it begins), and a loop ends where it starts.
 - **`manifest.json`:** the set, as civ.one's library describes a set of models:
   - its licence, with the credit to show wherever it's used (`licence.attribution`), and its credits;
   - the scale it's drawn at, and any model's own where it isn't the set's;
@@ -195,7 +223,10 @@ map draws each type from one set.
     rope), how it's cut (part by part, or wrapped in one new surface, which can be closed over a split piece's slits),
     how it's turned (or mirrored) and sized, how deep a ship floats, the prop put in (the Partisan's molotov, a weapon generated
     apart, or the piece split off), turned to be held as the figure is posed, where its owner's colour goes, how a
-    figure is posed, how it's rigged and its clips, its budget, and its scale where it isn't the set's.
+    figure is posed, how it's rigged and its clips, its budget, and its scale where it isn't the set's;
+  - a group (the Settlers): its members, each as a model is (one taken from an original with several by `keep`, or
+    the piece split off, `piece`), and where each is placed (`place`: a figure where it stands, a thing that rolls
+    following a figure's hands or keyed, and its wheels).
 
   The set's scale draws a 1.8 m person as tall as the other sets' people, 0.168 squares. The 3D map draws units
   bigger than life, so the rest have scales of their own, close to models-cimpletoon's sizes: riders 0.21 to 0.22
@@ -229,7 +260,7 @@ model is built again from its original. `check.py` checks each rule's form, not 
 
 The originals:
 - **Mine:** generated in my Meshy account, and too big to keep here (up to 140 MB each). I've kept them.
-- **The Meshy community model:** its post's GLB download, which needs a Meshy account.
+- **The Meshy community models:** their posts' GLB downloads, which need a Meshy account.
 - **The molotov:** [`Molotov.zip`](https://opengameart.org/sites/default/files/Molotov.zip) from its OpenGameArt page.
 - **The sabre:** Poly Haven's [Wooden Handle Saber](https://polyhaven.com/a/wooden_handle_saber), as Summer Engine's
   [asset store](https://www.summerengine.com/asset-store/library-sabre) has it, in one GLB (its node and textures are

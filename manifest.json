@@ -7,13 +7,22 @@
  "licence": {
   "name": "CC0 1.0",
   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "attribution": "Models generated for civ.one by dom111 with Meshy, a Meshy community model, Lucian Pavel's Lowpoly Molotov and Ulan Cabanilla's Wooden Handle Saber (Poly Haven), all CC0 1.0: reduced, rebaked, given their owner's colour and converted by dom111. All but the molotov and the sabre are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+  "attribution": "Models generated for civ.one by dom111 with Meshy, two Meshy community models, Lucian Pavel's Lowpoly Molotov and Ulan Cabanilla's Wooden Handle Saber (Poly Haven), all CC0 1.0: reduced, rebaked, given their owner's colour and converted by dom111. All but the molotov and the sabre are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
  },
  "credits": [
   {
    "work": "Models generated for civ.one",
    "author": "dom111",
    "url": "https://github.com/civ-clone/models-realistic-cc0",
+   "licence": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "work": "Worn Iron Digging Shovel",
+   "author": "Nope (Meshy community)",
+   "url": "https://www.meshy.ai/posts/worn-iron-digging-shovel-01a08c1f-d234-72f3-aced-7adf157ef2af",
    "licence": {
     "name": "CC0 1.0",
     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -51,23 +60,36 @@
  "models": {
   "settlers": {
    "file": "models/settlers.glb",
-   "sha256": "e302e2c1bf593d1f15cac3955c2079dea0b715a8aba8512e785407385831f32a",
+   "sha256": "1d35e8adafab94051816b6020c4929a2a26f6ce77bc3c89436c644b76cc34f25",
    "extent": {
     "across": [
-     -0.879,
-     0.879
+     -1.213,
+     1.253
     ],
     "along": [
-     -1.161,
-     1.161
+     -1.39,
+     0.736
     ],
-    "height": 1.85
+    "height": 1.962
    },
-   "triangles": 2985,
+   "triangles": 4476,
    "from": [
+    "https://github.com/civ-clone/models-realistic-cc0",
+    "https://www.meshy.ai/posts/worn-iron-digging-shovel-01a08c1f-d234-72f3-aced-7adf157ef2af",
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "generated; rewrapped; the owner's colour on the cart's load"
+   "made": "generated; the man, the woman and the boy taken from the three, the cart cut free of the old Settlers and its wheel split off; rewrapped; the owner's colour on the cart's load; posed, the man with a shovel to dig; joined, the wheel rounded and put on both sides",
+   "rigged": {
+    "file": "models/rigged/settlers.glb",
+    "sha256": "9c5e047d342c6f87b278ba01ced005ceaa4bbe5cae64c780e4551c4761e3dd37",
+    "clips": {
+     "idle": "idle",
+     "move": "move",
+     "die": "die",
+     "settle": "settle",
+     "work": "work"
+    }
+   }
   },
   "warrior": {
    "file": "models/warrior.glb",

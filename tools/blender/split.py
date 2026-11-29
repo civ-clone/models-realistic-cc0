@@ -27,6 +27,14 @@ and build.py stages the body by its own box, as it would without a split (STAGIN
 if what it drops moves that box by more than a millimetre (something reaching past the rest of the figure, below his
 boots, say): the stance's joints were fitted to the box as it was.
 
+`keep`, a box (ranges of x, y or z, low to high, in the same frame), takes one figure, or one thing, out of an original
+that has several: each of the original's pieces (its faces joined through their points) whose middle (the middle of its
+faces' box) lies outside it is left out whole, before the chains and drops take what they take of the rest. It fails
+unless it leaves some out and keeps some. The body is then staged as the original was, as with chains (build.py hands
+normalise.py the staging), not by its own box: so figures taken from one original keep its scale and their places in
+it, and a thing joined to one of them (a cart at a man's hands, say) can be cut free of him with `drop` though it
+moves the box.
+
 Whatever of the body the cut leaves unconnected (points joined by place, as originals split them along texture seams)
 goes too: scraps of the piece left behind. Each connected piece of the original keeps its largest remaining part; a
 part the cut didn't touch stays as it was.
@@ -51,7 +59,7 @@ piece cut away down its middle comes out as thick as that half.) Either way, cut
 cut.py), which wraps both in one closed surface and seals the slits left along the edge that lay against the body;
 without `mirror`, cut it with `parts`, which keeps its open shape as it is.
 
-Prints SPLIT with the counts, for the record."""
+Prints SPLIT with the counts (and with `keep`, how many pieces it left out), for the record."""
 import bmesh
 import bpy
 import json
@@ -65,7 +73,7 @@ import numpy as np
 a = sys.argv[sys.argv.index('--') + 1:]
 src, body_out, piece_out, rule_path, staging_out = a[:5]
 rule = json.load(open(rule_path))
-stage, chains = rule['stage'], rule.get('chains', [])
+stage, chains, keep = rule['stage'], rule.get('chains', []), rule.get('keep')
 depth = np.array(rule.get('depth', [0, 0, 1]), dtype=float)
 depth /= np.linalg.norm(depth)
 
@@ -166,13 +174,6 @@ def picked_by(chains):
 
 pick = picked_by(chains)
 drop = picked_by(rule.get('drop', [])) & ~pick
-picked = int(pick.sum())
-if chains and (picked == 0 or picked == nf):
-    raise RuntimeError(f'Error: the chains pick {picked} of the {nf} faces')
-if not chains and not drop.any():
-    raise RuntimeError('Error: a rule with only drop should drop something')
-if (pick | drop).all():
-    raise RuntimeError(f'Error: the rule takes all {nf} faces, leaving no body')
 
 # Points joined by place; each connected piece of the original keeps its largest part left by the cut.
 key = np.round(V / (np.linalg.norm(mx - mn) * 1e-6)).astype(np.int64)
@@ -202,6 +203,31 @@ def components(faces):
 
 every = np.arange(nf)
 whole = components(every)
+# `keep`: the original's pieces whose middle lies outside the box are left out whole, before the chains take their part.
+out = np.zeros(nf, dtype=bool)
+left_out = 0
+if keep is not None:
+    ids, inv = np.unique(whole, return_inverse=True)
+    lo, hi = np.full((len(ids), 3), np.inf), np.full((len(ids), 3), -np.inf)
+    np.minimum.at(lo, inv, F); np.maximum.at(hi, inv, F)
+    inside = np.ones(len(ids), dtype=bool)
+    for i, ax in enumerate('xyz'):
+        if ax in keep:
+            inside &= ((lo[:, i] + hi[:, i]) / 2 >= keep[ax][0]) & ((lo[:, i] + hi[:, i]) / 2 <= keep[ax][1])
+    if not inside.any() or inside.all():
+        raise RuntimeError(f'Error: keep holds {int(inside.sum())} of the original\'s {len(ids)} pieces: it should '
+                           'leave some out and keep some')
+    out = ~inside[inv]
+    left_out = int((~inside).sum())
+    pick &= ~out
+    drop = (drop | out) & ~pick
+picked = int(pick.sum())
+if chains and (picked == 0 or picked == nf):
+    raise RuntimeError(f'Error: the chains pick {picked} of the {nf} faces')
+if not chains and keep is None and not drop.any():
+    raise RuntimeError('Error: a rule with only drop should drop something')
+if (pick | drop).all():
+    raise RuntimeError(f'Error: the rule takes all {nf} faces, leaving no body')
 sides, side_face = [], []
 for k in range(int(loop_total.max())):  # each face's k-th side, where it has one
     has = loop_total > k
@@ -480,6 +506,8 @@ keep_only(piece, pick)
 Mb = np.eye(4); Mb[:3, :3] = R * s; Mb[:3, 3] = fix - (R @ c) * s  # the original's frame to the staged one
 json.dump({'matrix': Mb.tolist()}, open(staging_out, 'w'))
 report = {'faces': nf, 'picked': int(pick.sum()), 'dropped': int(drop.sum()), 'debris': int(debris.sum())}
+if keep is not None:
+    report['left out'] = {'pieces': left_out, 'faces': int(out.sum())}
 for ob, name, out in ((obj, 'body', body_out),) + (((piece, 'piece', piece_out),) if chains else ()):
     if name == 'body':
         closed, kept, peeled = close_holes(ob)
@@ -488,7 +516,7 @@ for ob, name, out in ((obj, 'body', body_out),) + (((piece, 'piece', piece_out),
         off = max(float(np.abs(Sa.min(0) - Sb.min(0)).max()), float(np.abs(Sa.max(0) - Sb.max(0)).max()))
         report[name] = {'holes closed': closed, 'holes the original had': kept, 'faces peeled': peeled,
                         'own box off (mm)': round(off * 1000, 1)}
-        if not chains and off > 0.001:  # staged by its own box, it would be sized and placed away from its joints
+        if not chains and keep is None and off > 0.001:  # staged by its own box, it would be sized and placed away from its joints
             raise RuntimeError(f'Error: what the rule drops moves the body\'s box by {off * 1000:.1f} mm: '
                                'one that only drops should leave the box as it was')
     else:  # in the staged frame, where the rule (and a prop's `top`) gives places
