@@ -3,7 +3,11 @@
 - **The roster** says only what build.py reads, with values of the right kind. Each model is named as civ.one's build
   takes it (lowercase letters, digits and dashes), draws unit types the engine has, or specials civ.one's 3D map
   draws (or both), and is built from sources the roster lists, each with its page, licence, where its file came from
-  (and, for a zip, the GLB in it) and that file's SHA-256. Every source's licence is one this set's licence allows.
+  (and, for a zip, the GLB in it) and that file's SHA-256. Every source's licence is one this set's licence allows. A
+  source made with AI says so (`ai`), and with what where it isn't Meshy (`ai_with`, "" where its page doesn't say;
+  a generated one is Meshy's). A special is named by its feature, or by its feature on a terrain (`Tundra:Game`,
+  capitalised as the engine's terrains are), never `River`; a model that draws only specials has no scale of its own,
+  a fish's model is centred on its middle (`centre`), and a whale's floats at a draught.
 - **The manifest** is the set as civ.one's library reads it: schema 1, kind `models`, the roster's id, name, licence
   (with the credit to show, `licence.attribution`) and scale, and its credits as build.py writes them. Its models are
   the roster's, no more and no fewer, and each unit type is drawn by one model, the one the roster says; each special
@@ -26,7 +30,7 @@
     grey and alpha or RGBA), no bigger than the baked texture, whose alpha is 0 somewhere, and where it is, its colour
     no darker than a grey of 70 in 255, so the owner's colour isn't drawn dark; and no other PNG;
   - its credit, licence and changes in `asset.extras`, and its credit in `asset.copyright`, as build.py writes them,
-    saying where it was made with AI.
+    saying where it was made with AI (and with what, where its sources say).
 - **Each model stands as its roster says:** on the ground (or floating at its draught, or, with `centre`, its middle at
   its origin, as a fish swims), centred across and along, and
   as tall or long as its size. A model with a prop is checked for its draught and grounding only, as its prop reaches
@@ -1451,6 +1455,8 @@ def main():
             problem(f'{where}: ai should be true or false')
         if 'ai_with' in src and not (src.get('ai') is True and isinstance(src['ai_with'], str)):
             problem(f'{where}: ai_with names what a source made with AI was made with ("" where its page doesn\'t say)')
+        if src.get('generated') and src.get('ai_with', 'Meshy') != 'Meshy':
+            problem(f'{where}: a generated source was made in Meshy (ai_with, if it says, is "Meshy")')
     models = roster.get('models', {})
     drawn = {}
     for mid, e in models.items():
@@ -1473,7 +1479,7 @@ def main():
                 problem(f'{where}: {k!r} is not a special civ.one draws, as a feature or a feature on a terrain')
         if len(set(map(str, specials))) != len(specials):
             problem(f'{where}: names a special twice')
-        if specials and 'scale' in e:
+        if specials and not e.get('units') and 'scale' in e:
             problem(f'{where}: a special\'s model has no scale of its own: the map sizes its herd')
         stage = e.get('stage') if isinstance(e.get('stage'), dict) else {}
         named = {k.split(':')[-1] for k in specials if isinstance(k, str)}

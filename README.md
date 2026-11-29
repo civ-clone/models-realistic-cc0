@@ -223,7 +223,7 @@ map draws each type from one set.
     model, or a herd's models, drawn in turn (the three horses).
 - **`roster.json`:** what's built, and how:
   - each source: its page, author and licence, where its file came from and that file's SHA-256, and, for the ones I
-    made, the prompt;
+    made, the prompt; whether it's made with AI (`ai`), and with what where it isn't Meshy (`ai_with`);
   - each model: the unit types it draws, or the specials (`specials`), its source, a piece its original fuses to the
     figure and how it's split off (`split`: the Rifleman's rifle, made whole from its mirror image) or what's dropped
     before it's cut (the Explorer's rope), how it's cut (part by part, or wrapped in one new surface, which can be
