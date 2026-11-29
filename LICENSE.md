@@ -11,9 +11,10 @@ They come from four kinds of source, all CC0:
 - **Made for civ.one:** I generated these in [Meshy](https://www.meshy.ai) on a paid plan: from each text prompt,
   Meshy made an image with Google's Nano Banana, then a model from the image. Meshy's terms (section 3.2) make what I
   generate on a paid plan mine, and I dedicate them to the public domain. They're made with AI.
-- **Two Meshy community models:** the Frigate and the Settlers' shovel are posts on Meshy's community, CC0 under
-  section 3.3 of Meshy's Terms of Service (as updated on 19 September 2026), as each post's own record says. They're
-  made with AI.
+- **Two Meshy community models:** the Frigate is a post on Meshy's community, CC0 under section 3.3 of Meshy's Terms of
+  Service (as updated on 19 September 2026), as the post's own record says. The Settlers' shovel, "Worn Iron Digging
+  Shovel", is a post its author, Nope, dedicated to the public domain under CC0, as its page and its record say. Both
+  are made with AI.
 - **Lowpoly Molotov:** by [Lucian Pavel](https://opengameart.org/content/lowpoly-molotov) on OpenGameArt, CC0.
 - **Wooden Handle Saber:** by Ulan Cabanilla on [Poly Haven](https://polyhaven.com/a/wooden_handle_saber), CC0, for
   the Cavalry.
