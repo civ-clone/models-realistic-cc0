@@ -80,7 +80,8 @@
     numbers and turns that are unit quaternions. Each starts where its model stands (its first keys its joints as
     they're bound) and plays in place (its joints' middle and its top joints within CLIP_IN_PLACE of where they
     started across the ground, at every key), and a loop ends where it starts (its joints within CLIP_GAP of where
-    they started); and it has no more than CLIP_JOINTS joints;
+    they started), no clip keyed more than CLIP_FPS times a second; and it has no more than CLIP_JOINTS joints, their
+    names alike in none of them once three.js cleans them, and is no bigger than CLIP_BYTES;
   - the manifest gives its file, SHA-256 and clips (`rigged`).
 """
 import hashlib
@@ -149,6 +150,8 @@ FPS = 24  # as blender/rig.py samples clips
 CLIP_GAP = 0.001  # how far a source's own looping clip may end from where it starts, metres (clips.py closes the seam)
 CLIP_JOINTS = 40  # the most joints a source's own skeleton keeps, as civ.one's 3D map asks of a special's rigged copy
 CLIP_IN_PLACE = 0.25  # metres: how far a source's own clip may move its joints' middle or its top joints across the ground
+CLIP_FPS = 30  # the most keys a second a source's own clip may have, as the map draws idles at about 30 a second
+CLIP_BYTES = 2_000_000  # the biggest a rigged figure with its source's own clips may be, as the map asks
 CLIP_LOOP = (3, 12)  # how long, in seconds, a source's own looping clip may be, as the map plays a special's idle
 EASES = ('stop', 'through', 'hit', 'snap')
 LOOPS = {'idle', 'move', 'work'}
@@ -994,6 +997,11 @@ def check_clipped(rel, entry):
             raise glb.Bad('its joints should each be once, each named, no two alike')
         if len(joints) > CLIP_JOINTS:
             raise glb.Bad(f'it has {len(joints)} joints, more than the {CLIP_JOINTS} the map asks for')
+        clean = [re.sub(r'[\[\]\.:/]', '', re.sub(r'\s', '_', n)) for n in names]  # as three.js cleans a node's name
+        if len(set(clean)) != len(clean):
+            raise glb.Bad('two of its joints\' names are alike once three.js takes out what it can\'t bind by ([].:/)')
+        if os.path.getsize(os.path.join(ROOT, 'models', rel)) > CLIP_BYTES:
+            raise glb.Bad(f'it\'s bigger than the {CLIP_BYTES:,} bytes the map asks for')
         parent = {c: i for i, n in enumerate(nodes) for c in n.get('children', [])}
         scene = gltf['scenes'][gltf.get('scene', 0)]['nodes']
         roots = [i for i in scene if nodes[i].get('name') == 'skeleton']
@@ -1072,6 +1080,8 @@ def check_clipped(rel, entry):
                     raise glb.Bad(f'clip {role} should run from 0 to {length:.4g} s, its times in order, their min and '
                                   'max given, each joint keyed at the same times')
                 count = len(times)
+                if (count - 1) / max(length, 1e-9) > CLIP_FPS + 1e-6:
+                    raise glb.Bad(f'clip {role} has more than {CLIP_FPS} keys a second')
                 vals = glb.accessor(gltf, binary, s_['output'])
                 if len(vals) != count or any(not all(math.isfinite(c) for c in v) for v in vals) or (
                         path == 'rotation' and any(abs(math.sqrt(sum(c * c for c in v)) - 1) > 1e-3 for v in vals)):

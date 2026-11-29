@@ -11,8 +11,8 @@ textures are MODEL's, untouched, so it stands as MODEL does until a clip moves i
   them, as civ.one's 3D map asks of a special's rigged copy. Whatever KEPT has above its top joints (the staging, and its
   author's own nodes) is put into them, as it stands where the model was posed: it must turn and scale them evenly (no
   stretch), and what its clips move there is left out, so each clip plays in place, as is what they move on a node
-  below a joint that isn't one (a part on a node of its own moves with the joint above it); the report names those
-  nodes (`left_out`). A node between two joints is put into the joint below it.
+  below a joint that isn't one (a part on a node of its own moves with the joint above it); the report names the
+  nodes left out, above and below (`left_out`). A node between two joints is put into the joint below it.
 - **Bound where the model stands:** each joint where it is at `pose` (that clip at that frame). Each of MODEL's points
   takes the joints and weights of the points of KEPT's meshes nearest it, as they stand so (a skinned point's own, a
   point of a mesh on a node its joint's alone): the nearest's where it's within NEAR, else those of the SPREAD nearest,
@@ -23,7 +23,8 @@ textures are MODEL's, untouched, so it stands as MODEL does until a clip moves i
   hasn't: a folded joint's points move with that joint instead, and the joints below it hang from it, moving as they
   did. The one folded first is the one whose points would move least off where it puts them (each point's weight times
   how far, at every STEP-th frame of the clips), so a chain (a trunk, a tail) keeps joints along its length; a joint on
-  one side is folded with its twin on the other (`.L` and `.R`, and the like), so both sides move alike. The report
+  one side is folded with its twin on the other (the joint at its mirror image across the model's middle, as its
+  source's skin binds them, within TWIN of its greatest extent), so both sides move alike. The report
   says how far any of MODEL's points then moves, at any frame, off where it would with all of KEPT's joints
   (`folded_off_m`).
 - **The clips** by role (idle, move and work loop; fight, die and settle play once), each KEPT's clip of that name
@@ -58,6 +59,7 @@ STEP = 3  # folding joints, the frames looked at to choose which: every STEP-th
 START = 1e-3  # metres: how far a joint may be, as a clip starts, from where it's bound (so, where the model stands)
 START_DEG = 0.5  # and how far turned
 IN_PLACE = 0.25  # metres: how far the joints' middle, or a top joint, may move across the ground in a clip
+TWIN = 0.02  # how near a joint's mirror image its twin on the other side is: a share of the greatest extent
 SEAM = 0.03  # how far a loop's last frame may be from its first, to be spread across it: a share of the greatest extent
 LOOPS = {'idle', 'move', 'work'}
 STILL = 1e-5  # a place or size that stays this near (a share of it) as it's bound through a clip isn't keyed
@@ -132,21 +134,6 @@ def quat_mul(a, b):
 
 def quat_conj(q):
     return np.array([-q[0], -q[1], -q[2], q[3]])
-
-
-def twin(name):
-    """A joint's twin on the other side, by its name: `.L` and `.R`, `_L_` and `_R_`, and the like; or None."""
-    for a, b in (('.L', '.R'), ('_L', '_R'), ('.l', '.r'), ('_l', '_r'), ('Left', 'Right')):
-        if name.endswith(a):
-            return name[:-len(a)] + b
-        if name.endswith(b):
-            return name[:-len(b)] + a
-    for a, b in (('_L_', '_R_'), ('.L.', '.R.'), ('Left', 'Right'), ('RigL', 'RigR')):
-        if a in name:
-            return name.replace(a, b, 1)
-        if b in name:
-            return name.replace(b, a, 1)
-    return None
 
 
 def slerp(a, b, u):
@@ -372,7 +359,7 @@ def main():
                 moved.setdefault(tgt['node'], {})[tgt['path']] = sampler
                 times_in = [v[0] for v in glb.accessor(kept, kbin, sampler['input'])]
                 span = [min(span[0], times_in[0]), max(span[1], times_in[-1])]
-            elif any(a in jset for a in ancestors(tgt['node'])):
+            else:  # above the skeleton, or a node below a joint that isn't one
                 left_out.add(knodes[tgt['node']].get('name', str(tgt['node'])))
         if not moved:
             fail(f'its clip {name!r} moves none of its joints')
@@ -461,8 +448,14 @@ def main():
             return [e, t] if t is not None and t != e and t in living and t not in tops else [e]
 
         costs = {}  # joint -> (the joint above it then, its cost)
-        by_name = {knodes[j].get('name', ''): j for j in joints}
-        twins = {j: by_name.get(twin(knodes[j].get('name', ''))) for j in joints}
+        # Twins: two joints each at the other's mirror image across the model's middle (x = 0), as its source's skin
+        #  binds them (which an author makes alike on both sides, where a pose may not be), within TWIN of its extent.
+        rest_at = np.array([np.linalg.inv(ibm[k])[:3, 3] for k in range(len(joints))])
+        mirror = rest_at * [-1, 1, 1]
+        apart = np.linalg.norm(mirror[:, None, :] - rest_at[None, :, :], axis=2)
+        nearest = apart.argmin(axis=1)
+        twins = {j: joints[nearest[k]] for k, j in enumerate(joints)
+                 if nearest[k] != k and nearest[nearest[k]] == k and apart[k, nearest[k]] < TWIN * size}
         while len(living) > MAX_JOINTS:
             for e in living - set(tops):
                 if e not in costs or costs[e][0] != up(e):
