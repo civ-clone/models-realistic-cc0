@@ -13,8 +13,9 @@ They come from five kinds of source, all CC0:
   generate on a paid plan mine, and I dedicate them to the public domain. They're made with AI.
 - **Three Meshy community models:** the Frigate is a post on Meshy's community, CC0 under section 3.3 of Meshy's Terms
   of Service (as updated on 19 September 2026), as the post's own record says. The Settlers' shovel, "Worn Iron Digging
-  Shovel", by Nope, and the bison, "Hyper-realistic American bison", by miguel.parra2000.mp, are posts their authors
-  dedicated to the public domain under CC0, as their pages and their records say. All three are made with AI.
+  Shovel", by Nope, and the bison by miguel.parra2000.mp (a post with no title, its page titled by its prompt,
+  "Hyper-realistic 3D model of an American bison…"), are posts their authors dedicated to the public domain under CC0,
+  as their pages and their records say. All three are made with AI.
 - **Lowpoly Molotov:** by [Lucian Pavel](https://opengameart.org/content/lowpoly-molotov) on OpenGameArt, CC0.
 - **Wooden Handle Saber:** by Ulan Cabanilla on [Poly Haven](https://polyhaven.com/a/wooden_handle_saber), CC0, for
   the Cavalry.

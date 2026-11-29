@@ -486,14 +486,14 @@
       "sha256": "dfc99fbf8b90f33cd26d2a28394e98684bfb2fd520fcb0197bcae34ea98cc40f"
     },
     "meshy-bison": {
-      "work": "Hyper-realistic American bison",
+      "work": "Hyper-realistic 3D model of an American bison",
       "author": "miguel.parra2000.mp (Meshy community)",
       "url": "https://www.meshy.ai/posts/019691d1-dd2d-7b9c-b3fa-a0b6a22337fa",
       "licence": {
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "note": "Made with AI (Meshy 5, from a text prompt) by its author, who dedicated it to the public domain on Meshy.",
+      "note": "Made with AI (Meshy 5, from a text prompt) by its author, who dedicated it to the public domain on Meshy. Its post has no title of its own: its page is titled by its prompt, whose first words these are.",
       "ai": true,
       "file": "the GLB from its Meshy page's Download (Meshy_AI_Hyper_realistic_3D_model_of_an_American_20250502_texture.glb)",
       "sha256": "4e8a6371265023068699c89b3f61c35f1ab23a28e96aa8d4b6a026dad6268299"

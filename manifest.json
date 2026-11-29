@@ -56,7 +56,7 @@
    }
   },
   {
-   "work": "Hyper-realistic American bison",
+   "work": "Hyper-realistic 3D model of an American bison",
    "author": "miguel.parra2000.mp (Meshy community)",
    "url": "https://www.meshy.ai/posts/019691d1-dd2d-7b9c-b3fa-a0b6a22337fa",
    "licence": {
@@ -773,7 +773,7 @@
   },
   "bison": {
    "file": "models/bison.glb",
-   "sha256": "d326acaed13354e95a821d1d4ff9f834a5440ca6b7f41e6e3f5414f5c43fc77d",
+   "sha256": "8cde5c3dce3dc8b7e986e1bcf622145d0e2178c4fa3097e3f6726b4a270db513",
    "extent": {
     "across": [
      -0.522,
