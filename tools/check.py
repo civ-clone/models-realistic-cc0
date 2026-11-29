@@ -68,17 +68,19 @@
     a point that bone alone moves (on something it carries whole, as the weapon should be);
   - the manifest gives its file, SHA-256, clips, and any shots and strikes by clip (`rigged`).
 - **Each model's own clips** (`clips`, blender/clips.py) are its source's, by role, each a clip and the frames it runs
-  from and to (from 0, the last after the first), on a model with no stance, rig or prop, whose stage doesn't keep its
-  source's hierarchy, and poses it, if at all, as a clip and a frame. Its rigged figure, `models/rigged/<model>.glb`:
+  from and to (from 0, the last after the first; a loop CLIP_LOOP seconds long), on a model with no stance, rig or
+  prop, whose stage doesn't keep its source's hierarchy or mirror it, and poses it as its clips begin (each clip's
+  own name and first frame are its pose). Its rigged figure, `models/rigged/<model>.glb`:
   - one skin, its joints each named, no two alike, hanging from one root node, `skeleton`, with no transform, each
     where its inverse bind matrix undoes, so it stands as its model does; its mesh, materials and images are its
     model's, with no morph targets, and four joints and weights to each point, the weights adding up to one, no joint
     twice;
   - its clips are the roster's, each running from 0 to its length (its frames at 24 a second, its times in order and
     their min and max given), keying its joints' places, turns and sizes, each once, linearly, with values that are
-    numbers and turns that are unit quaternions. A loop runs CLIP_LOOP seconds, ends where it starts (its joints
-    within CLIP_GAP of where they started) and plays in place, its top joints within 0.25 m of where they started
-    across the ground; and it has no more than CLIP_JOINTS joints;
+    numbers and turns that are unit quaternions. Each starts where its model stands (its first keys its joints as
+    they're bound) and plays in place (its joints' middle and its top joints within CLIP_IN_PLACE of where they
+    started across the ground, at every key), and a loop ends where it starts (its joints within CLIP_GAP of where
+    they started); and it has no more than CLIP_JOINTS joints;
   - the manifest gives its file, SHA-256 and clips (`rigged`).
 """
 import hashlib
@@ -146,6 +148,7 @@ MUZZLE_NEAR = 0.02  # how near a rig's own muzzle must be to a point its bone al
 FPS = 24  # as blender/rig.py samples clips
 CLIP_GAP = 0.001  # how far a source's own looping clip may end from where it starts, metres (clips.py closes the seam)
 CLIP_JOINTS = 40  # the most joints a source's own skeleton keeps, as civ.one's 3D map asks of a special's rigged copy
+CLIP_IN_PLACE = 0.25  # metres: how far a source's own clip may move its joints' middle or its top joints across the ground
 CLIP_LOOP = (3, 12)  # how long, in seconds, a source's own looping clip may be, as the map plays a special's idle
 EASES = ('stop', 'through', 'hit', 'snap')
 LOOPS = {'idle', 'move', 'work'}
@@ -481,9 +484,13 @@ def check_clips(where, e):
     st = e.get('stage') if isinstance(e.get('stage'), dict) else {}
     if st.get('keep'):
         problem(f'{where}: its model stands as one mesh, so its stage doesn\'t keep its source\'s hierarchy')
+    if st.get('mirror'):
+        problem(f'{where}: its model is bound to its source\'s skeleton as it stands, so its stage doesn\'t mirror it')
     pose = st.get('pose')
-    if 'pose' in st and not (isinstance(pose, list) and len(pose) == 2 and isinstance(pose[0], str) and whole(pose[1], -1)):
-        problem(f'{where}: its stage\'s pose should be a clip of its source and a frame, [name, frame]')
+    if not (isinstance(pose, list) and len(pose) == 2 and isinstance(pose[0], str) and whole(pose[1], -1)):
+        problem(f'{where}: its stage should pose it as its clips begin, a clip of its source and a frame, [name, frame]')
+    elif isinstance(clips, dict) and any(isinstance(c, list) and c[:2] != pose for c in clips.values()):
+        problem(f'{where}: each clip should begin where its model stands, as its stage poses it ({pose})')
 
 
 def check_rig(where, rig, stance):
@@ -1045,40 +1052,53 @@ def check_clipped(rel, entry):
         if set(anims) != set(entry['clips']) or len(anims) != len(gltf.get('animations', [])):
             raise glb.Bad(f'its clips should be {sorted(entry["clips"])}, each once')
         tops = [j for j in joints if parent.get(j) == roots[0]]
+        rest = {i: {k: v for k, v in nodes[i].items() if k in ('translation', 'rotation', 'scale')} for i in joints}
+        defaults = {'translation': [0, 0, 0], 'rotation': [0, 0, 0, 1], 'scale': [1, 1, 1]}
         for role, (_, first, last) in entry['clips'].items():
             anim, length = anims[role], (last - first) / FPS
-            seen, at = set(), {0: {}, 1: {}}
+            keyed = {}  # node -> path -> its values, key by key
+            count = None
             for ch in anim['channels']:
                 s_ = anim['samplers'][ch['sampler']]
                 t, path = ch['target'], ch['target'].get('path')
-                key = (t.get('node'), path)
-                if t.get('node') not in joints or path not in ('translation', 'rotation', 'scale') or key in seen or \
-                        s_.get('interpolation', 'LINEAR') != 'LINEAR':
+                if t.get('node') not in joints or path not in ('translation', 'rotation', 'scale') or \
+                        path in keyed.get(t.get('node'), {}) or s_.get('interpolation', 'LINEAR') != 'LINEAR':
                     raise glb.Bad(f'clip {role} should key its joints\' places, turns and sizes, each once, linearly')
-                seen.add(key)
                 times = [v[0] for v in glb.accessor(gltf, binary, s_['input'])]
                 acc = gltf['accessors'][s_['input']]
                 if abs(times[0]) > 1e-6 or abs(times[-1] - length) > 1e-4 or acc.get('min') != [min(times)] or \
-                        acc.get('max') != [max(times)] or any(b <= a for a, b in zip(times, times[1:])):
+                        acc.get('max') != [max(times)] or any(b <= a for a, b in zip(times, times[1:])) or \
+                        count not in (None, len(times)):
                     raise glb.Bad(f'clip {role} should run from 0 to {length:.4g} s, its times in order, their min and '
-                                  'max given')
+                                  'max given, each joint keyed at the same times')
+                count = len(times)
                 vals = glb.accessor(gltf, binary, s_['output'])
-                if any(not all(math.isfinite(c) for c in v) for v in vals) or (
+                if len(vals) != count or any(not all(math.isfinite(c) for c in v) for v in vals) or (
                         path == 'rotation' and any(abs(math.sqrt(sum(c * c for c in v)) - 1) > 1e-3 for v in vals)):
                     raise glb.Bad(f'clip {role} has a value that isn\'t a number, or a turn that isn\'t a unit quaternion')
-                for e_, v in ((0, vals[0]), (1, vals[-1])):
-                    trs = at[e_].setdefault(t['node'], {})
-                    trs[path] = list(v)
-            ends = [{j: world(j, {i: glb.local_matrix({**{k: v for k, v in nodes[i].items() if k not in ('translation', 'rotation', 'scale', 'matrix')}, **{k: v for k, v in nodes[i].items() if k in ('translation', 'rotation', 'scale')}, **p})
-                                  for i, p in at[e_].items()}) for j in joints} for e_ in (0, 1)]
+                if not same(list(vals[0]), rest[t['node']].get(path, defaults[path]), path, 1e-4):
+                    raise glb.Bad(f'clip {role} should start where its model stands, its joints as they\'re bound '
+                                  f'({nodes[t["node"]].get("name")}\'s {path} isn\'t)')
+                keyed.setdefault(t['node'], {})[path] = vals
+
+            def placed(k):  # every joint's world matrix at key k
+                return {j: world(j, {i: glb.local_matrix({**rest[i], **{p_: list(v[k]) for p_, v in ps.items()}})
+                                     for i, ps in keyed.items()}) for j in joints}
+
+            first_, last_ = placed(0), placed(count - 1)
             if role in LOOPS:
                 gap = max(math.dist([a[r][3] for r in range(3)], [b[r][3] for r in range(3)])
-                          for a, b in zip(ends[0].values(), ends[1].values()))
+                          for a, b in zip(first_.values(), last_.values()))
                 if gap > CLIP_GAP:
                     raise glb.Bad(f'clip {role} loops, but its joints end up to {gap:.3f} m from where they start')
-                drift = max(math.hypot(ends[1][j][0][3] - ends[0][j][0][3], ends[1][j][2][3] - ends[0][j][2][3]) for j in tops)
-                if drift > 0.25:
-                    raise glb.Bad(f'clip {role} loops in place, but its root ends {drift:.2f} m from where it starts')
+            middle0 = [sum(first_[j][r][3] for j in joints) / len(joints) for r in (0, 2)]
+            for k in range(count):  # in place: its joints' middle, and its top joints, across the ground
+                at_k = first_ if k == 0 else placed(k)
+                middle = [sum(at_k[j][r][3] for j in joints) / len(joints) for r in (0, 2)]
+                drift = max([math.dist(middle, middle0)] + [math.hypot(at_k[j][0][3] - first_[j][0][3],
+                                                                         at_k[j][2][3] - first_[j][2][3]) for j in tops])
+                if drift > CLIP_IN_PLACE:
+                    raise glb.Bad(f'clip {role} should play in place, but moves {drift:.2f} m across the ground')
     except (glb.Bad, KeyError, TypeError, ValueError, IndexError, AttributeError) as e:
         problem(f'models/{rel}: {e}')
 

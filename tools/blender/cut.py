@@ -13,6 +13,8 @@ cut off a figure, which an open surface's voxels would leave a sliver of, and ke
 voxel (a little thinner, smoothed). The reach should be at least one and a half voxels (check.py holds it to that, and
 DEPTH to 8 or under, as the closing works in a box of voxels). A long thin piece wants a coarse DEPTH (7): cut far
 down from fine voxels, a rifle's barrel collapses to a spike.
+CUT_POSE ("clip,frame") makes a rewrap from the model as that clip of its skeleton poses it at that frame, rather than
+as its skin binds it (a model cut part by part keeps its skeleton, and normalise.py poses it after).
 Writes OUTDIR/cut.glb, OUTDIR/colour.png, pictures before and after (OUTDIR/orig_*.png, cut_*.png) and OUTDIR/stats.json.
 Only reads the GLB as data; no scripts from it run (Blender is started with -Y and factory settings)."""
 import bpy, bmesh, sys, os, math, json, mathutils
@@ -33,6 +35,20 @@ sc.frame_set(0)
 arms = [o for o in sc.objects if o.type == "ARMATURE"]
 for a in arms:
     a.data.pose_position = "REST"  # copy, cut and bake skinned parts in their bind shape
+if os.environ.get("CUT_POSE"):  # (or, for a rewrap, as a clip poses them)
+    if mode != "rewrap" or not arms:
+        raise RuntimeError("Error: only a rewrap of a model with a skeleton is cut posed (one cut part by part keeps its "
+                           "skeleton, and normalise.py poses it after)")
+    name, frame = os.environ["CUT_POSE"].rsplit(",", 1)
+    act = bpy.data.actions.get(name)
+    if act is None:
+        raise RuntimeError(f"Error: there's no clip {name!r} to pose it")
+    ad = arms[0].animation_data or arms[0].animation_data_create()
+    ad.action = act
+    if getattr(ad, "action_slot", None) is None and getattr(act, "slots", None):
+        ad.action_slot = act.slots[0]
+    sc.frame_set(int(frame))
+    arms[0].data.pose_position = "POSE"
 objs = [o for o in sc.objects if o.type == "MESH" and not o.hide_render and o.visible_get()]
 skinned = [o for o in objs if any(m.type == "ARMATURE" for m in o.modifiers)]
 stats = {"glb": glb, "target": target, "mode": mode, "parts_in": len(objs), "skinned_parts": len(skinned),

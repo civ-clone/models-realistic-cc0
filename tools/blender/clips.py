@@ -1,38 +1,41 @@
 """clips.py : rigs a model with its source's own skeleton and clips, for civ.one's 3D map, as its roster entry's
 `clips` says: an animal whose author rigged and animated it (models-realistic-by's elephant).
 
-Args (after --): MODEL.glb KEPT.glb SPEC.json OUT.glb. MODEL is the model as build.py made it; KEPT is its source,
-staged as the model was (normalise.py's `keep`, with the model's own staging), keeping its skeleton, skins and clips;
-SPEC is {"pose": [clip, frame] or null, "clips": {role: [clip, first frame, last frame]}}, frames at 24 a second, as
-the roster gives them. OUT is MODEL with a skin and the clips: its mesh, materials and textures are MODEL's,
-untouched, so it stands as MODEL does until a clip moves it.
+Args (after --): MODEL.glb KEPT.glb SPEC.json OUT.glb. MODEL is the model as build.py made it, standing as its stage
+posed it; KEPT is its source, staged as the model was (normalise.py's `keep`, with the model's own staging), keeping
+its skeleton, skins and clips; SPEC is {"pose": [clip, frame], "clips": {role: [clip, first frame, last frame]}},
+frames at 24 a second, as the roster gives them. OUT is MODEL with a skin and the clips: its mesh, materials and
+textures are MODEL's, untouched, so it stands as MODEL does until a clip moves it.
 
 - **The skeleton** is KEPT's skin's joints, named as there, under a root node `skeleton`: no more than MAX_JOINTS of
   them, as civ.one's 3D map asks of a special's rigged copy. Whatever KEPT has above its top joints (the staging, and its
   author's own nodes) is put into them, as it stands where the model was posed: it must turn and scale them evenly (no
-  stretch), and its clips are left out, so each clip plays in place. A node between two joints is put into the joint
-  below it.
-- **Bound where the model stands:** each joint where it is at `pose` (that clip at that frame), or, with none, where
-  KEPT's skin binds it (as its source stands when not posed): then each clip must start there, its top joints within
-  FAR of where they're bound (a source can bind its skin away from where its clips put it, as the blue whale's does:
-  pose the model as its clip starts, then). Each of MODEL's points takes the joints and weights of the points of
-  KEPT's meshes nearest it, as they stand so (a skinned point's own, a point of a mesh on a node its joint's alone):
-  the nearest's where it's within NEAR, else those of the SPREAD nearest, each by how near it is, keeping the four
-  biggest weights, shared again to add up to one. The build fails where MODEL wasn't made from KEPT posed so: where any
-  point is further than FAR of the model's greatest extent from its nearest, or half of them further than TYPICAL (a
-  cut moves some points, but leaves most where they were, or near).
+  stretch), and what its clips move there is left out, so each clip plays in place, as is what they move on a node
+  below a joint that isn't one (a part on a node of its own moves with the joint above it); the report names those
+  nodes (`left_out`). A node between two joints is put into the joint below it.
+- **Bound where the model stands:** each joint where it is at `pose` (that clip at that frame). Each of MODEL's points
+  takes the joints and weights of the points of KEPT's meshes nearest it, as they stand so (a skinned point's own, a
+  point of a mesh on a node its joint's alone): the nearest's where it's within NEAR, else those of the SPREAD nearest,
+  each by how near it is, keeping the four biggest weights, shared again to add up to one. The build fails where MODEL
+  wasn't made from KEPT posed so: where any point is further than FAR of the model's greatest extent from its nearest,
+  or half of them further than TYPICAL (a cut moves some points, but leaves most where they were, or near).
 - **Fewer joints:** where KEPT's skin has more than MAX_JOINTS, joints are folded into the joint above them until it
   hasn't: a folded joint's points move with that joint instead, and the joints below it hang from it, moving as they
   did. The one folded first is the one whose points would move least off where it puts them (each point's weight times
-  how far, at every STEP-th frame of the clips), so a chain (a trunk, a tail) keeps joints along its length. The report
-  says how far any point then moves off where KEPT's clips put it.
+  how far, at every STEP-th frame of the clips), so a chain (a trunk, a tail) keeps joints along its length; a joint on
+  one side is folded with its twin on the other (`.L` and `.R`, and the like), so both sides move alike. The report
+  says how far any of MODEL's points then moves, at any frame, off where it would with all of KEPT's joints
+  (`folded_off_m`).
 - **The clips** by role (idle, move and work loop; fight, die and settle play once), each KEPT's clip of that name
-  from its first frame to its last, played from 0, sampled at each frame and keyed linearly, for the joints it moves
-  (a joint's place, turn or size keyed only where it leaves where it's bound). A loop's last frame is made its first:
-  where its source's clip doesn't quite come back, the gap between them is spread across it, each joint's place, turn
-  and size moved by a share of it that grows from none at the start to all of it at the end. KEPT's other clips are
-  left out. The report says how far each loop's last frame was from its first (`seam_spread_m`), and how far its root
-  moves.
+  from its first frame to its last (within the clip's own keys), played from 0, sampled at each frame and keyed
+  linearly, for the joints it moves (a joint's place, turn or size keyed only where it leaves where it's bound). Each
+  must start where the model stands: every joint within START of where it's bound, and turned by no more than
+  START_DEG (so the model is posed as its clip begins). Each plays in place: neither the joints' middle nor a top joint
+  moves more than IN_PLACE across the ground at any frame. A loop's last frame is made its first: where its source's
+  clip doesn't quite come back, the gap between them (no more than SEAM of the model's greatest extent) is spread
+  across it, each joint's place, turn and size moved by a share of it that grows from none at the start to all of it
+  at the end. KEPT's other clips are left out. The report says how far each loop's last frame was from its first
+  (`seam_spread_m`), and how far the joints' middle and its top joints move (`drift_m`).
 """
 import json
 import math
@@ -51,7 +54,11 @@ TYPICAL = 0.01  # and how far half of them may be (a rewrapped surface lies on i
 NEAR = 1e-4  # metres: a point this near its source's nearest is that point
 SPREAD = 6  # how many of its source's nearest points share their weights with a point further than NEAR
 MAX_JOINTS = 40  # as civ.one's 3D map asks of a special's rigged copy
-STEP = 3  # folding joints, the frames looked at: every STEP-th
+STEP = 3  # folding joints, the frames looked at to choose which: every STEP-th
+START = 1e-3  # metres: how far a joint may be, as a clip starts, from where it's bound (so, where the model stands)
+START_DEG = 0.5  # and how far turned
+IN_PLACE = 0.25  # metres: how far the joints' middle, or a top joint, may move across the ground in a clip
+SEAM = 0.03  # how far a loop's last frame may be from its first, to be spread across it: a share of the greatest extent
 LOOPS = {'idle', 'move', 'work'}
 STILL = 1e-5  # a place or size that stays this near (a share of it) as it's bound through a clip isn't keyed
 
@@ -125,6 +132,21 @@ def quat_mul(a, b):
 
 def quat_conj(q):
     return np.array([-q[0], -q[1], -q[2], q[3]])
+
+
+def twin(name):
+    """A joint's twin on the other side, by its name: `.L` and `.R`, `_L_` and `_R_`, and the like; or None."""
+    for a, b in (('.L', '.R'), ('_L', '_R'), ('.l', '.r'), ('_l', '_r'), ('Left', 'Right')):
+        if name.endswith(a):
+            return name[:-len(a)] + b
+        if name.endswith(b):
+            return name[:-len(b)] + a
+    for a, b in (('_L_', '_R_'), ('.L.', '.R.'), ('Left', 'Right'), ('RigL', 'RigR')):
+        if a in name:
+            return name.replace(a, b, 1)
+        if b in name:
+            return name.replace(b, a, 1)
+    return None
 
 
 def slerp(a, b, u):
@@ -239,22 +261,12 @@ def main():
     ibm = np.array(glb.accessor(kept, kbin, skins[0]['inverseBindMatrices']), dtype=np.float64).reshape(-1, 4, 4) \
         .transpose(0, 2, 1) if 'inverseBindMatrices' in skins[0] else np.repeat(np.eye(4)[None], len(joints), 0)
     pose = spec.get('pose')
-    if pose:
-        if pose[0] not in anims:
-            fail(f'its source has no clip {pose[0]!r} to pose it')
-        posed = locals_at(anims[pose[0]], pose[1] / FPS)
-        W = worlds(posed)
-        bound = {j: W[j] for j in joints}
-    else:  # as its skin binds it
-        posed = locals_at(None, 0)
-        W = worlds(posed)
-        bound = {j: np.linalg.inv(ibm[k]) for k, j in enumerate(joints)}
-        for i in order:  # a node between joints, as it stands under its parent as bound
-            if i not in jset:
-                bound[i] = (bound[parent[i]] if parent.get(i) in bound else W[parent[i]]) @ trs(*posed[i])
-    for i in order:
-        if i not in bound:
-            bound[i] = W[i]
+    if not (isinstance(pose, list) and len(pose) == 2 and pose[0] in anims):
+        fail(f'the model should be posed as a clip of its source poses it, as its first clip begins (its stage\'s '
+             f'pose: [clip, frame]), not {pose!r}')
+    posed = locals_at(anims[pose[0]], pose[1] / FPS)
+    W = worlds(posed)
+    bound = {i: W[i] for i in order}
 
     # Its source's points as posed so, each with its joints and weights.
     pts, pj, pw = [], [], []
@@ -294,7 +306,8 @@ def main():
     skin_acc = {}
     dists = []
     every = np.concatenate([np.array(glb.accessor(gltf, binary, p['attributes']['POSITION'])) for p in prims])
-    far, typical = (k * float((every.max(0) - every.min(0)).max()) for k in (FAR, TYPICAL))
+    size = float((every.max(0) - every.min(0)).max())
+    far, typical = FAR * size, TYPICAL * size
     for p in prims:
         pa = p['attributes']['POSITION']
         if pa in skin_acc:
@@ -303,8 +316,8 @@ def main():
         J = np.zeros((len(q), 4), dtype=np.int64)
         Wt = np.zeros((len(q), 4))
         nears, ds = [], []
-        for s0 in range(0, len(q), 512):
-            d2 = ((q[s0:s0 + 512, None, :] - pts[None, :, :]) ** 2).sum(-1)
+        for s0 in range(0, len(q), 128):
+            d2 = ((q[s0:s0 + 128, None, :] - pts[None, :, :]) ** 2).sum(-1)
             near = np.argsort(d2, axis=1)[:, :SPREAD]
             nears.append(near)
             ds.append(np.sqrt(np.take_along_axis(d2, near, 1)))
@@ -315,27 +328,26 @@ def main():
             fail(f'a point of the model, at {[round(float(v), 3) for v in q[worst]]}, is {ds[worst, 0]:.3f} m from its '
                  f'source\'s nearest, posed as it was (half its points within {float(np.median(ds[:, 0])):.3f} m): was '
                  'it made from this source, posed so?')
-        for s0 in (0,):
-            for r, (idx, d) in enumerate(zip(nears, ds)):
-                if d[0] <= NEAR:
-                    share = {}
-                    for j, w in zip(pj[idx[0]], pw[idx[0]]):
+        for r, (idx, d) in enumerate(zip(nears, ds)):
+            if d[0] <= NEAR:
+                share = {}
+                for j, w in zip(pj[idx[0]], pw[idx[0]]):
+                    if w > 0:
+                        share[int(j)] = share.get(int(j), 0) + float(w)
+            else:
+                report['spread'] += 1
+                by = 1 / np.maximum(d, NEAR)
+                by = by / by.sum()
+                share = {}
+                for b, k in zip(by, idx):
+                    for j, w in zip(pj[k], pw[k]):
                         if w > 0:
-                            share[int(j)] = share.get(int(j), 0) + float(w)
-                else:
-                    report['spread'] += 1
-                    by = 1 / np.maximum(d, NEAR)
-                    by = by / by.sum()
-                    share = {}
-                    for b, k in zip(by, idx):
-                        for j, w in zip(pj[k], pw[k]):
-                            if w > 0:
-                                share[int(j)] = share.get(int(j), 0) + float(b * w)
-                top = sorted(share.items(), key=lambda kv: -kv[1])[:4]
-                total = sum(w for _, w in top)
-                for c, (j, w) in enumerate(top):
-                    J[s0 + r, c] = j
-                    Wt[s0 + r, c] = w / total
+                            share[int(j)] = share.get(int(j), 0) + float(b * w)
+            top = sorted(share.items(), key=lambda kv: -kv[1])[:4]
+            total = sum(w for _, w in top)
+            for c, (j, w) in enumerate(top):
+                J[r, c] = j
+                Wt[r, c] = w / total
         skin_acc[pa] = (J, Wt)
         report['points'] += len(q)
     report['nearest_max_m'] = round(float(max(dists)), 5)
@@ -350,13 +362,23 @@ def main():
             fail(f'its source has no clip {name!r} for {role}')
         anim = anims[name]
         frames = list(range(int(f0), int(f1) + 1))
-        moved = {}
+        moved, left_out, span = {}, set(), [math.inf, -math.inf]
         for ch in anim['channels']:
             tgt = ch['target']
-            if tgt.get('node') in keep and tgt.get('path') in ('translation', 'rotation', 'scale'):
-                moved.setdefault(tgt['node'], {})[tgt['path']] = anim['samplers'][ch['sampler']]
+            if tgt.get('path') not in ('translation', 'rotation', 'scale') or 'node' not in tgt:
+                continue
+            if tgt['node'] in keep:
+                sampler = anim['samplers'][ch['sampler']]
+                moved.setdefault(tgt['node'], {})[tgt['path']] = sampler
+                times_in = [v[0] for v in glb.accessor(kept, kbin, sampler['input'])]
+                span = [min(span[0], times_in[0]), max(span[1], times_in[-1])]
+            elif any(a in jset for a in ancestors(tgt['node'])):
+                left_out.add(knodes[tgt['node']].get('name', str(tgt['node'])))
         if not moved:
             fail(f'its clip {name!r} moves none of its joints')
+        if f0 / FPS < span[0] - 1e-6 or f1 / FPS > span[1] + 1e-6:
+            fail(f'its clip {name!r} runs from frame {span[0] * FPS:g} to {span[1] * FPS:g}: frames {f0} to {f1} reach '
+                 'past it')
         world_f = []
         for f in frames:
             w = {}
@@ -371,7 +393,23 @@ def main():
                 else:  # where it's bound, under its parent
                     w[i] = bound[i] if i in tops else w[parent[i]] @ (binv[parent[i]] @ bound[i])
             world_f.append(w)
+        start_m = max(float(np.linalg.norm(world_f[0][j][:3, 3] - bound[j][:3, 3])) for j in joints)
+        start_deg = max(math.degrees(2 * math.acos(min(1.0, abs(float(np.dot(
+            matrix_quat(world_f[0][j][:3, :3] / np.linalg.norm(world_f[0][j][:3, :3], axis=0)),
+            matrix_quat(bound[j][:3, :3] / np.linalg.norm(bound[j][:3, :3], axis=0)))))))) for j in joints)
+        if start_m > START or start_deg > START_DEG:
+            fail(f'its clip {name!r} starts away from where the model stands (a joint {start_m:.3f} m off, or turned '
+                 f'{start_deg:.1f} degrees): pose the model as it starts, [{name!r}, {f0}]')
+        middle = np.array([np.mean([w[j][:3, 3] for j in joints], axis=0) for w in world_f])
+        drift = max(float(np.hypot(*(middle[:, [0, 2]] - middle[0, [0, 2]]).T).max()),
+                    max(float(np.hypot(*(np.array([w[t][:3, 3] for w in world_f])[:, [0, 2]] -
+                                         world_f[0][t][:3, 3][[0, 2]]).T).max()) for t in tops))
+        if drift > IN_PLACE:
+            fail(f'its clip {name!r} moves {drift:.2f} m across the ground: it should play in place')
         taken[role] = (name, f0, f1, frames, world_f)
+        report.setdefault('clips', {})[role] = {'from': name, 'frames': [f0, f1], 'seconds': round((f1 - f0) / FPS, 3),
+                                                'drift_m': round(drift, 4),
+                                                **({'left_out': sorted(left_out)} if left_out else {})}
 
     # Joints folded into the joint above them until MAX_JOINTS are left: each of a folded joint's points moves with
     #  that joint instead, and the joints below it hang from that joint, moving as they did. The joint folded first is
@@ -401,12 +439,7 @@ def main():
                                            for f in skin_at))
             return worst
 
-        costs = {}  # joint -> (the joint above it then, its cost)
-        while len(living) > MAX_JOINTS:
-            for e in living - set(tops):
-                if e not in costs or costs[e][0] != up(e):
-                    costs[e] = (up(e), cost(e))
-            j = min(living - set(tops), key=lambda e: (costs[e][1], joints.index(e)))
+        def fold(j):  # its points to the joint above it, its weights there added to any it has
             pj_ = up(j)
             costs.pop(pj_, None)  # it carries more points now
             for pa in accs:
@@ -422,11 +455,27 @@ def main():
                                 J[r, b] = 0
             living.discard(j)
             costs.pop(j, None)
+
+        def group(e):  # a joint and its twin on the other side, where it has one that can fold too
+            t = twins.get(e)
+            return [e, t] if t is not None and t != e and t in living and t not in tops else [e]
+
+        costs = {}  # joint -> (the joint above it then, its cost)
+        by_name = {knodes[j].get('name', ''): j for j in joints}
+        twins = {j: by_name.get(twin(knodes[j].get('name', ''))) for j in joints}
+        while len(living) > MAX_JOINTS:
+            for e in living - set(tops):
+                if e not in costs or costs[e][0] != up(e):
+                    costs[e] = (up(e), cost(e))
+            j = min(living - set(tops), key=lambda e: (max(costs[x][1] for x in group(e)), joints.index(e)))
+            for g in group(j):
+                fold(g)
         alive = [j for j in joints if j in living]
-        worst = 0.0  # how far any point moves off where its source's clips put it, frame by frame
+        skin_all = [{j: w[j] @ binv[j] for j in joints} for _, _, _, _, wf in taken.values() for w in wf]
+        worst = 0.0  # how far any point moves off where it would with all of KEPT's joints, at every frame
         for pa in accs:
             x = pts_all[pa]
-            for f in skin_at:
+            for f in skin_all:
                 mats = np.array([f[jj] for jj in joints])
                 def at(Js, Ws):
                     return np.einsum('nk,nkab,nb->na', Ws, mats[Js], x)[:, :3]
@@ -502,12 +551,11 @@ def main():
         p['attributes']['JOINTS_0'], p['attributes']['WEIGHTS_0'] = done[pa]
 
     gltf['animations'] = []
-    report['clips'] = {}
     for role, (name, f0, f1, frames, world_f) in taken.items():
         times = np.array([(f - f0) / FPS for f in frames], dtype=np.float32)
         out = {'name': role, 'samplers': [], 'channels': []}
         t_acc = add(times, 'SCALAR', 5126, minmax=True)
-        drift, raw_ends, ends = 0.0, {}, {}
+        raw_ends, ends = {}, {}
         for i in order2:
             mats = [w[i] if above[i] is None else np.linalg.inv(w[above[i]]) @ w[i] for w in world_f]
             rows = [split(m, f'joint {knodes[i].get("name")!r} in {name}') for m in mats]
@@ -540,22 +588,17 @@ def main():
                 out['samplers'].append({'input': t_acc, 'output': add(v.astype(np.float32), kind, 5126),
                                         'interpolation': 'LINEAR'})
                 out['channels'].append({'sampler': len(out['samplers']) - 1, 'target': {'node': index[i], 'path': path}})
-            if above[i] is None:
-                drift = max(drift, float(np.hypot(*(tv[:, [0, 2]] - tv[0, [0, 2]]).T).max()))
         for e_ in (raw_ends, ends):  # each joint's place in the skeleton (world) at the first frame and the last
             for i in order2:
                 if above[i] is not None:
                     e_[i] = [e_[above[i]][k] @ e_[i][k] for k in (0, 1)]
-        if pose is None:
-            off = max(float(np.linalg.norm(ends[i][0][:3, 3] - bound[i][:3, 3])) for i in tops2)
-            if off > far:
-                fail(f'its clip {name!r} starts {off:.2f} m from where its skin binds it: pose the model as it starts')
         gap = {k: max(float(np.linalg.norm(a[:3, 3] - b[:3, 3])) for a, b in e_.values())
                for k, e_ in (('raw', raw_ends), ('fixed', ends))}
+        if role in LOOPS and gap['raw'] > SEAM * size:
+            fail(f'its clip {name!r} ends {gap["raw"]:.3f} m from where it starts, too far to spread across it as a loop')
         gltf['animations'].append(out)
-        report['clips'][role] = {'from': name, 'frames': [f0, f1], 'seconds': round((f1 - f0) / FPS, 3),
-                                 **({'seam_spread_m': round(gap['raw'], 4)} if role in LOOPS else {}),
-                                 'end_from_start_m': round(gap['fixed'], 5), 'root_drift_m': round(drift, 4)}
+        report['clips'][role] |= {**({'seam_spread_m': round(gap['raw'], 4)} if role in LOOPS else {}),
+                                  'end_from_start_m': round(gap['fixed'], 5)}
     while len(data) % 4:
         data.append(0)
     gltf['buffers'][0]['byteLength'] = len(data)

@@ -11,7 +11,8 @@ which may be the piece split off (blender/assemble.py), puts its owner's colour 
 (blender/owner.py), stands a figure in a natural pose (blender/stance.py), and rigs it with its clips into
 models/rigged/ where the roster gives it a rig (blender/rig.py), or binds it to its source's own skeleton with the
 clips the roster keeps (`clips`: its source staged as the model was, keeping its skeleton, by blender/normalise.py, then
-blender/clips.py). Blender runs with factory settings and with scripts in
+blender/clips.py). A model wrapped in a new surface (`rewrap`) that its stage poses is wrapped from its original as
+that pose has it (blender/cut.py's CUT_POSE). Blender runs with factory settings and with scripts in
 files turned off (-b --factory-startup -Y), and reads the originals only as data.
 
 Then, with or without --originals, it writes each model (and its rigged figure) into models/ with its credit,
@@ -94,9 +95,13 @@ class Blender:
             return out
         return path
 
-    def cut(self, src, out, cut):
+    def cut(self, src, out, cut, pose=None):
+        """Cuts src into out as the roster's cut says; a rewrap from the model as `pose` poses it, where it's given."""
         args = [src, out, cut['tris'], cut['texture'], cut['mode']] + ([cut['depth']] if cut['mode'] == 'rewrap' else [])
-        env = {'REWRAP_' + k.upper(): str(cut[k]) for k in ('solidify', 'close') if k in cut} or None
+        env = {'REWRAP_' + k.upper(): str(cut[k]) for k in ('solidify', 'close') if k in cut}
+        if pose and cut['mode'] == 'rewrap':  # (one cut part by part keeps its skeleton: normalise.py poses it)
+            env['CUT_POSE'] = f'{pose[0]},{pose[1]}'
+        env = env or None
         self.run('cut.py', *args, env=env)
         return os.path.join(out, 'cut.glb')
 
@@ -141,7 +146,7 @@ class Blender:
             src = body
             if entry.get('piece'):  # a group's member that is the piece split off (a wheel), as it was staged
                 src, piece, staging = piece, None, {'matrix': [[float(i == j) for j in range(4)] for i in range(4)]}
-        cut = self.cut(src, os.path.join(self.work, 'cut', slug), entry['cut'])
+        cut = self.cut(src, os.path.join(self.work, 'cut', slug), entry['cut'], entry['stage'].get('pose'))
         prop = entry.get('prop')
         staged = os.path.join(self.work, 'parts' if prop else 'staged', slug + '.glb')
         stage = {slug: {'src': cut, **entry['stage'], **staging, 'out': os.path.basename(staged)}}
