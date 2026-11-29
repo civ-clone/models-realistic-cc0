@@ -813,15 +813,15 @@
   },
   "fox": {
    "file": "models/fox.glb",
-   "sha256": "89eda4ee34b7a383617ee82cd8e89940ede0f1de08fc2e904fcc9cfc6f95a68e",
+   "sha256": "7c15c94443960b70f299a4f1abdf51df77dd980f2d740fd3548bd65f71e2a292",
    "extent": {
     "across": [
-     -0.361,
-     0.361
-    ],
-    "along": [
      -0.29,
      0.29
+    ],
+    "along": [
+     -0.361,
+     0.361
     ],
     "height": 0.55
    },
