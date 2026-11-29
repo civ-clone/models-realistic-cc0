@@ -5,7 +5,7 @@
     "licence": {
       "name": "CC0 1.0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "Models generated for civ.one by dom111 with Meshy, two Meshy community models, Lucian Pavel's Lowpoly Molotov and Ulan Cabanilla's Wooden Handle Saber (Poly Haven), all CC0 1.0: reduced, rebaked, given their owner's colour and converted by dom111. All but the molotov and the sabre are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+      "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0: reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre and the tuna are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
     }
   },
   "date": "22 November 2026",
@@ -436,6 +436,80 @@
       },
       "file": "sabre.glb from Summer Engine's asset store (https://www.summerengine.com/asset-store/library-sabre, \"Sabre\", CC0 1.0), one GLB of Poly Haven's model: its node and textures are named wooden_handle_saber, and it has Poly Haven's 4,031 triangles",
       "sha256": "bd390f46d632b7199bea918e969eeb51bdc2b823e94f148d7bf83ce59f189a8c"
+    },
+    "generated-horse": {
+      "work": "A wild chestnut horse for the Horse special (generated for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Generated in Meshy (meshy.ai) on a paid plan, so mine under Meshy's terms, and dedicated to the public domain. Made with AI.",
+      "ai": true,
+      "generated": true,
+      "made": "an image from the prompt with Nano Banana, then Meshy 7.5 image to 3D (High Detail, Ultra 2K, 2K texture)",
+      "prompt": "A real photograph of a wild chestnut horse, as in a nature documentary: a short glossy reddish-brown coat with fine hair texture, natural sheen and visible muscle, the mane, tail and legs the same chestnut colour, no white markings. Three-quarter side view from the front left, the whole horse in frame, standing still and square, all four legs separately visible, head up level, mouth closed, small dark eyes, tail hanging clear of the hind legs. No saddle, no bridle, no halter, no tack. Isolated on a plain light grey studio backdrop, no ground, no shadow, sharp focus, photorealistic.",
+      "file": "the generated GLB, kept by me, not published",
+      "sha256": "a95798cb368842172b43755b56f7eaf2977ff67b0adb2f50c13c93d35dedc3cb"
+    },
+    "generated-fox": {
+      "work": "A red fox for the Furs special (generated for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Generated in Meshy (meshy.ai) on a paid plan, so mine under Meshy's terms, and dedicated to the public domain. Made with AI.",
+      "ai": true,
+      "generated": true,
+      "made": "an image from the prompt with Nano Banana, then Meshy 7.5 image to 3D (High Detail, Ultra 2K, 2K texture)",
+      "prompt": "A real photograph of a wild red fox, as in a nature documentary: thick rusty-orange fur with fine hair texture, a white chest and throat, black lower legs and black backs to the ears, a full bushy tail with a white tip. Three-quarter side view from the front left, the whole fox in frame, standing still on all four legs, all four legs separately visible, head up level, mouth closed, small amber eyes in natural proportion, the tail held low and off the ground, clear of the hind legs. Isolated on a plain light grey studio backdrop, no ground, no shadow, sharp focus, photorealistic.",
+      "file": "the generated GLB, kept by me, not published",
+      "sha256": "439ac208be4eedccc6f360bd29396267beb9e4ac606381cb2ba077a24068ed4e"
+    },
+    "generated-caribou": {
+      "work": "A caribou bull in velvet for the caribou special, Tundra:Game (generated for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Generated in Meshy (meshy.ai) on a paid plan, so mine under Meshy's terms, and dedicated to the public domain. Made with AI.",
+      "ai": true,
+      "generated": true,
+      "made": "an image from the prompt with Nano Banana, then Meshy 7.5 image to 3D (High Detail, Ultra 2K, 2K texture)",
+      "prompt": "A real photograph of a wild caribou bull (reindeer), as in a nature documentary: a thick grey-brown coat with fine hair texture, a pale creamy white neck mane and throat, a pale rump, dark legs with broad hooves, large branching antlers covered in brown velvet. Three-quarter side view from the front left, the whole animal in frame including the antlers, standing still and square, all four legs separately visible, head up level, mouth closed, small dark eyes in natural proportion, short tail. No harness, no decorations. Isolated on a plain light grey studio backdrop, no ground, no shadow, sharp focus, photorealistic.",
+      "file": "the generated GLB, kept by me, not published",
+      "sha256": "dfc99fbf8b90f33cd26d2a28394e98684bfb2fd520fcb0197bcae34ea98cc40f"
+    },
+    "meshy-bison": {
+      "work": "Hyper-realistic 3D model of an American bison",
+      "author": "miguel.parra2000.mp (Meshy community)",
+      "url": "https://www.meshy.ai/posts/019691d1-dd2d-7b9c-b3fa-a0b6a22337fa",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made with AI (Meshy 5, from a text prompt) by its author, who dedicated it to the public domain on Meshy. Its post has no title of its own: its page is titled by its prompt, whose first words these are.",
+      "ai": true,
+      "file": "the GLB from its Meshy page's Download (Meshy_AI_Hyper_realistic_3D_model_of_an_American_20250502_texture.glb)",
+      "sha256": "4e8a6371265023068699c89b3f61c35f1ab23a28e96aa8d4b6a026dad6268299"
+    },
+    "ffish-yellowfin-tuna": {
+      "work": "CC0 キハダ 🐟 Yellowfin Tuna, Thunnus albacares",
+      "author": "ffish.asia / floraZia.com",
+      "url": "https://sketchfab.com/3d-models/cc0-yellowfin-tuna-thunnus-albacares-d4eeea976932414d91fc786ce6cec547",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "A scan of a real fish, CC0 on its Sketchfab page.",
+      "ai": false,
+      "file": "Sketchfab's GLB download (1k textures)",
+      "sha256": "77c8521b4b8f4bdb9fb769dc1413c809d1b185645719ad3a7eff955c7b68a216"
     }
   },
   "models": {
@@ -26258,6 +26332,170 @@
       },
       "budget": 3500,
       "made": "generated; rewrapped; the owner's colour on a band along the hull"
+    },
+    "horse-bay": {
+      "units": [],
+      "specials": [
+        "Horse"
+      ],
+      "source": "generated-horse",
+      "cut": {
+        "mode": "parts",
+        "tris": 1000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 2.0,
+        "turn": 0,
+        "tint": [
+          {
+            "h": -4,
+            "s": 1.05,
+            "v": 0.62
+          },
+          {
+            "within": [
+              {
+                "y": [
+                  0,
+                  0.55
+                ]
+              }
+            ],
+            "s": 0.4,
+            "v": 0.3
+          }
+        ]
+      },
+      "budget": 1000,
+      "made": "generated; simplified; recoloured a bay"
+    },
+    "horse-chestnut": {
+      "units": [],
+      "specials": [
+        "Horse"
+      ],
+      "source": "generated-horse",
+      "cut": {
+        "mode": "parts",
+        "tris": 1000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 2.0,
+        "turn": 0
+      },
+      "budget": 1000,
+      "made": "generated; simplified"
+    },
+    "horse-grey": {
+      "units": [],
+      "specials": [
+        "Horse"
+      ],
+      "source": "generated-horse",
+      "cut": {
+        "mode": "parts",
+        "tris": 1000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 2.0,
+        "turn": 0,
+        "tint": [
+          {
+            "s": 0.1,
+            "v": 1.6
+          }
+        ]
+      },
+      "budget": 1000,
+      "made": "generated; simplified; recoloured a grey"
+    },
+    "bison": {
+      "units": [],
+      "specials": [
+        "Buffalo"
+      ],
+      "source": "meshy-bison",
+      "cut": {
+        "mode": "parts",
+        "tris": 1000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 1.85,
+        "turn": 0
+      },
+      "budget": 1000,
+      "made": "simplified"
+    },
+    "caribou": {
+      "units": [],
+      "specials": [
+        "Tundra:Game"
+      ],
+      "source": "generated-caribou",
+      "cut": {
+        "mode": "parts",
+        "tris": 1000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "along",
+        "size": 2.0,
+        "turn": 0
+      },
+      "budget": 1000,
+      "made": "generated; simplified"
+    },
+    "fox": {
+      "units": [],
+      "specials": [
+        "Furs"
+      ],
+      "source": "generated-fox",
+      "cut": {
+        "mode": "parts",
+        "tris": 800,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 0.55,
+        "turn": 45
+      },
+      "budget": 800,
+      "made": "generated; simplified"
+    },
+    "tuna": {
+      "units": [],
+      "specials": [
+        "Fish"
+      ],
+      "source": "ffish-yellowfin-tuna",
+      "drop": [
+        "Object_4"
+      ],
+      "cut": {
+        "mode": "rewrap",
+        "tris": 300,
+        "texture": 512,
+        "depth": 8,
+        "solidify": 0.01
+      },
+      "stage": {
+        "measure": "along",
+        "size": 1.5,
+        "turn": 90,
+        "centre": true
+      },
+      "budget": 300,
+      "made": "a stray cube dropped; rewrapped"
     }
   },
   "extras": {}

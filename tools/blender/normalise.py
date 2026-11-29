@@ -5,17 +5,95 @@ their hierarchy, skeleton and animations under a root node; "pose" freezes a rig
 Args (after --): STAGE.json OUTDIR [key ...]
 Each stage entry: src, measure ("height" or "along"), size (metres), turn (degrees about up, counter-clockwise from
 above), optional mirror (true: its left and right swapped, across x, before it's turned, so a turn turns the mirrored
-figure; for a figure made the wrong way round; not with keep), keep (bool), pose ([action name, frame]), out (file name,
-default <key>.glb), and matrix (4x4, in Blender's axes): the staging to use as it is instead of the one its own box
-gives, as split.py hands on for a body whose piece reached past it.
+figure; for a figure made the wrong way round; not with keep), draught (metres: its origin at the waterline, this far
+above its lowest point, as a ship floats), centre (true: its origin at its middle, as a fish swims, rather than on the
+ground), tint (a list of changes to its texture's colour, each a turn of hue `h` in degrees and factors `s` and `v`
+of saturation and value, made to the texels of the faces whose middles are in one of its `within` boxes, in metres in
+the file's axes as it's staged, or to all of them; not with keep), keep (bool), pose ([action name, frame]), out (file
+name, default <key>.glb), and matrix (4x4, in Blender's axes): the staging to use as it is instead of the one its own
+box gives, as split.py hands on for a body whose piece reached past it.
 Writes OUTDIR/<out> and OUTDIR/<key>.json (extent in glTF axes, triangles, sha256)."""
 import bpy, sys, os, json, math, hashlib, mathutils
+import numpy as np
 
 args = sys.argv[sys.argv.index("--") + 1:]
 stage_path, outdir = args[0], args[1]
 only = set(args[2:])
 os.makedirs(outdir, exist_ok=True)
 stage = json.load(open(stage_path))
+
+
+def tint(mesh, changes):
+    """Changes the colour of the texture mesh draws with (its first image), as the stage's tint says, before it's
+    exported: each change to the texels of the faces whose middles are in one of its boxes (in the file's axes: x
+    across, y up, z along), carried a few texels past their edges into the bake's margin, or to all of them."""
+    images = [n.image for m in mesh.data.materials if m and m.use_nodes for n in m.node_tree.nodes
+              if n.type == "TEX_IMAGE" and n.image]
+    if not images:
+        raise RuntimeError("Error: a tint needs a texture to change")
+    img = images[0]
+    w, h = img.size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    img.pixels.foreach_get(px)
+    px = px.reshape(h, w, 4)  # rows from the bottom, as Blender keeps them, and as its UVs count
+    me = mesh.data
+    me.calc_loop_triangles()
+    uv = me.uv_layers.active.data
+    tris = [(lt.polygon_index, [uv[k].uv[:] for k in lt.loops]) for lt in me.loop_triangles]
+
+    def cover(faces):
+        """The texels whose middles the faces' UV triangles cover."""
+        out = np.zeros((h, w), dtype=bool)
+        for f, t in tris:
+            if faces is not None and f not in faces:
+                continue
+            t = np.array(t) * (w, h)
+            x0, y0 = np.maximum(np.floor(t.min(axis=0)).astype(int), 0)
+            x1, y1 = np.minimum(np.ceil(t.max(axis=0)).astype(int), (w - 1, h - 1))
+            if x1 < x0 or y1 < y0:
+                continue
+            gx, gy = np.meshgrid(np.arange(x0, x1 + 1) + 0.5, np.arange(y0, y1 + 1) + 0.5)
+            (ax, ay), (bx, by), (cx, cy) = t
+            d = (by - cy) * (ax - cx) + (cx - bx) * (ay - cy)
+            if abs(d) < 1e-12:
+                continue
+            l1 = ((by - cy) * (gx - cx) + (cx - bx) * (gy - cy)) / d
+            l2 = ((cy - ay) * (gx - cx) + (ax - cx) * (gy - cy)) / d
+            out[y0:y1 + 1, x0:x1 + 1] |= (l1 >= 0) & (l2 >= 0) & (1 - l1 - l2 >= 0)
+        return out
+
+    everywhere = cover(None)
+    for c in changes:
+        if c.get("within"):
+            faces = set()
+            for p in me.polygons:
+                m = (p.center.x, p.center.z, -p.center.y)  # the file's axes
+                if any(all(b[a][0] <= m[k] <= b[a][1] for k, a in enumerate("xyz") if a in b) for b in c["within"]):
+                    faces.add(p.index)
+            if not faces:
+                raise RuntimeError(f"Error: a tint's boxes hold no face's middle: {c['within']}")
+            mask = cover(faces)
+            for _ in range(3):  # into the bake's margin round them, which no face covers
+                grow = mask.copy()
+                grow[1:] |= mask[:-1]; grow[:-1] |= mask[1:]; grow[:, 1:] |= mask[:, :-1]; grow[:, :-1] |= mask[:, 1:]
+                mask |= grow & ~everywhere
+        else:
+            mask = np.ones((h, w), dtype=bool)
+        rgb = px[..., :3][mask]
+        v = rgb.max(axis=1); lo = rgb.min(axis=1); span = v - lo
+        s = np.where(v > 0, span / np.maximum(v, 1e-9), 0)
+        r, g, b = rgb[:, 0], rgb[:, 1], rgb[:, 2]
+        safe = np.maximum(span, 1e-9)
+        hue = np.where(v == r, ((g - b) / safe) % 6, np.where(v == g, (b - r) / safe + 2, (r - g) / safe + 4)) * 60
+        hue = (hue + c.get("h", 0)) % 360
+        s = np.clip(s * c.get("s", 1), 0, 1); v = np.clip(v * c.get("v", 1), 0, 1)
+        k = lambda n: (n + hue / 60) % 6  # noqa: E731
+        f = lambda n: v - v * s * np.clip(np.minimum(k(n), 4 - k(n)), 0, 1)  # noqa: E731
+        px[..., :3][mask] = np.stack([f(5), f(3), f(1)], axis=1)
+    img.pixels.foreach_set(px.ravel())
+    img.update()
+    img.pack()  # so the export writes the changed pixels, not the file it was read from
+    print("TINTED", img.name, w, h)
 
 
 def world_points(objs):
@@ -98,6 +176,8 @@ for key, v in stage.items():
     pts2 = [m2 @ p for p in pts]
     mn2 = mathutils.Vector([min(p[i] for p in pts2) for i in range(3)]); mx2 = mathutils.Vector([max(p[i] for p in pts2) for i in range(3)])
     draught = float(v.get("draught", 0))  # ships: the origin at the waterline, this far above the keel
+    if v.get("centre"):  # fish: the origin at its middle
+        draught = (mx2.z - mn2.z) / 2
     fix = mathutils.Matrix.Translation(mathutils.Vector((-(mn2.x + mx2.x) / 2, -(mn2.y + mx2.y) / 2, -mn2.z - draught)))
     M = fix @ m2
     if v.get("matrix"):  # staged as the original it was split from was (see split.py)
@@ -109,6 +189,10 @@ for key, v in stage.items():
         if M.determinant() < 0:  # mirrored: its faces wound back the right way round, so they face out
             target.data.flip_normals()
         target.data.update()
+    if v.get("tint"):
+        if v.get("keep"):
+            raise RuntimeError("Error: a model that keeps its hierarchy can't be tinted")
+        tint(target, v["tint"])
     bpy.context.view_layer.update()
     pts3 = world_points(meshes)
     mn3 = mathutils.Vector([min(p[i] for p in pts3) for i in range(3)]); mx3 = mathutils.Vector([max(p[i] for p in pts3) for i in range(3)])

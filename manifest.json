@@ -7,7 +7,7 @@
  "licence": {
   "name": "CC0 1.0",
   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "attribution": "Models generated for civ.one by dom111 with Meshy, two Meshy community models, Lucian Pavel's Lowpoly Molotov and Ulan Cabanilla's Wooden Handle Saber (Poly Haven), all CC0 1.0: reduced, rebaked, given their owner's colour and converted by dom111. All but the molotov and the sabre are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+  "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0: reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre and the tuna are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
  },
  "credits": [
   {
@@ -50,6 +50,24 @@
    "work": "A Spanish treasure galleon",
    "author": "acaley",
    "url": "https://www.meshy.ai/posts/019caa3e-aa4e-7bf8-8a8c-5bdb282295bf",
+   "licence": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "work": "Hyper-realistic 3D model of an American bison",
+   "author": "miguel.parra2000.mp (Meshy community)",
+   "url": "https://www.meshy.ai/posts/019691d1-dd2d-7b9c-b3fa-a0b6a22337fa",
+   "licence": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "work": "CC0 キハダ 🐟 Yellowfin Tuna, Thunnus albacares",
+   "author": "ffish.asia / floraZia.com",
+   "url": "https://sketchfab.com/3d-models/cc0-yellowfin-tuna-thunnus-albacares-d4eeea976932414d91fc786ce6cec547",
    "licence": {
     "name": "CC0 1.0",
     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -692,6 +710,147 @@
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
    "made": "generated; rewrapped; the owner's colour on a band along the hull"
+  },
+  "horse-bay": {
+   "file": "models/horse-bay.glb",
+   "sha256": "4d702ac868ae1df937ebf61db8c48cf2c6f68048e91a3a10f3d12096d14cf89c",
+   "extent": {
+    "across": [
+     -0.315,
+     0.315
+    ],
+    "along": [
+     -1.209,
+     1.209
+    ],
+    "height": 2.0
+   },
+   "triangles": 1000,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "generated; simplified; recoloured a bay"
+  },
+  "horse-chestnut": {
+   "file": "models/horse-chestnut.glb",
+   "sha256": "e013c9a528ade8e224692c39b3b0bf21dc983eff5ba3b8ecdfa2e90537e249bf",
+   "extent": {
+    "across": [
+     -0.315,
+     0.315
+    ],
+    "along": [
+     -1.209,
+     1.209
+    ],
+    "height": 2.0
+   },
+   "triangles": 1000,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "generated; simplified"
+  },
+  "horse-grey": {
+   "file": "models/horse-grey.glb",
+   "sha256": "15ad4f995f920ccc6f1f178849049317b6b0d4e8a4dc3f8219f63ba9db6181e7",
+   "extent": {
+    "across": [
+     -0.315,
+     0.315
+    ],
+    "along": [
+     -1.209,
+     1.209
+    ],
+    "height": 2.0
+   },
+   "triangles": 1000,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "generated; simplified; recoloured a grey"
+  },
+  "bison": {
+   "file": "models/bison.glb",
+   "sha256": "8cde5c3dce3dc8b7e986e1bcf622145d0e2178c4fa3097e3f6726b4a270db513",
+   "extent": {
+    "across": [
+     -0.522,
+     0.522
+    ],
+    "along": [
+     -1.295,
+     1.295
+    ],
+    "height": 1.85
+   },
+   "triangles": 1000,
+   "from": [
+    "https://www.meshy.ai/posts/019691d1-dd2d-7b9c-b3fa-a0b6a22337fa"
+   ],
+   "made": "simplified"
+  },
+  "caribou": {
+   "file": "models/caribou.glb",
+   "sha256": "9fb12ece94eb619eef751d4db60e90544534094ae6e04f524aa5421e72780b7f",
+   "extent": {
+    "across": [
+     -0.409,
+     0.409
+    ],
+    "along": [
+     -1.0,
+     1.0
+    ],
+    "height": 2.2
+   },
+   "triangles": 1000,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "generated; simplified"
+  },
+  "fox": {
+   "file": "models/fox.glb",
+   "sha256": "97d5f9eeb2d171436f74f5a66f9875d1abedf57ded6edf3d048d92c665d4b2b8",
+   "extent": {
+    "across": [
+     -0.143,
+     0.143
+    ],
+    "along": [
+     -0.415,
+     0.415
+    ],
+    "height": 0.55
+   },
+   "triangles": 800,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "generated; simplified"
+  },
+  "tuna": {
+   "file": "models/tuna.glb",
+   "sha256": "56256da92e3dcdcccf92cd70714960cd86a9614ff5d6019aee9eee4857339d7e",
+   "extent": {
+    "across": [
+     -0.287,
+     0.287
+    ],
+    "along": [
+     -0.75,
+     0.75
+    ],
+    "height": 0.225,
+    "draught": 0.225
+   },
+   "triangles": 300,
+   "from": [
+    "https://sketchfab.com/3d-models/cc0-yellowfin-tuna-thunnus-albacares-d4eeea976932414d91fc786ce6cec547"
+   ],
+   "made": "a stray cube dropped; rewrapped"
   }
  },
  "names": {
@@ -716,6 +875,17 @@
    "Engineer": "engineer",
    "StealthBomber": "stealth-bomber",
    "Transport": "transport"
+  },
+  "special": {
+   "Horse": [
+    "horse-bay",
+    "horse-chestnut",
+    "horse-grey"
+   ],
+   "Buffalo": "bison",
+   "Tundra:Game": "caribou",
+   "Furs": "fox",
+   "Fish": "tuna"
   }
  }
 }

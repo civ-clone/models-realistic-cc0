@@ -1,12 +1,17 @@
 """check.py : checks the set against roster.json, as CI runs it. Standard library only.
 
 - **The roster** says only what build.py reads, with values of the right kind. Each model is named as civ.one's build
-  takes it (lowercase letters, digits and dashes), draws unit types the engine has, and is built from sources the
-  roster lists, each with its page, licence, where its file came from and that file's SHA-256. Every source's
-  licence is one this set's licence allows.
+  takes it (lowercase letters, digits and dashes), draws unit types the engine has, or specials civ.one's 3D map
+  draws (or both), and is built from sources the roster lists, each with its page, licence, where its file came from
+  (and, for a zip, the GLB in it) and that file's SHA-256. Every source's licence is one this set's licence allows. A
+  source made with AI says so (`ai`), and with what where it isn't Meshy (`ai_with`, "" where its page doesn't say;
+  a generated one is Meshy's). A special is named by its feature, or by its feature on a terrain (`Tundra:Game`,
+  capitalised as the engine's terrains are), never `River`; a model that draws only specials has no scale of its own,
+  a fish's model is centred on its middle (`centre`), and a whale's floats at a draught.
 - **The manifest** is the set as civ.one's library reads it: schema 1, kind `models`, the roster's id, name, licence
   (with the credit to show, `licence.attribution`) and scale, and its credits as build.py writes them. Its models are
-  the roster's, no more and no fewer, and each unit type is drawn by one model, the one the roster says.
+  the roster's, no more and no fewer, and each unit type is drawn by one model, the one the roster says; each special
+  by the model the roster says, or by the herd of them (`names.special`, where any model draws one).
 - **Each model's entry** names its file, that file's SHA-256, its triangles (no more than the roster's budget), how far
   it reaches (`extent`), its animations, its sources' pages and what was done to it, all as the file and the roster
   say.
@@ -25,8 +30,9 @@
     grey and alpha or RGBA), no bigger than the baked texture, whose alpha is 0 somewhere, and where it is, its colour
     no darker than a grey of 70 in 255, so the owner's colour isn't drawn dark; and no other PNG;
   - its credit, licence and changes in `asset.extras`, and its credit in `asset.copyright`, as build.py writes them,
-    saying where it was made with AI.
-- **Each model stands as its roster says:** on the ground (or floating at its draught), centred across and along, and
+    saying where it was made with AI (and with what, where its sources say).
+- **Each model stands as its roster says:** on the ground (or floating at its draught, or, with `centre`, its middle at
+  its origin, as a fish swims), centred across and along, and
   as tall or long as its size. A model with a prop is checked for its draught and grounding only, as its prop reaches
   past it.
 - **The credits** in CREDITS.md are as build.py writes them.
@@ -85,6 +91,14 @@ UNITS = {
     'Explorer', 'Fanatic', 'Freight', 'Galleon', 'Helicopter', 'Howitzer', 'Marine', 'MissileCruiser', 'Paratrooper',
     'Partisan', 'Pikeman', 'Spy', 'StealthBomber', 'StealthFighter',
 }
+# The specials civ.one's 3D map draws (web-renderer's models-builtin/specials.ts), by the engine's names for them. A
+#  set names one as a feature (`Horse`) or as that feature on a terrain of its own (`Tundra:Game`, the terrain's name
+#  capitalised, as the engine's are), letters only.
+SPECIALS = {
+    'Coal', 'Gold', 'Gems', 'Iron', 'Wheat', 'Spice', 'Wine', 'Silk', 'Fruit', 'Horse', 'Buffalo', 'Game', 'Furs',
+    'Ivory', 'Seal', 'Pheasant', 'Fish', 'Whales', 'Oil', 'Oasis', 'Peat', 'Shield',
+}
+SPECIAL = re.compile(r'(?:[A-Z][A-Za-z]*:)?([A-Za-z]+)\Z')
 LICENCES = {
     'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
@@ -93,8 +107,10 @@ ALLOWED = {'CC0 1.0': {'CC0 1.0'}, 'CC BY 4.0': {'CC0 1.0', 'CC BY 4.0'}}
 NAME = re.compile(r'[a-z0-9][a-z0-9-]*\Z')
 SHA = re.compile(r'[0-9a-f]{64}\Z')
 TOP = {'set', 'date', 'scale', 'generated', 'sources', 'models', 'extras'}
-SOURCE = {'work', 'author', 'url', 'licence', 'note', 'ai', 'generated', 'made', 'prompt', 'file', 'sha256'}
-MODEL = {'units', 'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'scale', 'budget', 'made'}
+SOURCE = {'work', 'author', 'url', 'licence', 'note', 'ai', 'ai_with', 'generated', 'made', 'prompt', 'file', 'sha256',
+          'member'}
+MODEL = {'units', 'specials', 'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'scale', 'budget',
+         'made'}
 GROUP = {'units', 'members', 'place', 'scale', 'budget', 'made'}
 MEMBER = {'source', 'drop', 'split', 'piece', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig'}
 PLACE_NAME = re.compile(r'^[A-Za-z][A-Za-z0-9_]*$')
@@ -102,7 +118,8 @@ MEMBER_NAME = re.compile(r'^[a-z][a-z0-9]*$')
 EXTRA = {'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'made'}
 SPLIT = {'chains', 'drop', 'keep', 'depth', 'mirror'}
 CUT = {'mode', 'tris', 'texture', 'depth', 'solidify', 'close'}
-STAGE = {'measure', 'size', 'turn', 'mirror', 'draught', 'pose', 'keep'}
+STAGE = {'measure', 'size', 'turn', 'mirror', 'draught', 'centre', 'tint', 'pose', 'keep'}
+TINT = {'within', 'h', 's', 'v'}
 PROP = {'mode', 'source', 'options', 'cut'}
 OWNER = {'part', 'colours', 'within', 'without', 'sides', 'cut', 'share', 'smooth', 'light'}
 STANCE = {'joints', 'aim', 'twist', 'whole', 'fingers'}
@@ -297,10 +314,7 @@ def check_owner(where, rule):
             if ('h' in c and not span(c['h'], 0, 360)) or any(k in c and not (span(c[k], 0, 1) and c[k][0] <= c[k][1]) for k in 'sv'):
                 problem(f'{where}: colours: h is two angles from 0 to 360, s and v each a range from 0 to 1')
     for k in ('within', 'without'):
-        boxes = rule.get(k, [])
-        if not isinstance(boxes, list) or not all(isinstance(b, dict) and b and set(b) <= {'x', 'y', 'z'}
-                                                  and all(span(r, -math.inf, math.inf) and r[0] <= r[1] for r in b.values())
-                                                  for b in boxes):
+        if not boxes_ok(rule.get(k, [])):
             problem(f'{where}: {k} should be a list of boxes, each with ranges of x, y or z, low to high')
     for k in ('sides', 'share', 'light'):
         if k in rule and not (number(rule[k]) and 0 <= rule[k] <= 1):
@@ -309,6 +323,34 @@ def check_owner(where, rule):
         problem(f'{where}: smooth should be a whole number from 0')
     if 'cut' in rule and not isinstance(rule['cut'], bool):
         problem(f'{where}: cut should be true or false')
+
+
+def boxes_ok(boxes):
+    """Whether boxes is a list of boxes, each with ranges of x, y or z, low to high."""
+    return isinstance(boxes, list) and all(isinstance(b, dict) and b and set(b) <= {'x', 'y', 'z'}
+                                           and all(span(r, -math.inf, math.inf) and r[0] <= r[1] for r in b.values())
+                                           for b in boxes)
+
+
+def check_tint(where, tint, stage):
+    """A stage's tint says only what blender/normalise.py reads: a list of changes to its texture's colour, each a turn
+    of hue (h, degrees) and a factor of saturation and value (s and v, from 0), within boxes or everywhere."""
+    if stage.get('keep'):
+        problem(f'{where}: a model that keeps its hierarchy keeps its textures too, so it can\'t be tinted')
+    if not isinstance(tint, list) or not tint:
+        problem(f'{where}: should be a list of changes')
+        return
+    for n, c in enumerate(tint):
+        if not keys_ok(f'{where}[{n}]', c, TINT):
+            continue
+        if not set(c) & {'h', 's', 'v'}:
+            problem(f'{where}[{n}]: changes nothing (give h, s or v)')
+        if 'h' in c and not number(c['h']):
+            problem(f'{where}[{n}]: h should be a number of degrees')
+        if any(k in c and not (number(c[k]) and c[k] >= 0) for k in 'sv'):
+            problem(f'{where}[{n}]: s and v should be factors from 0')
+        if 'within' in c and not (boxes_ok(c['within']) and c['within']):
+            problem(f'{where}[{n}]: within should be a list of boxes, each with ranges of x, y or z, low to high')
 
 
 def check_stance(where, rule):
@@ -570,6 +612,10 @@ def check_build_entry(where, e, allowed, sources, member=False):
             problem(f'{where}.stage: turn and draught should be numbers (draught over 0)')
         if not isinstance(st.get('mirror', False), bool) or (st.get('mirror') and st.get('keep')):
             problem(f'{where}.stage: mirror should be true or false, and not for a model that keeps its hierarchy')
+        if not isinstance(st.get('centre', False), bool) or (st.get('centre') and 'draught' in st):
+            problem(f'{where}.stage: centre should be true or false, and not with a draught')
+        if 'tint' in st:
+            check_tint(f'{where}.stage.tint', st['tint'], st)
     # whether it splits a piece off (not only dropping): None where check_split finds its rule malformed (said there)
     chains = e['split'].get('chains', []) if isinstance(e.get('split'), dict) else None
     splits = (bool(chains) if isinstance(chains, list) else None) if 'split' in e else False
@@ -684,8 +730,10 @@ def expected_extras(roster, entry):
     out = {'credits': [credit_line(credit_of(roster, k)) for k in keys],
            'licence': roster['set']['licence']['name'],
            'modifications': f'{entry["made"]}; by dom111 for civ.one, {roster["date"]}'}
-    if any(roster['sources'][k].get('ai') for k in keys):
-        out['ai'] = 'Made with AI (Meshy)'
+    tools = {roster['sources'][k].get('ai_with', 'Meshy') for k in keys if roster['sources'][k].get('ai')}
+    if tools:  # by what, where its sources say (Meshy, unless one says otherwise or, with "", nothing)
+        named = sorted(x for x in tools if x)
+        out['ai'] = 'Made with AI' + (f' ({", ".join(named)})' if named and '' not in tools else '')
     return out
 
 
@@ -700,6 +748,19 @@ def has_uri(value):
     if isinstance(value, list):
         return any(has_uri(v) for v in value)
     return False
+
+
+def expected_names(models):
+    """The manifest's names: each unit type's model, and each special's (where any model draws one), one model or the
+    herd's, in the roster's order."""
+    names = {'unit': {u: mid for mid, e in models.items() for u in e['units']}}
+    herds = {}
+    for mid, e in models.items():
+        for k in e.get('specials', []):
+            herds.setdefault(k, []).append(mid)
+    if herds:
+        names['special'] = {k: ids[0] if len(ids) == 1 else ids for k, ids in herds.items()}
+    return names
 
 
 def expected_credits(roster):
@@ -1386,10 +1447,16 @@ def main():
                 problem(f'{where}: needs {f}')
         if not isinstance(src.get('sha256'), str) or not SHA.match(src['sha256']):
             problem(f'{where}: needs the SHA-256 of the file it was built from')
+        if 'member' in src and not (isinstance(src['member'], str) and src['member'].lower().endswith('.glb')):
+            problem(f'{where}: member should be the GLB inside the zip it was built from')
         if src.get('generated') and (lic != 'CC0 1.0' or not src.get('prompt') or src.get('ai') is not True):
             problem(f'{where}: a generated source is CC0 1.0, gives its prompt and says it is made with AI ("ai": true)')
         if 'ai' in src and not isinstance(src['ai'], bool):
             problem(f'{where}: ai should be true or false')
+        if 'ai_with' in src and not (src.get('ai') is True and isinstance(src['ai_with'], str)):
+            problem(f'{where}: ai_with names what a source made with AI was made with ("" where its page doesn\'t say)')
+        if src.get('generated') and src.get('ai_with', 'Meshy') != 'Meshy':
+            problem(f'{where}: a generated source was made in Meshy (ai_with, if it says, is "Meshy")')
     models = roster.get('models', {})
     drawn = {}
     for mid, e in models.items():
@@ -1400,8 +1467,26 @@ def main():
             check_group(where, e, sources)
         else:
             check_build_entry(where, e, MODEL, sources)
-        if not (isinstance(e.get('units'), list) and e['units']):
-            problem(f'{where}: units should be a list of unit types')
+        specials = e.get('specials', [])
+        if not isinstance(e.get('units'), list) or not isinstance(specials, list) or not (e.get('units') or specials):
+            problem(f'{where}: units should be a list of unit types (empty where it draws specials)')
+            specials = []
+        if 'specials' in e and not specials:
+            problem(f'{where}: specials should list the specials it draws')
+        for k in specials:
+            m = SPECIAL.match(k) if isinstance(k, str) else None
+            if not m or m.group(1) not in SPECIALS:
+                problem(f'{where}: {k!r} is not a special civ.one draws, as a feature or a feature on a terrain')
+        if len(set(map(str, specials))) != len(specials):
+            problem(f'{where}: names a special twice')
+        if specials and not e.get('units') and 'scale' in e:
+            problem(f'{where}: a special\'s model has no scale of its own: the map sizes its herd')
+        stage = e.get('stage') if isinstance(e.get('stage'), dict) else {}
+        named = {k.split(':')[-1] for k in specials if isinstance(k, str)}
+        if 'Fish' in named and not stage.get('centre'):
+            problem(f'{where}: a fish is centred on its middle (stage.centre), as the map\'s shoals swim about it')
+        if 'Whales' in named and 'draught' not in stage:
+            problem(f'{where}: a whale floats with its origin at the waterline (stage.draught)')
         for u in e.get('units', []):
             if u not in UNITS:
                 problem(f'{where}: {u!r} is not one of the engine\'s unit types')
@@ -1427,9 +1512,8 @@ def main():
             problem(f'manifest: {k} should be {json.dumps(v)[:120]}')
     for k in sorted(set(manifest) - set(head) - {'models', 'names'}):
         problem(f'manifest: says {k!r}, which build.py does not write')
-    names = {u: mid for mid, e in models.items() for u in e['units']}
-    if manifest.get('names') != {'unit': names}:
-        problem('manifest: names.unit should map each unit type to the model the roster says')
+    if manifest.get('names') != expected_names(models):
+        problem('manifest: names should map each unit type, and each special, to the models the roster says')
     mm = manifest.get('models', {})
     for mid in sorted(set(mm) ^ set(models)):
         problem(f'manifest: model {mid} is in only one of the manifest and the roster')
@@ -1505,7 +1589,10 @@ def main():
                 problem(f'models/{rel}: its lowest point is {measured["lowest"]} m, not on the ground')
             continue
         stage, ext = entry['stage'], measured['extent']
-        if abs(measured['lowest'] + stage.get('draught', 0)) > 0.002:
+        if stage.get('centre'):  # (its middle at its origin, as a fish swims)
+            if abs(ext['height'] + measured['lowest']) > 0.002:
+                problem(f'models/{rel}: reaches {ext["height"]} m up and {-measured["lowest"]} m down, not centred on its middle')
+        elif abs(measured['lowest'] + stage.get('draught', 0)) > 0.002:
             where = f'floats {-measured["lowest"]} deep' if measured['lowest'] < 0 else f'stands {measured["lowest"]} above the ground'
             problem(f'models/{rel}: {where}, not ' + (f'{stage["draught"]} deep' if 'draught' in stage else 'on it'))
         if 'prop' not in entry:

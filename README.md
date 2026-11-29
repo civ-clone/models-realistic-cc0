@@ -1,13 +1,16 @@
 # models-realistic-cc0
 
-Realistic units for [civ.one](https://civ.one)'s 3D map, under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Realistic units, and animals for its specials, for [civ.one](https://civ.one)'s 3D map, under
+[CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 Most of these I made for civ.one in [Meshy](https://www.meshy.ai): from each text prompt, Meshy made an image with
-Google's Nano Banana, then a model from the image. The rest are two Meshy community models (the Frigate and the
-Settlers' shovel), a molotov from OpenGameArt and the Cavalry's sabre from Poly Haven, all CC0. All but the molotov and
-the sabre are made with AI, and each file says so. The set draws 20 unit types: Settlers, Warriors, Knights, Explorer,
-Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons, Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber,
-Stealth Bomber, Frigate, Ironclad and Transport.
+Google's Nano Banana, then a model from the image. The rest are three Meshy community models (the Frigate, the Settlers'
+shovel and the bison), a molotov from OpenGameArt, the Cavalry's sabre from Poly Haven and a scan of a yellowfin tuna
+from Sketchfab, all CC0. All but the molotov, the sabre and the tuna are made with AI, and each file says so. The set
+draws 20 unit types: Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons,
+Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also
+draws the animals of five specials: horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the
+tundra), foxes (Furs) and tuna (Fish).
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D
@@ -16,16 +19,17 @@ map draws each type from one set.
 ## What's here
 
 - **`models/*.glb`:** one glTF binary for each model, facing `+z`, with one baked colour texture (JPEG, 512 px for
-  people and 1024 px for the rest), and a PNG at half that size for its owner's colour; the Partisans, Riflemen,
-  Marines, Musketmen, Alpine Troops, Cavalry and Dragoons have a second JPEG (256 px), for their molotov, rifle, musket,
-  sabre or carbine. The Settlers, a group, have one for each member: the man, the woman and the boy (512 px), the
-  man's shovel and the cart's wheel (256 px) and the cart (1024 px). Each was cut down to its budget where it was over
-  (2,000 triangles for a person, 3,000 for a rider, 4,500 for the Settlers, 2,500 for an aircraft, 3,500 for a ship),
-  and its colour baked into the texture. Each carries its credit in
+  people and animals and 1024 px for the rest), and, for a unit, a PNG at half that size for its owner's colour; the
+  Partisans, Riflemen, Marines, Musketmen, Alpine Troops, Cavalry and Dragoons have a second JPEG (256 px), for their
+  molotov, rifle, musket, sabre or carbine. The Settlers, a group, have one for each member: the man, the woman and the
+  boy (512 px), the man's shovel and the cart's wheel (256 px) and the cart (1024 px). Each was cut down to its budget
+  where it was over (2,000 triangles for a person, 3,000 for a rider, 4,500 for the Settlers, 2,500 for an aircraft,
+  3,500 for a ship, and 300 to 1,000 for an animal), and its colour baked into the texture. Each carries its credit in
   `asset.copyright`, and its credit, licence and what was done to it in `asset.extras`.
 - **Standing and floating:** a model stands on its origin, centred across and along, at its real size in metres (a
   group, the Settlers, stands where its members are placed about it). A ship floats with its origin at the waterline,
-  its draught under it (`extent.draught`).
+  its draught under it (`extent.draught`). A fish, the tuna, has its origin at its middle (`centre`), as the map's
+  shoals swim and leap about it, so half its height is under it (`extent.draught` too).
 - **The owner's colour:** each model takes its owner's colour on one part, as models-0ad and models-cimpletoon do:
   - **people and riders:** their coat, jacket or other main garment, the Cavalry's and Dragoons' saddle cloths, the
     Knight's caparison, the Crusader's surcoat, caparison and shield, and the Settlers' load;
@@ -214,16 +218,20 @@ map draws each type from one set.
     or node it leaves from, and what flies, where the roster says (`kind`; a bottle without one); and, for a fight
     with no shots, when its blow lands (`strikes`, by clip: the Warriors', the Cavalry's, the
     Knights' and the Crusaders') (`rigged`);
-  - which unit types each model draws (`names.unit`, by the engine's names for them).
+  - which unit types each model draws (`names.unit`, by the engine's names for them), and which specials
+    (`names.special`, by the engine's names for them, or as a special on a terrain of its own, `Tundra:Game`): one
+    model, or a herd's models, drawn in turn (the three horses).
 - **`roster.json`:** what's built, and how:
   - each source: its page, author and licence, where its file came from and that file's SHA-256, and, for the ones I
-    made, the prompt;
-  - each model: the unit types it draws, its source, a piece its original fuses to the figure and how it's split off
-    (`split`: the Rifleman's rifle, made whole from its mirror image) or what's dropped before it's cut (the Explorer's
-    rope), how it's cut (part by part, or wrapped in one new surface, which can be closed over a split piece's slits),
-    how it's turned (or mirrored) and sized, how deep a ship floats, the prop put in (the Partisan's molotov, a weapon generated
-    apart, or the piece split off), turned to be held as the figure is posed, where its owner's colour goes, how a
-    figure is posed, how it's rigged and its clips, its budget, and its scale where it isn't the set's;
+    made, the prompt; whether it's made with AI (`ai`), and with what where it isn't Meshy (`ai_with`);
+  - each model: the unit types it draws, or the specials (`specials`), its source, a piece its original fuses to the
+    figure and how it's split off (`split`: the Rifleman's rifle, made whole from its mirror image) or what's dropped
+    before it's cut (the Explorer's rope), how it's cut (part by part, or wrapped in one new surface, which can be
+    closed over a split piece's slits), how it's turned (or mirrored) and sized, how deep a ship floats (or a fish
+    centred), how its texture is tinted (`tint`: the bay and grey horses, from the chestnut), the prop put in (the
+    Partisan's molotov, a weapon generated apart, or the piece split off), turned to be held as the figure is posed,
+    where its owner's colour goes, how a figure is posed, how it's rigged and its clips, its budget, and its scale where
+    it isn't the set's;
   - a group (the Settlers): its members, each as a model is (one taken from an original with several by `keep`, or
     the piece split off, `piece`), and where each is placed (`place`: a figure where it stands, a thing that rolls
     following a figure's hands or keyed, and its wheels).
@@ -261,6 +269,7 @@ model is built again from its original. `check.py` checks each rule's form, not 
 The originals:
 - **Mine:** generated in my Meshy account, and too big to keep here (up to 140 MB each). I've kept them.
 - **The Meshy community models:** their posts' GLB downloads, which need a Meshy account.
+- **The tuna:** its Sketchfab page's GLB download (1k textures), which needs a Sketchfab account.
 - **The molotov:** [`Molotov.zip`](https://opengameart.org/sites/default/files/Molotov.zip) from its OpenGameArt page.
 - **The sabre:** Poly Haven's [Wooden Handle Saber](https://polyhaven.com/a/wooden_handle_saber), as Summer Engine's
   [asset store](https://www.summerengine.com/asset-store/library-sabre) has it, in one GLB (its node and textures are

@@ -7,36 +7,41 @@ This repository holds two kinds of work under two licences.
 `models/`, `manifest.json` and `CREDITS.md` are dedicated to the public domain under the Creative Commons CC0 1.0
 Universal Public Domain Dedication: https://creativecommons.org/publicdomain/zero/1.0/
 
-They come from four kinds of source, all CC0:
+They come from five kinds of source, all CC0:
 - **Made for civ.one:** I generated these in [Meshy](https://www.meshy.ai) on a paid plan: from each text prompt,
   Meshy made an image with Google's Nano Banana, then a model from the image. Meshy's terms (section 3.2) make what I
   generate on a paid plan mine, and I dedicate them to the public domain. They're made with AI.
-- **Two Meshy community models:** the Frigate is a post on Meshy's community, CC0 under section 3.3 of Meshy's Terms of
-  Service (as updated on 19 September 2026), as the post's own record says. The Settlers' shovel, "Worn Iron Digging
-  Shovel", is a post its author, Nope, dedicated to the public domain under CC0, as its page and its record say. Both
-  are made with AI.
+- **Three Meshy community models:** the Frigate is a post on Meshy's community, CC0 under section 3.3 of Meshy's Terms
+  of Service (as updated on 19 September 2026), as the post's own record says. The Settlers' shovel, "Worn Iron Digging
+  Shovel", by Nope, and the bison by miguel.parra2000.mp (a post with no title, its page titled by its prompt,
+  "Hyper-realistic 3D model of an American bison…"), are posts their authors dedicated to the public domain under CC0,
+  as their pages and their records say. All three are made with AI.
 - **Lowpoly Molotov:** by [Lucian Pavel](https://opengameart.org/content/lowpoly-molotov) on OpenGameArt, CC0.
 - **Wooden Handle Saber:** by Ulan Cabanilla on [Poly Haven](https://polyhaven.com/a/wooden_handle_saber), CC0, for
   the Cavalry.
+- **Yellowfin Tuna:** a scan of a real fish by ffish.asia / floraZia.com on
+  [Sketchfab](https://sketchfab.com/3d-models/cc0-yellowfin-tuna-thunnus-albacares-d4eeea976932414d91fc786ce6cec547),
+  CC0, for the Fish special.
 
 I made these changes, and dedicate them to the public domain under CC0 1.0 too:
 - **Fewer triangles:** each is cut down, part by part or wrapped in one new surface, to no more than `roster.json`
   says, and its colour baked into one texture.
-- **Placing:** each is turned to face `+z` (the Cavalry mirrored first), sized in metres, and stood on the ground or
-  floated at its waterline.
+- **Placing:** each is turned to face `+z` (the Cavalry mirrored first), sized in metres, and stood on the ground,
+  floated at its waterline, or, the tuna, centred on its middle.
 - **Assembly:** the molotov, the sabre and the weapons I generated apart are put in hands (the Dragoons' carbine is
   the Musketmen's musket, scaled down).
-- **The owner's colour:** on each model, the faces that take their owner's colour, as `roster.json` says, are a
+- **The owner's colour:** on each unit, the faces that take their owner's colour, as `roster.json` says, are a
   primitive of their own, with a PNG of their own whose alpha is 0 where the colour goes.
+- **Recolouring:** the bay and grey horses are the chestnut's texture, tinted.
 - **Poses and clips:** the people and riders are posed, and some rigged with clips, as the README says.
 - **Format:** each is a glTF binary with JPEG textures (and that PNG), carrying its credit in `asset.copyright` and
   `asset.extras`.
 
 You may use, change and share them, for any purpose, with no conditions. A credit, though none is needed:
 
-> Models generated for civ.one by dom111 with Meshy, two Meshy community models, Lucian Pavel's Lowpoly Molotov and
-> Ulan Cabanilla's Wooden Handle Saber (Poly Haven), all CC0 1.0: reduced, rebaked, given their owner's colour and
-> converted by dom111. All but the molotov and the sabre are made with AI.
+> Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan
+> Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0: reduced, rebaked,
+> recoloured and converted by dom111. All but the molotov, the sabre and the tuna are made with AI.
 > Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md
 
 [CREDITS.md](CREDITS.md) lists every source.
