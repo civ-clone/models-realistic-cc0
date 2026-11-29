@@ -66,6 +66,10 @@
     while it's thrown, and 0 from just after each shot until it grows back. A muzzle of the rig's own is one node, a
     child of its bone's joint, with only its place, where the rig says as the figure stands, and within MUZZLE_NEAR of
     a point that bone alone moves (on something it carries whole, as the weapon should be);
+  - a special's (a model drawn only as specials, as civ.one's 3D map plays it) has one clip, its idle, CLIP_LOOP
+    seconds long, its first key only its time, and holds nothing; its idle starts where it stands (its first keys its
+    joints as they're bound), keyed no more than CLIP_FPS times a second, and it has no more than CLIP_JOINTS joints,
+    their names alike in none of them once three.js cleans them, and is no bigger than CLIP_BYTES;
   - the manifest gives its file, SHA-256, clips, and any shots and strikes by clip (`rigged`).
 - **Each model's own clips** (`clips`, blender/clips.py) are its source's, by role, each a clip and the frames it runs
   from and to (from 0, the last after the first; a loop CLIP_LOOP seconds long), on a model with no stance, rig or
@@ -188,11 +192,14 @@ def strangers(d, bones):
 
 
 def figure(joints):
-    """A figure's joints, bones and bones' ends, by the joints its stance gives: a person's, or a rider's (his and his
-    mount's, his hips riding on its back). None where the joints are neither."""
+    """A figure's joints, bones and bones' ends, by the joints its stance gives: a person's, a rider's (his and his
+    mount's, his hips riding on its back), or a beast's (a mount's alone, as an animal stands). None where the joints
+    are none of these."""
     names = set(joints) if isinstance(joints, dict) else None
     if names == JOINTS:
         return JOINTS, BONES, BONE_ENDS
+    if names == MOUNT_JOINTS:
+        return MOUNT_JOINTS, MOUNT_BONES, MOUNT_BONE_ENDS
     if names == JOINTS | MOUNT_JOINTS:
         return JOINTS | MOUNT_JOINTS, BONES | MOUNT_BONES, BONE_ENDS | MOUNT_BONE_ENDS
     return None
@@ -385,11 +392,12 @@ def check_stance(where, rule):
     placed = shape is not None and all(isinstance(p, list) and len(p) == 3 and all(number(v) for v in p)
                                        for p in joints.values())
     if not placed:
-        problem(f'{where}: joints should give each of a person\'s {len(JOINTS)} joints a place [x, y, z], or each of a '
-                f'rider\'s {len(JOINTS | MOUNT_JOINTS)} (his and his mount\'s)')
+        problem(f'{where}: joints should give each of a person\'s {len(JOINTS)} joints a place [x, y, z], each of a '
+                f'rider\'s {len(JOINTS | MOUNT_JOINTS)} (his and his mount\'s), or each of a beast\'s '
+                f'{len(MOUNT_JOINTS)} (a mount\'s alone)')
     else:
         short = [b for b, (h, t) in shape[2].items() if math.dist(joints[h], joints[t]) < 0.005]
-        for s, sgn in (('L', 1), ('R', -1)):
+        for s, sgn in ((('L', 1), ('R', -1)) if 'chest' in joints else ()):
             # the shoulder bone runs from a point between the chest and neck, out to the shoulder joint
             root = [c + 0.7 * (n - c) + (sgn * 0.03 if k == 0 else 0)
                     for k, (c, n) in enumerate(zip(joints['chest'], joints['neck']))]
@@ -432,6 +440,8 @@ def check_stance(where, rule):
                 'fingers curl: a radius (metres, over 0 and up to 0.2) and degrees (over 0 and up to 360), and may '
                 'draw them together (a share, from 0 to under 1) and close them on a grip (metres, over 0 and under '
                 'the radius)')
+    elif fingers and placed and 'wrist.L' not in joints:
+        problem(f'{where}: fingers are for a person\'s hands, and a beast has none')
     elif placed:
         for side, f in fingers.items():
             along = [t - w for w, t in zip(joints[f'wrist.{side}'], joints[f'hand.{side}'])]
@@ -494,6 +504,33 @@ def check_clips(where, e):
         problem(f'{where}: its stage should pose it as its clips begin, a clip of its source and a frame, [name, frame]')
     elif isinstance(clips, dict) and any(isinstance(c, list) and c[:2] != pose for c in clips.values()):
         problem(f'{where}: each clip should begin where its model stands, as its stage poses it ({pose})')
+
+
+def special_alone(e):
+    """Whether a model is drawn only as specials (no unit), as civ.one's 3D map plays a special's rigged figure."""
+    return isinstance(e, dict) and bool(e.get('specials')) and not e.get('units')
+
+
+def check_special_rig(where, rig):
+    """A special's rig: one clip, its idle, as long as the map plays one, starting as it stands; nothing held."""
+    clips = rig.get('clips') if isinstance(rig, dict) else None
+    if not isinstance(clips, dict):
+        return  # (check_rig reports it)
+    if set(clips) != {'idle'}:
+        problem(f'{where}: a special\'s rig has one clip, idle, as the map plays a special')
+    idle = clips.get('idle')
+    if isinstance(idle, dict):
+        if number(idle.get('length')) and not CLIP_LOOP[0] <= idle['length'] <= CLIP_LOOP[1]:
+            problem(f'{where}.clips.idle: should run {CLIP_LOOP[0]} to {CLIP_LOOP[1]} s, as the map plays a special\'s '
+                    'idle')
+        keys = idle.get('keys')
+        if isinstance(keys, list) and keys and isinstance(keys[0], dict) and keys[0] != {'at': 0}:
+            problem(f'{where}.clips.idle: its first key should be only its time, 0, so it starts as it stands')
+        if 'shots' in idle or 'strike' in idle:
+            problem(f'{where}.clips.idle: a special\'s idle has no shots or strike')
+    for k in ('prop', 'muzzle'):
+        if k in rig:
+            problem(f'{where}: a special holds nothing ({k})')
 
 
 def check_rig(where, rig, stance):
@@ -574,8 +611,7 @@ def check_rig(where, rig, stance):
                     v is True or (isinstance(v, list) and len(v) == 2 and all(number(x) for x in v)) for v in plant.values()):
                 problem(f'{at}: plant should give feet (L, R) a place on the ground [x, z], or true to keep them where they stand')
             if mounted and 'plant' in k:
-                problem(f'{at}: a rider\'s feet are in his stirrups, not on the ground: plant is for a figure on its '
-                        'own feet')
+                problem(f'{at}: plant is for a person on his own feet, not a rider (his are in his stirrups) or a beast')
             late = k.get('late', {})
             if not isinstance(late, dict) or set(late) - bones or not all(number(v) and v >= 0 for v in late.values()):
                 problem(f'{at}: late should give bones a time from 0, in seconds{strangers(late, bones)}')
@@ -735,6 +771,8 @@ def check_build_entry(where, e, allowed, sources, member=False):
         check_stance(f'{where}.stance', e['stance'])
     if 'rig' in e:
         check_rig(f'{where}.rig', e['rig'], e.get('stance'))
+        if special_alone(e):
+            check_special_rig(f'{where}.rig', e['rig'])
     if 'clips' in e:
         check_clips(f'{where}.clips', e)
     if member:
@@ -1141,6 +1179,15 @@ def check_rigged(rel, entry, view=None):
         want = bones | ({'prop'} if 'prop' in rig else set())
         if len(set(names)) != len(names) or set(names) != want:
             raise glb.Bad(f'its joints should be the stance\'s bones{" and the prop" if "prop" in rig else ""}, each once')
+        special = special_alone(entry)
+        if special:  # (as the map asks of a special's rigged figure)
+            if len(joints) > CLIP_JOINTS:
+                raise glb.Bad(f'it has {len(joints)} joints, more than the {CLIP_JOINTS} the map asks of a special')
+            clean = [re.sub(r'[\[\]\.:/]', '', re.sub(r'\s', '_', n)) for n in names]  # as three.js cleans a name
+            if len(set(clean)) != len(clean):
+                raise glb.Bad('two of its joints\' names are alike once three.js takes out what it can\'t bind by ([].:/)')
+            if view is None and os.path.getsize(path) > CLIP_BYTES:
+                raise glb.Bad(f'it\'s bigger than the {CLIP_BYTES:,} bytes the map asks of a special')
         placed = glb.placed_meshes(gltf)
         meshed = [n for n in nodes if 'mesh' in n]
         if len(placed) != 1 or len(meshed) != 1 or meshed[0].get('skin') != 0 or any(
@@ -1317,8 +1364,10 @@ def check_rigged(rel, entry, view=None):
                         same(values[0], (shown,) * 3, path_, 1e-6) and same(values[-1], (shown,) * 3, path_, 1e-6)):
                     raise glb.Bad(f'clip {role} should start and end with the prop in the hand, its size {shown}')
                 rest = nodes[node].get(path_, {'rotation': (0, 0, 0, 1), 'scale': (1, 1, 1)}.get(path_, (0, 0, 0)))
-                if role in ONCE and not same(values[0], rest, path_, 1e-4):
+                if (role in ONCE or special) and not same(values[0], rest, path_, 1e-4):
                     raise glb.Bad(f'clip {role} should start where the figure stands')
+                if special and (len(times) - 1) / max(length, 1e-9) > CLIP_FPS + 1e-6:
+                    raise glb.Bad(f'clip {role} has more than {CLIP_FPS} keys a second, as the map asks of a special')
                 if role in LOOPS and not same(values[0], values[-1], path_, 1e-5):
                     raise glb.Bad(f'clip {role} should end where it starts, as it loops')
                 got.add((nodes[node]['name'], path_))

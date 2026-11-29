@@ -1,8 +1,8 @@
 """skeleton.py : the skeleton stance.py fits to a figure and rig.py binds it to, and how its bones are turned.
 
 A stance's `joints` give each joint's place as the figure stands in the file; `bones()` makes the skeleton from them
-(a rider's with his mount's bones first, his hips riding on its back), and `forward()` turns its bones as an `aim`
-and a `twist` say (see stance.py), from the root out. `read_fingers()` reads a stance's `fingers`, each hand's frame
+(a rider's with his mount's bones first, his hips riding on its back; a beast's, a mount's alone), and `forward()`
+turns its bones as an `aim` and a `twist` say (see stance.py), from the root out. `read_fingers()` reads a stance's `fingers`, each hand's frame
 as the figure stands in the file, and `curl()` bends a hand's fingers so.
 """
 import math
@@ -20,6 +20,8 @@ def fail(text):
 
 def bones(J):
     """The skeleton: name -> (head, tail, parent), parents before children."""
+    if 'pelvis' not in J:  # a beast: a mount's bones alone
+        return mount_bones(J)
     out = {'hips': (J['pelvis'], J['pelvis'] - np.array([0, 0.12, 0]), None),
            'spine': (J['pelvis'], J['chest'], 'hips'),
            'chest': (J['chest'], J['neck'], 'spine'),
@@ -37,9 +39,17 @@ def bones(J):
         out[f'foot.{s}'] = (J[f'ankle.{s}'], J[f'toe.{s}'], f'shin.{s}')
     if 'mount_pelvis' not in J:
         return out
-    # A rider: his mount's bones first, from its hips (the root, from its pelvis down) along its back to its withers,
+    # A rider: his mount's bones first, and his hips riding on its back.
+    head, tail, _ = out['hips']
+    out['hips'] = (head, tail, 'mount_back')
+    return {**mount_bones(J), **out}
+
+
+def mount_bones(J):
+    """A mount's bones (a rider's horse, or a beast alone)."""
+    # From its hips (the root, from its pelvis down) along its back to its withers,
     #  its neck to its poll and its head to its nose, its tail from its dock, and each leg from its top to the front of
-    #  its hoof (the forelegs hung from its back, the hind legs from its hips); and his hips riding on its back.
+    #  its hoof (the forelegs hung from its back, the hind legs from its hips).
     mount = {'mount_hips': (J['mount_pelvis'], J['mount_pelvis'] - np.array([0, 0.12, 0]), None),
              'mount_back': (J['mount_pelvis'], J['mount_withers'], 'mount_hips'),
              'mount_neck': (J['mount_withers'], J['mount_poll'], 'mount_back'),
@@ -52,9 +62,7 @@ def bones(J):
                 name = f'mount_{leg}_{b}.{s}'
                 mount[name] = (J[f'mount_{leg}_{js[i]}.{s}'], J[f'mount_{leg}_{js[i + 1]}.{s}'], parent)
                 parent = name
-    head, tail, _ = out['hips']
-    out['hips'] = (head, tail, 'mount_back')
-    return {**mount, **out}
+    return mount
 
 
 def turn(a, b):
@@ -115,7 +123,8 @@ def read_rule(rule):
     joints = rule.get('joints')
     shape = figure(joints)
     if shape is None or not all(finite(p, 3) for p in joints.values()):
-        fail('the joints should be exactly a person\'s or a rider\'s (his and his mount\'s), as check.py names them, '
+        fail('the joints should be exactly a person\'s, a rider\'s (his and his mount\'s) or a beast\'s (a mount\'s '
+             'alone), as check.py names them, '
              'each a place [x, y, z]')
     J = {k: np.array(v, dtype=float) for k, v in joints.items()}
     skeleton = bones(J)

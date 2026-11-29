@@ -240,7 +240,7 @@ def read_rig(rig, bones=BONES):
             if not isinstance(plant, dict) or set(plant) - {'L', 'R'} or not all(v is True or finite(v, 2) for v in plant.values()):
                 fail(f'{where}: plant should give feet (L, R) a place on the ground [x, z], or true to keep them where they stand')
             if 'plant' in k and 'mount_hips' in bones:
-                fail(f'{where}: a rider\'s feet are in his stirrups, not on the ground: plant is for a figure on its own feet')
+                fail(f'{where}: plant is for a person on his own feet, not a rider (his are in his stirrups) or a beast')
             if k.get('ease', 'stop') not in ('stop', 'through', 'hit', 'snap'):
                 fail(f'{where}: a key\'s ease is stop, through, hit or snap')
             aim = k.get('aim', {})
@@ -555,13 +555,14 @@ def main():
     # The bone heat can reach a leg's weight up into the body (the Partisan's armpit and satchel). A leg moves less and
     #  less of what's above its hip, and nothing LEG_REACH above it, so a step or a crouch doesn't drag the chest.
     #  (The bind is the same whatever the weights, so the figure stands as before.)
-    hip_y = max(skeleton[f'thigh.{s}'][0][1] for s in SIDES) - side['shift'][1]
-    fade = np.clip((pos[:, 1] - hip_y - LEG_REACH[0]) / (LEG_REACH[1] - LEG_REACH[0]), 0, 1)
-    legs = [names.index(f'{b}.{s}') for b in ('thigh', 'shin', 'foot') for s in SIDES]
-    kept = w.copy()
-    kept[:, legs] *= (1 - fade)[:, None]
-    ok = kept.sum(axis=1) > 1e-6
-    w[ok] = kept[ok] / kept[ok].sum(axis=1, keepdims=True)
+    if 'thigh.L' in names:  # (a person's legs, or a rider's: not a beast's)
+        hip_y = max(skeleton[f'thigh.{s}'][0][1] for s in SIDES) - side['shift'][1]
+        fade = np.clip((pos[:, 1] - hip_y - LEG_REACH[0]) / (LEG_REACH[1] - LEG_REACH[0]), 0, 1)
+        legs = [names.index(f'{b}.{s}') for b in ('thigh', 'shin', 'foot') for s in SIDES]
+        kept = w.copy()
+        kept[:, legs] *= (1 - fade)[:, None]
+        ok = kept.sum(axis=1) > 1e-6
+        w[ok] = kept[ok] / kept[ok].sum(axis=1, keepdims=True)
     body = np.ones(len(pos), dtype=bool)
     body[side['loose']] = False
     if rig.get('prop'):
@@ -724,6 +725,9 @@ def main():
             whole = whole_at(axis, place, float(k.get('turn', {}).get('degrees', 0)), k.get('slide', [0, 0]))
             row = []
             for s in SIDES:
+                if f'foot.{s}' not in moved:  # (a beast: it has no feet to plant)
+                    row += [0.0, 0.0, 0.0]
+                    continue
                 v = k.get('plant', {}).get(s)
                 stand = moved_s[f'foot.{s}']  # the ankle as it stands
                 free = whole[:3, :3] @ (moved[f'foot.{s}'] - shift) + whole[:3, 3] + shift
