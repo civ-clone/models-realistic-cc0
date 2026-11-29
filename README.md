@@ -3,11 +3,11 @@
 Realistic units for [civ.one](https://civ.one)'s 3D map, under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 Most of these I made for civ.one in [Meshy](https://www.meshy.ai): from each text prompt, Meshy made an image with
-Google's Nano Banana, then a model from the image. The rest are a Meshy community model (the Frigate), a molotov from
-OpenGameArt and the Cavalry's sabre from Poly Haven, all CC0. All but the molotov and the sabre are made with AI, and
-each file says so. The set draws 20 unit types: Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen,
-Riflemen, Cavalry, Dragoons, Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate,
-Ironclad and Transport.
+Google's Nano Banana, then a model from the image. The rest are two Meshy community models (the Frigate and the
+Settlers' shovel), a molotov from OpenGameArt and the Cavalry's sabre from Poly Haven, all CC0. All but the molotov and
+the sabre are made with AI, and each file says so. The set draws 20 unit types: Settlers, Warriors, Knights, Explorer,
+Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons, Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber,
+Stealth Bomber, Frigate, Ironclad and Transport.
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D
