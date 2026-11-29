@@ -24,10 +24,12 @@ skin and every member's clips). It needs numpy, so build.py runs it in Blender's
 - **A wheel** `on` a thing that rolls: a member whose file has it (and nothing else) with its hub at `from` ([x, y, z]),
   put with its hub at `hub` (as the thing's file stands), on a node of its own beside the thing's body (so tipping the
   body doesn't turn it); `mirror` (true) across its hub's upright plane, for the other side from one wheel; `round`
-  ([sy, sz]: its height and length grown by these about its hub, so an oval wheel turns without lifting); and in a
-  clip, turned `spin` degrees about its axle (forward for its front going down) evenly over it. A whole turn's last
-  frame is its first exactly, so a loop is seamless. The mirror and the rounding are made in its points (one mesh for
-  each side); the rest is the nodes'.
+  (a radius, in metres as its file stands: each point's distance from its axle scaled by that over how far the wheel's
+  outline reaches that way, its convex hull about the axle, so an oval or jagged rim, cut down, turns as a circle
+  without lifting or sinking); and in a clip, turned `spin` degrees about its axle (forward for its front going down)
+  evenly over it. A whole turn's last frame is its first exactly, so a loop is seamless. The mirror and the rounding
+  are made in its points (one mesh for each side, sharing its material and texture); the rest is the nodes'. A thing
+  that rolls never goes below the ground in a clip, followed or keyed.
 
 A rigged member's skin is kept as rig.py wrote it, its root node (`skeleton`) renamed for its place and carrying it,
 and its mesh node left at the scene's root with no transform (as three.js skins it); its joints are prefixed with its
@@ -113,6 +115,7 @@ class Out:
                   'materials': [], 'textures': [], 'images': [], 'samplers': [], 'accessors': [], 'bufferViews': [],
                   'buffers': [{'byteLength': 0}]}
         self.data = bytearray()
+        self.mats = {}  # (a file, its material) -> the material here: one wheel placed twice shares its texture
 
     def view(self, raw, target=None):
         while len(self.data) % 4:
@@ -157,7 +160,7 @@ class Out:
     def copy_mesh(self, g, b, mi, name, points=None):
         """Mesh mi of (g, b) copied in, with its materials, textures, images and samplers. With `points` (a function of
         positions and normals giving new ones, and whether to wind the faces back), its points are moved so."""
-        mats = {}
+        mats = self.mats
         prims = []
         for p in g['meshes'][mi]['primitives']:
             q = {k: v for k, v in p.items() if k not in ('attributes', 'indices', 'material')}
@@ -184,9 +187,9 @@ class Out:
             elif moved is not None and moved[2]:
                 fail('a mirrored primitive needs indices')
             if 'material' in p:
-                if p['material'] not in mats:
-                    mats[p['material']] = self.copy_material(g, b, p['material'])
-                q['material'] = mats[p['material']]
+                if (id(g), p['material']) not in mats:
+                    mats[(id(g), p['material'])] = self.copy_material(g, b, p['material'])
+                q['material'] = mats[(id(g), p['material'])]
             prims.append(q)
         mesh = {'name': name, 'primitives': prims}
         if 'extras' in g['meshes'][mi]:  # (a posed figure's mark)
@@ -413,20 +416,63 @@ for key in [k for k in place if kinds[k] == 'roller']:
         if role not in info['pitch']:
             times = clip_times(lead_g, lead_b, role)
             info['pitch'][role] = (times, np.full(len(times), info['rest']))
+    for role, (times, deg) in info['pitch'].items():  # (its body never below the ground: followed or keyed)
+        low = min(lowest(d) for d in deg)
+        if low < -1e-3:
+            fail(f'{key} goes {-low:.3f} m below the ground in {role}: tipped past where it rests on it')
     rollers[key] = info
 
 
-def wheel_points(p):
-    """A wheel's points about its hub: rounded, and mirrored where it says."""
+def hull_2d(v):
+    """The convex hull of 2D points, anticlockwise (Andrew's monotone chain)."""
+    pts = sorted(set(map(tuple, np.round(v, 9))))
+
+    def half(points):
+        out = []
+        for q in points:
+            while len(out) >= 2 and (out[-1][0] - out[-2][0]) * (q[1] - out[-2][1]) - \
+                    (out[-1][1] - out[-2][1]) * (q[0] - out[-2][0]) <= 0:
+                out.pop()
+            out.append(q)
+        return out
+    lower, upper = half(pts), half(pts[::-1])
+    return np.array(lower[:-1] + upper[:-1], float)
+
+
+def outline(hull, v):
+    """How far each of the directions v (2D, from the origin, inside the hull) reaches to the hull's edge."""
+    a, b = hull, np.roll(hull, -1, axis=0)
+    e = b - a
+    d = v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-12)
+    cross = lambda x, y: x[..., 0] * y[..., 1] - x[..., 1] * y[..., 0]
+    den = cross(d[:, None, :], e[None])  # (points, edges)
+    with np.errstate(divide='ignore', invalid='ignore'):
+        t = cross(a, e)[None] / den
+        u = cross(a[None], d[:, None, :]) / den
+    t = np.where((np.abs(den) > 1e-12) & (u >= -1e-9) & (u <= 1 + 1e-9) & (t > 0), t, np.inf)
+    return t.min(axis=1)
+
+
+def wheel_points(p, pts):
+    """A wheel's points about its hub (its file's `pts` give its outline): rounded, and mirrored where it says."""
     hub = np.array(p['from'], float)
-    sy, sz = p.get('round', [1, 1])
     mir = bool(p.get('mirror'))
-    S = np.diag([-1.0 if mir else 1.0, sy, sz])
+    hull = None
+    if 'round' in p:
+        hull = hull_2d(pts[:, 1:] - hub[1:])
+        if not np.isfinite(outline(hull, np.array([[1.0, 0.0], [0.0, 1.0], [-1.0, 0.0], [0.0, -1.0]]))).all():
+            fail(f'a wheel\'s hub ({p["from"]}) should lie within its outline')
 
     def move(pos, nor):
-        q = (pos - hub) @ S
-        n = nor @ np.linalg.inv(S)  # normals by the inverse transpose (S is diagonal)
-        n /= np.linalg.norm(n, axis=1, keepdims=True)
+        q = pos - hub
+        if hull is not None:  # each point's distance from its axle scaled by the radius over its outline that way
+            r = np.linalg.norm(q[:, 1:], axis=1)
+            k = np.where(r > 1e-9, float(p['round']) / outline(hull, q[:, 1:]), 1.0)
+            q[:, 1:] *= k[:, None]
+        n = nor.copy()
+        if mir:
+            q[:, 0] *= -1
+            n[:, 0] *= -1
         return q, n, mir
     return move
 
@@ -500,7 +546,9 @@ def build(rigged):
                     wm = wp.get('member', wkey)
                     g, b = loaded[wm]['static']
                     mi = only_mesh(g)
-                    mesh = out.copy_mesh(g, b, mi, wkey, wheel_points(wp))
+                    pts_w = np.concatenate([array(g, b, pr['attributes']['POSITION'])
+                                            for pr in g['meshes'][mi]['primitives']])
+                    mesh = out.copy_mesh(g, b, mi, wkey, wheel_points(wp, pts_w))
                     j = out.node({'name': wkey, 'translation': [float(v) for v in wp['hub']], 'mesh': mesh})
                     out.g['nodes'][whole]['children'].append(j)
                     keyed[('spin', wkey)] = j

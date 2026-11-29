@@ -577,10 +577,10 @@ def check_build_entry(where, e, allowed, sources, member=False):
         check_split(f'{where}.split', e['split'])
         if splits and 'prop' not in e and not e.get('piece'):
             problem(f'{where}: a piece split off should be put back as its prop')
-    if 'piece' in e and not (e['piece'] is True and splits and 'prop' not in e):
-        problem(f'{where}: piece (true) takes the piece a split cuts off (with chains) as the member, so it has no prop')
         if isinstance(st, dict) and set(st) & {'draught', 'keep', 'pose'}:
             problem(f'{where}: split.py stages a figure as it stands, so its stage can\'t have draught, keep or pose')
+    if 'piece' in e and not (e['piece'] is True and splits and 'prop' not in e):
+        problem(f'{where}: piece (true) takes the piece a split cuts off (with chains) as the member, so it has no prop')
     if 'prop' in e and keys_ok(f'{where}.prop', e['prop'], PROP):
         p = e['prop']
         if p.get('mode') not in ('hand', 'chute', 'hat', 'bonehat') or p.get('source') not in set(sources) | {'split'}:
@@ -1212,12 +1212,10 @@ def check_group(where, e, sources):
             if not rigid or p.get('on') not in place or not isinstance(place[p['on']], dict) or \
                     place_kind(place[p['on']]) != 'roller':
                 problem(f'{at}: a wheel is a member with no stance or rig, on a thing that rolls')
-            rnd_ = p.get('round', [1, 1])
-            if not finite_vec(p.get('from'), 3) or not finite_vec(p.get('hub'), 3) or not (
-                    isinstance(rnd_, list) and len(rnd_) == 2 and all(number(v, 0) for v in rnd_)) or \
-                    not isinstance(p.get('mirror', False), bool):
-                problem(f'{at}: needs its hub as its file has it (from) and on the thing (hub), and any round '
-                        '([sy, sz], over 0) and mirror (true or false)')
+            if not finite_vec(p.get('from'), 3) or not finite_vec(p.get('hub'), 3) or not number(
+                    p.get('round', 1), 0) or not isinstance(p.get('mirror', False), bool):
+                problem(f'{at}: needs its hub as its file has it (from) and on the thing (hub), and any round (a '
+                        'radius over 0) and mirror (true or false)')
             for role, deg in (p.get('spin') or {}).items():
                 if role not in clips or not number(deg) or (role in LOOPS and deg % 360):
                     problem(f'{at}.spin.{role}: degrees it turns in one of the lead\'s clips (whole turns in a loop, '
