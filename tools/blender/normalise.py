@@ -12,7 +12,8 @@ of saturation and value, made to the texels of the faces whose middles are in on
 the file's axes as it's staged, or to all of them; not with keep), keep (bool), pose ([action name, frame]), out (file
 name, default <key>.glb), and matrix (4x4, in Blender's axes): the staging to use as it is instead of the one its own
 box gives, as split.py hands on for a body whose piece reached past it.
-Writes OUTDIR/<out> and OUTDIR/<key>.json (extent in glTF axes, triangles, sha256)."""
+Writes OUTDIR/<out> and OUTDIR/<key>.json (extent in glTF axes, triangles, sha256, and the staging matrix it used, for
+build.py to stage the model's source the same way where it keeps its skeleton and clips)."""
 import bpy, sys, os, json, math, hashlib, mathutils
 import numpy as np
 
@@ -206,6 +207,7 @@ for key, v in stage.items():
     info = {"file": os.path.basename(out), "sha256": sha, "triangles": tris, "bytes": os.path.getsize(out),
             "extent": {"across": [round(mn3.x, 3), round(mx3.x, 3)], "along": [round(-mx3.y, 3), round(-mn3.y, 3)],
                        "height": round(mx3.z, 3), **({"draught": round(-mn3.z, 3)} if draught else {})},
-            "turn": v.get("turn", 0), "scaleApplied": s, "keep": bool(v.get("keep")), "pose": v.get("pose")}
+            "turn": v.get("turn", 0), "scaleApplied": s, "keep": bool(v.get("keep")), "pose": v.get("pose"),
+            "matrix": [list(r) for r in M]}
     json.dump(info, open(os.path.join(outdir, key + ".json"), "w"), indent=1)
     print("NORMALISED", key, tris, info["extent"], round(os.path.getsize(out) / 1e6, 2), "MB")
