@@ -23,8 +23,9 @@ map draws each type from one set.
   (2,000 triangles for a person, 3,000 for a rider, 4,500 for the Settlers, 2,500 for an aircraft, 3,500 for a ship),
   and its colour baked into the texture. Each carries its credit in
   `asset.copyright`, and its credit, licence and what was done to it in `asset.extras`.
-- **Standing and floating:** a model stands on its origin, centred across and along, at its real size in metres. A
-  ship floats with its origin at the waterline, its draught under it (`extent.draught`).
+- **Standing and floating:** a model stands on its origin, centred across and along, at its real size in metres (a
+  group, the Settlers, stands where its members are placed about it). A ship floats with its origin at the waterline,
+  its draught under it (`extent.draught`).
 - **The owner's colour:** each model takes its owner's colour on one part, as models-0ad and models-cimpletoon do:
   - **people and riders:** their coat, jacket or other main garment, the Cavalry's and Dragoons' saddle cloths, the
     Knight's caparison, the Crusader's surcoat, caparison and shield, and the Settlers' load;
@@ -163,8 +164,10 @@ map draws each type from one set.
   and a boy, generated standing apart, each taken from the three by a split that keeps only the pieces in a box
   (`keep`), so they keep the sizes they had together (the man 1.80 m, the woman 1.69 m, the boy 1.50 m); and the
   handcart from the old Settlers model, cut free of the people who held it (the man's fists and the boy's hand
-  dropped), its wheels cut off at the axle's ends. One wheel, rounded about its hub (Meshy made it a little oval) and
-  mirrored for the other side, turns on the cart. Each person is posed and rigged as a figure of their own, and the
+  dropped), its wheels cut off at the axle's ends. One wheel turns on the cart, mirrored for the other side, rounded
+  about its hub: Meshy made it a little oval and the cut left its rim jagged, so each of its points is moved out or in
+  to make its outline a circle (`round`), and it never sinks into the ground as it turns, though its rim's straight
+  edges lift it up to 4.5 cm between their corners. Each person is posed and rigged as a figure of their own, and the
   rigged file keeps each one's skin, their joints prefixed with their name (`woman_`, `boy_`) but the man's, with the
   cart and its wheels on nodes of their own. The man holds the shafts at his sides, and the cart tips about its axle,
   frame by frame, to keep them in his hands (`follow`). Their clips:

@@ -60,7 +60,7 @@
  "models": {
   "settlers": {
    "file": "models/settlers.glb",
-   "sha256": "391625fca66da4a5cb72556c98f21cea3a920f42bcc6cad2e269a5d98c1946b5",
+   "sha256": "1d35e8adafab94051816b6020c4929a2a26f6ce77bc3c89436c644b76cc34f25",
    "extent": {
     "across": [
      -1.213,
@@ -81,7 +81,7 @@
    "made": "generated; the man, the woman and the boy taken from the three, the cart cut free of the old Settlers and its wheel split off; rewrapped; the owner's colour on the cart's load; posed, the man with a shovel to dig; joined, the wheel rounded and put on both sides",
    "rigged": {
     "file": "models/rigged/settlers.glb",
-    "sha256": "6c700c2c452d01e08644e411002968f3664000a6caabffbdd57226cbb68751dc",
+    "sha256": "14d08928a1d532067d8a16f3966d6bcfc007954220073919fa1941ab9e7087ea",
     "clips": {
      "idle": "idle",
      "move": "move",
