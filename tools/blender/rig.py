@@ -20,7 +20,8 @@ textures are POSED's, untouched, so it stands as POSED does until a clip moves i
   from. With `grounded` false, it's left out of standing the figure on the ground (a rifle's butt by a foot would
   lift him as the hand moves), and the report says how far it went below. With `slides` false, the hand that holds
   it can't slide along it (a pistol grip): as a hold eases, the prop moves with the hand instead (below). (A hold's
-  `hand` still moves the hand along it.)
+  `hand` still moves the hand along it.) With `only` (some of its looping clips, by role), it's shown only in those:
+  its size is 0 in the others, and as the figure stands (its joint's own scale), as a tool taken up only to work.
 - **`muzzle`:** for a figure whose weapon isn't a prop of its own but part of him, held whole by a bone as its stance
   says (a slung gun his chest carries, say): a node of that name (not a joint), a child of that bone's joint
   (`bone`), at `at` ([x, y, z], as the posed figure stands in the file), for shots to leave from, within MUZZLE_NEAR
@@ -171,13 +172,18 @@ def read_rig(rig, bones=BONES):
     if not isinstance(rig, dict) or set(rig) - {'prop', 'muzzle', 'clips'} or not isinstance(rig.get('clips'), dict) or not rig['clips']:
         fail('the rig should have clips, and may have a prop or a muzzle')
     prop = rig.get('prop')
-    if prop is not None and not (isinstance(prop, dict) and {'part', 'bone'} <= set(prop) <= {'part', 'bone', 'muzzle', 'back', 'grounded', 'slides'}
+    if prop is not None and not (isinstance(prop, dict) and {'part', 'bone'} <= set(prop) <= {'part', 'bone', 'muzzle', 'back', 'grounded', 'slides', 'only'}
                                  and prop['bone'] in bones and isinstance(prop['part'], int) and not isinstance(prop['part'], bool)
                                  and all(way(prop[k]) for k in ('muzzle', 'back') if k in prop)
                                  and all(isinstance(prop.get(k, True), bool) for k in ('grounded', 'slides'))):
         unknown = prop.get('bone') if isinstance(prop, dict) and isinstance(prop.get('bone'), str) and prop['bone'] not in bones else None
         fail('prop should be a part and the bone it follows, and may have a muzzle and a back (ways [x, y, z]) and '
              'grounded (true or false) and slides (true or false)' + (f' (not the figure\'s: {unknown})' if unknown else ''))
+    if prop is not None and 'only' in prop and not (
+            isinstance(prop['only'], list) and prop['only'] and len(set(map(str, prop['only']))) == len(prop['only'])
+            and all(role in rig['clips'] and role in LOOPS for role in prop['only'])):
+        fail('prop.only should be some of its looping clips, each once: those it\'s shown in (hidden as the figure '
+             'stands, a clip played once starts without it)')
     muzzle = rig.get('muzzle')
     if 'muzzle' in rig and not muzzle_rule_ok(muzzle, bones):
         unknown = muzzle.get('bone') if isinstance(muzzle, dict) and isinstance(muzzle.get('bone'), str) and muzzle['bone'] not in bones else None
@@ -408,9 +414,11 @@ def whole_at(axis, place, degrees, slide):
     return out
 
 
-def prop_size(clip, length):
+def prop_size(clip, length, shown=True):
     """The prop's size through a clip, as times and sizes: 1 but where a shot throws it, when it's 0 from 1 ms after
-    the shot to 0.2 s before it's back, then grows back."""
+    the shot to 0.2 s before it's back, then grows back; or 0 throughout a clip it isn't `shown` in."""
+    if not shown:
+        return [0.0, float(length)], [0.0, 0.0]
     times, sizes = [0.0], [1.0]
     for x in clip.get('shots', []):
         if x.get('kind', 'bottle') == 'bottle':
@@ -948,7 +956,7 @@ def main():
                 if rig.get('prop'):
                     frames[f, nb] = frames[f, names.index(rig['prop']['bone'])] @ carry
         # The prop's size: gone 1 ms after each shot that throws it, and grown back in the hand by its `back`.
-        size_t, size_v = prop_size(clip, length)
+        size_t, size_v = prop_size(clip, length, not rig.get('prop') or role in rig['prop'].get('only', [role]))
         scale = np.interp(t, size_t, size_v)
         # Stood on the ground: each frame lifted or lowered so its lowest point (the prop's included, at its size) is on
         #  it, as stance.py stood the figure.
@@ -1070,6 +1078,8 @@ def main():
         lm = bind[i] if p is None else np.linalg.inv(bind[joints.index(p)]) @ bind[i]
         node = {'name': n, 'rotation': [float(v) for v in quat(lm[:3, :3]).astype(np.float32)],
                 'translation': [float(v) for v in lm[:3, 3].astype(np.float32)]}
+        if n == 'prop' and rig['prop'].get('only'):  # shown only in some clips: not as the figure stands
+            node['scale'] = [0.0, 0.0, 0.0]
         kids = [index[c] for c in joints if parents[c] == n]
         if n == 'prop' and 'muzzle' in rig['prop']:  # where its shots leave from: the middle of its top
             kids.append(first + 1 + len(joints))
