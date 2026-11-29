@@ -23,8 +23,12 @@ textures are MODEL's, untouched, so it stands as MODEL does until a clip moves i
   hasn't: a folded joint's points move with that joint instead, and the joints below it hang from it, moving as they
   did. The one folded first is the one whose points would move least off where it puts them (each point's weight times
   how far, at every STEP-th frame of the clips), so a chain (a trunk, a tail) keeps joints along its length; a joint on
-  one side is folded with its twin on the other (the joint at its mirror image across the model's middle, as its
-  source's skin binds them, within TWIN of its greatest extent), so both sides move alike. The report
+  one side is folded with its twin on the other, so both sides move alike: the one joint named as its mirror (`.L`
+  and `.R`, `_L_` and `_R_`, and the like, past any number an exporter ends the name with); or, where names don't
+  pair, the one joint below its parent's twin where each is the only one there left to pair (down a chain an author
+  misnamed on one side, as the pheasant's right foot's); or else the joint at its mirror image across the plane those
+  twins share, as its source's skin binds them, within TWIN of the model's greatest extent (and only where no other
+  joint is as near). The report
   says how far any of MODEL's points then moves, at any frame, off where it would with all of KEPT's joints
   (`folded_off_m`).
 - **The clips** by role (idle, move and work loop; fight, die and settle play once), each KEPT's clip of that name
@@ -41,6 +45,7 @@ textures are MODEL's, untouched, so it stands as MODEL does until a clip moves i
 import json
 import math
 import os
+import re
 import struct
 import sys
 
@@ -134,6 +139,23 @@ def quat_mul(a, b):
 
 def quat_conj(q):
     return np.array([-q[0], -q[1], -q[2], q[3]])
+
+
+def mirrored(name):
+    """A joint's name for its twin on the other side (`.L` and `.R`, `_L_` and `_R_`, and the like), past any number an
+    exporter ends it with (`jnt_L_toe_01_b_029`), which differs between the sides; None for a name with no side."""
+    name = re.sub(r'_\d+$', '', name)
+    for a, b in (('.L', '.R'), ('_L', '_R'), ('.l', '.r'), ('_l', '_r'), ('Left', 'Right')):
+        if name.endswith(a):
+            return name[:-len(a)] + b
+        if name.endswith(b):
+            return name[:-len(b)] + a
+    for a, b in (('_L_', '_R_'), ('.L.', '.R.'), ('Left', 'Right'), ('RigL', 'RigR')):
+        if a in name:
+            return name.replace(a, b, 1)
+        if b in name:
+            return name.replace(b, a, 1)
+    return None
 
 
 def slerp(a, b, u):
@@ -448,14 +470,43 @@ def main():
             return [e, t] if t is not None and t != e and t in living and t not in tops else [e]
 
         costs = {}  # joint -> (the joint above it then, its cost)
-        # Twins: two joints each at the other's mirror image across the model's middle (x = 0), as its source's skin
-        #  binds them (which an author makes alike on both sides, where a pose may not be), within TWIN of its extent.
+        # Twins: by name first, each the one joint named as the other's mirror; then, of those left, two joints each at
+        #  the other's mirror image across the plane the named twins share (or the joints' middle), as its source's
+        #  skin binds them (alike on both sides, where a pose may not be), within TWIN of the model's extent.
+        names_ = [re.sub(r'_\d+$', '', knodes[j].get('name', '')) for j in joints]
         rest_at = np.array([np.linalg.inv(ibm[k])[:3, 3] for k in range(len(joints))])
-        mirror = rest_at * [-1, 1, 1]
-        apart = np.linalg.norm(mirror[:, None, :] - rest_at[None, :, :], axis=2)
-        nearest = apart.argmin(axis=1)
-        twins = {j: joints[nearest[k]] for k, j in enumerate(joints)
-                 if nearest[k] != k and nearest[nearest[k]] == k and apart[k, nearest[k]] < TWIN * size}
+        twins = {}
+        for k, j in enumerate(joints):
+            other = mirrored(knodes[j].get('name', ''))
+            found = [m for m, n in enumerate(names_) if n == other]
+            back = [m for m, n in enumerate(names_) if n == names_[k]]
+            if len(found) == 1 and len(back) == 1 and found[0] != k:
+                twins[j] = joints[found[0]]
+        above_j = {j: next((a for a in ancestors(j) if a in jset), None) for j in joints}
+        below_j = {}
+        for j in joints:
+            below_j.setdefault(above_j[j], []).append(j)
+        grew = True
+        while grew:  # then by their places in the skeleton: below twins, each the only joint there left to pair
+            grew = False
+            for a, b in list(twins.items()):
+                mine = [c for c in below_j.get(a, []) if c not in twins]
+                theirs = [c for c in below_j.get(b, []) if c not in twins]
+                if len(mine) == 1 and len(theirs) == 1 and mine[0] != theirs[0]:
+                    twins[mine[0]], twins[theirs[0]] = theirs[0], mine[0]
+                    grew = True
+        named = [k for k, j in enumerate(joints) if j in twins]
+        middle = float(np.mean(rest_at[named, 0])) if named else float(np.mean(rest_at[:, 0]))
+        left = [k for k, j in enumerate(joints) if j not in twins]
+        if len(left) > 1:
+            sub = rest_at[left]
+            mirror = sub * [-1, 1, 1] + [2 * middle, 0, 0]
+            apart = np.linalg.norm(mirror[:, None, :] - sub[None, :, :], axis=2)
+            nearest = apart.argmin(axis=1)
+            for a, b in enumerate(nearest):
+                if b != a and nearest[b] == a and apart[a, b] < TWIN * size and \
+                        np.sum(apart[a] == apart[a, b]) == 1:  # (not where two are as near: joints in one place)
+                    twins[joints[left[a]]] = joints[left[b]]
         while len(living) > MAX_JOINTS:
             for e in living - set(tops):
                 if e not in costs or costs[e][0] != up(e):
