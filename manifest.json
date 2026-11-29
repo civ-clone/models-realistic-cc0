@@ -20,6 +20,15 @@
    }
   },
   {
+   "work": "Worn Iron Digging Shovel",
+   "author": "Nope (Meshy community)",
+   "url": "https://www.meshy.ai/posts/worn-iron-digging-shovel-01a08c1f-d234-72f3-aced-7adf157ef2af",
+   "licence": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
    "work": "Wooden Handle Saber",
    "author": "Ulan Cabanilla (Poly Haven)",
    "url": "https://polyhaven.com/a/wooden_handle_saber",
@@ -51,23 +60,36 @@
  "models": {
   "settlers": {
    "file": "models/settlers.glb",
-   "sha256": "e302e2c1bf593d1f15cac3955c2079dea0b715a8aba8512e785407385831f32a",
+   "sha256": "391625fca66da4a5cb72556c98f21cea3a920f42bcc6cad2e269a5d98c1946b5",
    "extent": {
     "across": [
-     -0.879,
-     0.879
+     -1.213,
+     1.253
     ],
     "along": [
-     -1.161,
-     1.161
+     -1.39,
+     0.736
     ],
-    "height": 1.85
+    "height": 1.962
    },
-   "triangles": 2985,
+   "triangles": 4476,
    "from": [
+    "https://github.com/civ-clone/models-realistic-cc0",
+    "https://www.meshy.ai/posts/worn-iron-digging-shovel-01a08c1f-d234-72f3-aced-7adf157ef2af",
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "generated; rewrapped; the owner's colour on the cart's load"
+   "made": "generated; the man, the woman and the boy taken from the three, the cart cut free of the old Settlers and its wheel split off; rewrapped; the owner's colour on the cart's load; posed, the man with a shovel to dig; joined, the wheel rounded and put on both sides",
+   "rigged": {
+    "file": "models/rigged/settlers.glb",
+    "sha256": "6c700c2c452d01e08644e411002968f3664000a6caabffbdd57226cbb68751dc",
+    "clips": {
+     "idle": "idle",
+     "move": "move",
+     "die": "die",
+     "settle": "settle",
+     "work": "work"
+    }
+   }
   },
   "warrior": {
    "file": "models/warrior.glb",
