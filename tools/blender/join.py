@@ -25,11 +25,12 @@ skin and every member's clips). It needs numpy, so build.py runs it in Blender's
   put with its hub at `hub` (as the thing's file stands), on a node of its own beside the thing's body (so tipping the
   body doesn't turn it); `mirror` (true) across its hub's upright plane, for the other side from one wheel; `round`
   (a radius, in metres as its file stands: each point's distance from its axle scaled by that over how far the wheel's
-  outline reaches that way, its convex hull about the axle, so an oval or jagged rim, cut down, turns as a circle
-  without lifting or sinking); and in a clip, turned `spin` degrees about its axle (forward for its front going down)
-  evenly over it. A whole turn's last frame is its first exactly, so a loop is seamless. The mirror and the rounding
-  are made in its points (one mesh for each side, sharing its material and texture); the rest is the nodes'. A thing
-  that rolls never goes below the ground in a clip, followed or keyed.
+  outline reaches that way, its convex hull about the axle, so the corners of an oval or jagged rim, cut down, lie on a
+  circle: it never sinks as it turns, though a long straight edge between two corners lifts it a little); and in a
+  clip, turned `spin` degrees about its axle (forward for its front going down) evenly over it. A whole turn's last
+  frame is its first exactly, so a loop is seamless. The mirror and the rounding are made in its points (one mesh for
+  each side, sharing its material and texture); the rest is the nodes'. A thing that rolls, and each wheel on it, never
+  goes below the ground in a clip, followed, keyed or turning.
 
 A rigged member's skin is kept as rig.py wrote it, its root node (`skeleton`) renamed for its place and carrying it,
 and its mesh node left at the scene's root with no transform (as three.js skins it); its joints are prefixed with its
@@ -553,7 +554,7 @@ def build(rigged):
                     out.g['nodes'][whole]['children'].append(j)
                     keyed[('spin', wkey)] = j
                     report[wkey] = {'hub': wp['hub'], 'mirror': bool(wp.get('mirror')),
-                                    'round': wp.get('round', [1, 1])}
+                                    'round': wp.get('round')}
     if rigged:
         for role in roles:
             anim = {'name': role, 'samplers': [], 'channels': []}
@@ -585,6 +586,26 @@ def build(rigged):
             out.g['animations'].append(anim)
     return out, report
 
+
+# Each wheel on the ground: never below it as it turns in any clip (nor as the group stands), its points as they're
+#  placed (rounded, mirrored), turned about its axle, on its hub, grown with the thing it's on.
+for wkey, wp in place.items():
+    if kinds[wkey] != 'wheel':
+        continue
+    g, b = loaded[wp.get('member', wkey)]['static']
+    prims = g['meshes'][only_mesh(g)]['primitives']
+    pts_w = np.concatenate([array(g, b, pr['attributes']['POSITION']) for pr in prims])
+    q = wheel_points(wp, pts_w)(pts_w.copy(), np.tile([1.0, 0.0, 0.0], (len(pts_w), 1)))[0]
+    s_ = rollers[wp['on']]['scale']
+    for role in [None] + list(roles):
+        turn = float(wp.get('spin', {}).get(role, 0)) if role else 0.0
+        times = clip_times(lead_g, lead_b, role) if role else np.array([0.0])
+        for t in times:
+            th = math.radians(turn * t / lengths[role]) if role else 0.0
+            low = s_ * float(wp['hub'][1] + (math.cos(th) * q[:, 1] - math.sin(th) * q[:, 2]).min())
+            if low < -1e-3:
+                fail(f'{wkey} goes {-low:.3f} m below the ground' + (f' in {role} at {t:.3f} s' if role else '') +
+                     ': its hub should be as high as its radius (round)')
 
 static, report = build(False)
 static.write(static_out)
