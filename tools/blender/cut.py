@@ -337,9 +337,23 @@ nt.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.8
 for o in (objs if mode == "parts" else [lo]):
     o.data.materials.clear(); o.data.materials.append(mat)
 
-# metallic or glassy surfaces have no diffuse colour, so they would bake black: make the originals plain
+# metallic or glassy surfaces have no diffuse colour, so they would bake black: make the originals plain. An unlit one
+#  (KHR_materials_unlit, as scans often are) is imported as an emission, which has none either: its colour drawn
+#  through a plain surface instead.
 for h in hi_col.objects:
     for m in h.data.materials:
+        if m and m.use_nodes and not any(n.type == "BSDF_PRINCIPLED" for n in m.node_tree.nodes):
+            nt_ = m.node_tree
+            emit = next((n for n in nt_.nodes if n.type == "EMISSION"), None)
+            output = next((n for n in nt_.nodes if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
+            if emit and output:
+                plain = nt_.nodes.new("ShaderNodeBsdfPrincipled")
+                colour = emit.inputs["Color"]
+                if colour.links:
+                    nt_.links.new(colour.links[0].from_socket, plain.inputs["Base Color"])
+                else:
+                    plain.inputs["Base Color"].default_value = colour.default_value
+                nt_.links.new(plain.outputs["BSDF"], output.inputs["Surface"])
         if m and m.use_nodes:
             for n in m.node_tree.nodes:
                 if n.type == "BSDF_PRINCIPLED":

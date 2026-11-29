@@ -83,6 +83,13 @@ class Blender:
         path = self.by_sha.get(src['sha256'])
         if path is None:
             sys.exit(f'No file in the originals has the SHA-256 of {key!r} ({src["work"]}): {src["file"]}')
+        if 'member' in src:  # a zip (as Sketchfab gives a model's own files): only the GLB in it, read as data
+            out = os.path.join(self.work, 'originals', key + '.glb')
+            os.makedirs(os.path.dirname(out), exist_ok=True)
+            with zipfile.ZipFile(path) as z:
+                with open(out, 'wb') as f:
+                    f.write(z.read(src['member']))
+            return out
         return path
 
     def cut(self, src, out, cut):
@@ -254,13 +261,15 @@ def finish(roster, built):
     credits = check.expected_credits(roster)
     manifest = {'schema': 1, 'kind': 'models', 'id': s['id'], 'name': s['name'], 'source': 'hosted',
                 'licence': s['licence'], 'credits': credits, 'scale': roster['scale'], 'models': models,
-                'names': {'unit': names}}
+                'names': check.expected_names(roster['models'])}
     with open(os.path.join(ROOT, 'manifest.json'), 'w', encoding='utf-8') as f:
         json.dump(manifest, f, indent=1, ensure_ascii=False)
         f.write('\n')
     with open(os.path.join(ROOT, 'CREDITS.md'), 'w', encoding='utf-8', newline='') as f:
         f.write(check.credits_md(roster, credits))
-    print(f'{s["id"]}: {len(models)} models, {len(names)} unit types, {len(credits)} credits')
+    specials = len(manifest['names'].get('special', {}))
+    print(f'{s["id"]}: {len(models)} models, {len(names)} unit types, ' + (f'{specials} specials, ' if specials else '')
+          + f'{len(credits)} credits')
 
 
 def main():
