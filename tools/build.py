@@ -9,7 +9,10 @@ figure, or drops what the cut can't draw, where the roster says (blender/split.p
 (blender/cut.py), turns, sizes and grounds it, or floats it at its draught (blender/normalise.py), puts in its prop,
 which may be the piece split off (blender/assemble.py), puts its owner's colour where the roster says
 (blender/owner.py), stands a figure in a natural pose (blender/stance.py), and rigs it with its clips into
-models/rigged/ where the roster gives it a rig (blender/rig.py). Blender runs with factory settings and with scripts in
+models/rigged/ where the roster gives it a rig (blender/rig.py), or binds it to its source's own skeleton with the
+clips the roster keeps (`clips`: its source staged as the model was, keeping its skeleton, by blender/normalise.py, then
+blender/clips.py). A model wrapped in a new surface (`rewrap`) that its stage poses is wrapped from its original as
+that pose has it (blender/cut.py's CUT_POSE). Blender runs with factory settings and with scripts in
 files turned off (-b --factory-startup -Y), and reads the originals only as data.
 
 Then, with or without --originals, it writes each model (and its rigged figure) into models/ with its credit,
@@ -74,7 +77,7 @@ class Blender:
         if p.returncode or bad:
             sys.exit(f'{script} failed on {args[:2]}:\n' + '\n'.join(bad[:10] or (p.stdout + p.stderr).splitlines()[-10:]))
         for line in p.stdout.splitlines():
-            if line.startswith(('SPLIT ', 'CLOSE ', 'OWNER ', 'POSE ', 'RIG ', 'JOIN ')) or (
+            if line.startswith(('SPLIT ', 'CLOSE ', 'OWNER ', 'POSE ', 'RIG ', 'JOIN ', 'CLIPS ')) or (
                     line.startswith('ASSEMBLED') and '"fist"' in line):  # a fist's radius beside its prop's
                 print('  ' + line, flush=True)
 
@@ -92,9 +95,13 @@ class Blender:
             return out
         return path
 
-    def cut(self, src, out, cut):
+    def cut(self, src, out, cut, pose=None):
+        """Cuts src into out as the roster's cut says; a rewrap from the model as `pose` poses it, where it's given."""
         args = [src, out, cut['tris'], cut['texture'], cut['mode']] + ([cut['depth']] if cut['mode'] == 'rewrap' else [])
-        env = {'REWRAP_' + k.upper(): str(cut[k]) for k in ('solidify', 'close') if k in cut} or None
+        env = {'REWRAP_' + k.upper(): str(cut[k]) for k in ('solidify', 'close') if k in cut}
+        if pose and cut['mode'] == 'rewrap':  # (one cut part by part keeps its skeleton: normalise.py poses it)
+            env['CUT_POSE'] = f'{pose[0]},{pose[1]}'
+        env = env or None
         self.run('cut.py', *args, env=env)
         return os.path.join(out, 'cut.glb')
 
@@ -139,7 +146,7 @@ class Blender:
             src = body
             if entry.get('piece'):  # a group's member that is the piece split off (a wheel), as it was staged
                 src, piece, staging = piece, None, {'matrix': [[float(i == j) for j in range(4)] for i in range(4)]}
-        cut = self.cut(src, os.path.join(self.work, 'cut', slug), entry['cut'])
+        cut = self.cut(src, os.path.join(self.work, 'cut', slug), entry['cut'], entry['stage'].get('pose'))
         prop = entry.get('prop')
         staged = os.path.join(self.work, 'parts' if prop else 'staged', slug + '.glb')
         stage = {slug: {'src': cut, **entry['stage'], **staging, 'out': os.path.basename(staged)}}
@@ -197,6 +204,24 @@ class Blender:
                 with open(rig, 'w', encoding='utf-8') as f:
                     json.dump(entry['rig'], f)
                 self.run('rig.py', out, weights, rule, rig, rigged_path(out))
+        if 'clips' in entry:  # its source's own skeleton and clips, staged as the model was (blender/clips.py)
+            info = json.load(open(os.path.join(os.path.dirname(staged), slug + '.json'), encoding='utf-8'))
+            kept = os.path.join(self.work, 'kept', slug + '.glb')
+            spec = os.path.join(self.work, 'kept', slug + '-stage.json')
+            os.makedirs(os.path.dirname(kept), exist_ok=True)
+            with open(spec, 'w', encoding='utf-8') as f:
+                json.dump({slug: {'src': src, 'measure': entry['stage']['measure'], 'size': entry['stage']['size'],
+                                  'keep': True, 'matrix': info['matrix'], 'out': os.path.basename(kept)}}, f)
+            self.run('normalise.py', spec, os.path.dirname(kept), slug)
+            clips = os.path.join(self.work, 'kept', slug + '-clips.json')
+            with open(clips, 'w', encoding='utf-8') as f:
+                json.dump({'pose': entry['stage'].get('pose'), 'clips': entry['clips']}, f)
+            self.run('clips.py', out, kept, clips, rigged_path(out))
+
+
+def rigged_of(entry):
+    """Whether a model has a rigged figure: rigged with its stance's skeleton (a rig), or its source's (clips)."""
+    return bool(rig_of(entry) or entry.get('clips'))
 
 
 def lead_of(entry):
@@ -219,14 +244,14 @@ def rigged_path(out):
 def finish(roster, built):
     """Writes models/ (from built where a model was built now), manifest.json and CREDITS.md."""
     s = roster['set']
-    clash = sorted(f'rigged/{mid}.glb' for mid, e in roster['models'].items() if rig_of(e) and f'rigged/{mid}.glb' in roster['extras'])
+    clash = sorted(f'rigged/{mid}.glb' for mid, e in roster['models'].items() if rigged_of(e) and f'rigged/{mid}.glb' in roster['extras'])
     if clash:
         sys.exit(f'models/{clash[0]} would be both an extra and a rigged model\'s figure')
     models, names = {}, {}
     entries = [(f'{mid}.glb', mid, e) for mid, e in roster['models'].items()]
     entries += [(rel, None, e) for rel, e in roster['extras'].items()]
     for rel, mid, e in entries:
-        files = [rel] + ([f'rigged/{rel}'] if mid is not None and rig_of(e) else [])
+        files = [rel] + ([f'rigged/{rel}'] if mid is not None and rigged_of(e) else [])
         for f in files:
             dst = os.path.join(ROOT, 'models', f)
             if f in built:
@@ -255,6 +280,10 @@ def finish(roster, built):
                 m['rigged']['shots'] = check.shots_of(rig)
             if check.strikes_of(rig):
                 m['rigged']['strikes'] = check.strikes_of(rig)
+        elif e.get('clips'):  # its source's own clips, each named for its role
+            rigged = os.path.join(ROOT, 'models', 'rigged', rel)
+            m['rigged'] = {'file': f'models/rigged/{rel}', 'sha256': sha256(rigged),
+                           'clips': {role: role for role in e['clips']}}
         models[mid] = m
         for u in e['units']:
             names[u] = mid
@@ -298,7 +327,7 @@ def main():
             print('building', rel, flush=True)
             b.build(roster, rel, e, out)
             built[rel] = out
-            if rig_of(e) and rel.removesuffix('.glb') in roster['models']:
+            if rigged_of(e) and rel.removesuffix('.glb') in roster['models']:
                 built[f'rigged/{rel}'] = rigged_path(out)
         print('steps in between are in', work)
     finish(roster, built)

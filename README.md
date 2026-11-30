@@ -230,8 +230,9 @@ map draws each type from one set.
     closed over a split piece's slits), how it's turned (or mirrored) and sized, how deep a ship floats (or a fish
     centred), how its texture is tinted (`tint`: the bay and grey horses, from the chestnut), the prop put in (the
     Partisan's molotov, a weapon generated apart, or the piece split off), turned to be held as the figure is posed,
-    where its owner's colour goes, how a figure is posed, how it's rigged and its clips, its budget, and its scale where
-    it isn't the set's;
+    where its owner's colour goes, how a figure is posed, how it's rigged and its clips (or, for a source with a
+    skeleton of its own, the clips of its own it keeps, `clips`, by `tools/blender/clips.py`: none here yet, but
+    models-realistic-by's elephant, elk, pheasant and blue whale), its budget, and its scale where it isn't the set's;
   - a group (the Settlers): its members, each as a model is (one taken from an original with several by `keep`, or
     the piece split off, `piece`), and where each is placed (`place`: a figure where it stands, a thing that rolls
     following a figure's hands or keyed, and its wheels).
