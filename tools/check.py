@@ -9,8 +9,9 @@
   capitalised as the engine's terrains are), never `River`; a model that draws only specials has no scale of its own,
   a fish's model is centred on its middle (`centre`), and a whale's floats at a draught. A Wonder is named as the
   engine names it (`Pyramids`), and drawn by one model, which draws nothing else: it has no scale, owner's colour,
-  stance or rig, as the map sizes it to its site, still and untinted, and it stands on its origin, the middle of its
-  footprint, or floats at a draught where the map lays it at sea (the Colossus, Magellan's and Darwin's).
+  stance, rig or animations, as the map sizes it to its site and draws it still and as it is, and it stands on its
+  origin, the middle of its footprint, or floats at a draught where the map lays it at sea (the Colossus, Magellan's
+  and Darwin's), and not both.
 - **The manifest** is the set as civ.one's library reads it: schema 1, kind `models`, the roster's id, name, licence
   (with the credit to show, `licence.attribution`) and scale, and its credits as build.py writes them. Its models are
   the roster's, no more and no fewer, and each unit type is drawn by one model, the one the roster says; each special
@@ -1724,15 +1725,13 @@ def main():
             check_build_entry(where, e, MODEL, sources)
         specials = e.get('specials', [])
         wonders = e.get('wonders', [])
-        if not isinstance(wonders, list):
+        if not isinstance(wonders, list) or ('wonders' in e and not wonders):
             problem(f'{where}: wonders should list the Wonders it draws')
             wonders = []
         if not isinstance(e.get('units'), list) or not isinstance(specials, list) or \
                 not (e.get('units') or specials or wonders):
             problem(f'{where}: units should be a list of unit types (empty where it draws specials or Wonders)')
             specials = []
-        if 'wonders' in e and not wonders:
-            problem(f'{where}: wonders should list the Wonders it draws')
         for w in wonders:
             if w not in WONDERS:
                 problem(f'{where}: {w!r} is not one of the Wonders civ.one\'s 3D map lays on a site')
@@ -1743,11 +1742,15 @@ def main():
         if wonders and (e.get('units') or specials):
             problem(f'{where}: a Wonder\'s model draws only Wonders, as the map lays it on its site')
         if wonders:
-            for k in ('scale', 'owner', 'stance', 'rig', 'clips', 'prop'):
+            for k, why in (('scale', 'the map sizes it to its site'), ('owner', 'the map draws it as it is'),
+                           ('stance', 'the map draws it still'), ('rig', 'the map draws it still'),
+                           ('clips', 'the map draws it still'), ('prop', 'it holds nothing')):
                 if k in e:
-                    problem(f'{where}: a Wonder\'s model has no {k}: the map sizes it to its site, still and untinted')
+                    problem(f'{where}: a Wonder\'s model has no {k}: {why}')
             stage_ = e.get('stage') if isinstance(e.get('stage'), dict) else {}
-            if set(wonders) & AT_SEA and 'draught' not in stage_:
+            if set(wonders) & AT_SEA and set(wonders) - AT_SEA:
+                problem(f'{where}: a model draws Wonders on land or at sea, not both, as one floats and the other stands')
+            elif set(wonders) & AT_SEA and 'draught' not in stage_:
                 problem(f'{where}: a Wonder at sea has its origin at the waterline (stage.draught)')
             if not set(wonders) & AT_SEA and ('draught' in stage_ or stage_.get('centre')):
                 problem(f'{where}: a Wonder on land stands on its origin, the middle of its footprint')
@@ -1848,6 +1851,8 @@ def main():
             want['scale'] = entry['scale']
         if measured['animations']:
             want['animations'] = measured['animations']
+            if entry.get('wonders'):
+                problem(f'models/{rel}: a Wonder\'s model is still, as the map draws it, but it has animations')
         rig = rig_of(entry)
         if rig:
             rp = os.path.join(ROOT, 'models', 'rigged', rel)

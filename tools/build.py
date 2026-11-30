@@ -299,7 +299,7 @@ def finish(roster, built):
     specials = len(manifest['names'].get('special', {}))
     wonders = len(manifest['names'].get('wonder', {}))
     print(f'{s["id"]}: {len(models)} models, {len(names)} unit types, ' + (f'{specials} specials, ' if specials else '')
-          + (f'{wonders} Wonders, ' if wonders else '') + f'{len(credits)} credits')
+          + (f'{wonders} Wonder{"s" if wonders > 1 else ""}, ' if wonders else '') + f'{len(credits)} credits')
 
 
 def main():
