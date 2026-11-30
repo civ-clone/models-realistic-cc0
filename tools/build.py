@@ -297,8 +297,9 @@ def finish(roster, built):
     with open(os.path.join(ROOT, 'CREDITS.md'), 'w', encoding='utf-8', newline='') as f:
         f.write(check.credits_md(roster, credits))
     specials = len(manifest['names'].get('special', {}))
+    wonders = len(manifest['names'].get('wonder', {}))
     print(f'{s["id"]}: {len(models)} models, {len(names)} unit types, ' + (f'{specials} specials, ' if specials else '')
-          + f'{len(credits)} credits')
+          + (f'{wonders} Wonders, ' if wonders else '') + f'{len(credits)} credits')
 
 
 def main():
