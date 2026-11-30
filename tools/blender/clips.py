@@ -29,10 +29,10 @@ textures are MODEL's, untouched, so it stands as MODEL does until a clip moves i
   misnamed); then, below twins, two at each other's mirror image (as offsets from them), MARGIN times nearer each
   other than to any other, which overrides their names (the pheasant's author lettered its toes by where they lie, not
   as mirror images). So pairing needs names to start from: a joint with no twin found so folds alone (a source with
-  no sided names `mirrored()` reads pairs nothing). A joint whose twin is a top joint, or folded already, folds alone
-  too. The report says how far any of MODEL's points then moves, at any frame, off where it would with all of KEPT's
-  joints (`folded_off_m`), the twins found by place (`twins_by_place`), and the joints folded with no twin
-  (`folded_alone`).
+  no sided names `mirrored()` reads pairs nothing). A joint whose twin is a top joint folds alone too, its twin kept.
+  The report says how far any of MODEL's points then moves, at any frame, off where it would with all of KEPT's
+  joints (`folded_off_m`), the twins found by place (`twins_by_place`), and the joints folded without a twin
+  (`folded_alone`: with none, or with one kept).
 - **The clips** by role (idle, move and work loop; fight, die and settle play once), each KEPT's clip of that name
   from its first frame to its last (within the clip's own keys), played from 0, sampled at each frame and keyed
   linearly, for the joints it moves (a joint's place, turn or size keyed only where it leaves where it's bound). Each
@@ -557,7 +557,8 @@ def main():
         report['joints_folded'] = len(joints) - len(alive)
         report['folded_off_m'] = round(worst, 4)
         report['twins_by_place'] = [[jname[a], jname[b]] for a, b in by_place if twins.get(a) == b]
-        report['folded_alone'] = [jname[j] for j in joints if j not in living and j not in twins]  # (with no twin)
+        report['folded_alone'] = [jname[j] for j in joints
+                                  if j not in living and (j not in twins or twins[j] in living)]
     aset = set(alive)
     above = {j: next((a for a in ancestors(j) if a in aset), None) for j in alive}  # None for a top joint
     order2 = [i for i in order if i in aset]
