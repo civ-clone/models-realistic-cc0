@@ -7,11 +7,16 @@
   source made with AI says so (`ai`), and with what where it isn't Meshy (`ai_with`, "" where its page doesn't say;
   a generated one is Meshy's). A special is named by its feature, or by its feature on a terrain (`Tundra:Game`,
   capitalised as the engine's terrains are), never `River`; a model that draws only specials has no scale of its own,
-  a fish's model is centred on its middle (`centre`), and a whale's floats at a draught.
+  a fish's model is centred on its middle (`centre`), and a whale's floats at a draught. A Wonder is named as the
+  engine names it (`Pyramids`), and drawn by one model, which draws nothing else: it has no scale, owner's colour,
+  stance, rig or animations, as the map sizes it to its site and draws it still and as it is, and it stands on its
+  origin, the middle of its footprint, or floats at a draught where the map lays it at sea (the Colossus, Magellan's
+  and Darwin's), and not both.
 - **The manifest** is the set as civ.one's library reads it: schema 1, kind `models`, the roster's id, name, licence
   (with the credit to show, `licence.attribution`) and scale, and its credits as build.py writes them. Its models are
   the roster's, no more and no fewer, and each unit type is drawn by one model, the one the roster says; each special
-  by the model the roster says, or by the herd of them (`names.special`, where any model draws one).
+  by the model the roster says, or by the herd of them (`names.special`, where any model draws one); and each Wonder by
+  its model (`names.wonder`, where any model draws one).
 - **Each model's entry** names its file, that file's SHA-256, its triangles (no more than the roster's budget), how far
   it reaches (`extent`), its animations, its sources' pages and what was done to it, all as the file and the roster
   say.
@@ -119,6 +124,16 @@ SPECIALS = {
     'Ivory', 'Seal', 'Pheasant', 'Fish', 'Whales', 'Oil', 'Oasis', 'Peat', 'Shield',
 }
 SPECIAL = re.compile(r'(?:[A-Z][A-Za-z]*:)?([A-Za-z]+)\Z')
+# The Wonders civ.one's 3D map lays on their sites, by the engine's names for them (the Great Wall it draws along a
+#  city's edge itself), and those it lays at sea, with their origins at the waterline.
+WONDERS = {
+    'Pyramids', 'HangingGardens', 'Colossus', 'Lighthouse', 'GreatLibrary', 'Oracle', 'SunTzusWarAcademy',
+    'KingRichardsCrusade', 'MarcoPolosEmbassy', 'MichelangelosChapel', 'CopernicusObservatory', 'MagellansExpedition',
+    'ShakespearesTheatre', 'LeonardosWorkshop', 'JsBachsCathedral', 'IsaacNewtonsCollege', 'AdamSmithsTradingCompany',
+    'DarwinsVoyage', 'StatueOfLiberty', 'EiffelTower', 'WomensSuffrage', 'HooverDam', 'ManhattanProject',
+    'UnitedNations', 'ApolloProgram', 'SetiProgram', 'CureForCancer',
+}
+AT_SEA = {'Colossus', 'MagellansExpedition', 'DarwinsVoyage'}
 LICENCES = {
     'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
@@ -129,7 +144,7 @@ SHA = re.compile(r'[0-9a-f]{64}\Z')
 TOP = {'set', 'date', 'scale', 'generated', 'sources', 'models', 'extras'}
 SOURCE = {'work', 'author', 'url', 'licence', 'note', 'ai', 'ai_with', 'generated', 'made', 'prompt', 'file', 'sha256',
           'member'}
-MODEL = {'units', 'specials', 'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'clips', 'scale',
+MODEL = {'units', 'specials', 'wonders', 'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'clips', 'scale',
          'budget', 'made'}
 GROUP = {'units', 'members', 'place', 'scale', 'budget', 'made'}
 MEMBER = {'source', 'drop', 'split', 'piece', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig'}
@@ -840,7 +855,7 @@ def has_uri(value):
 
 def expected_names(models):
     """The manifest's names: each unit type's model, and each special's (where any model draws one), one model or the
-    herd's, in the roster's order."""
+    herd's, and each Wonder's (where any model draws one), in the roster's order."""
     names = {'unit': {u: mid for mid, e in models.items() for u in e['units']}}
     herds = {}
     for mid, e in models.items():
@@ -848,6 +863,9 @@ def expected_names(models):
             herds.setdefault(k, []).append(mid)
     if herds:
         names['special'] = {k: ids[0] if len(ids) == 1 else ids for k, ids in herds.items()}
+    wonders = {w: mid for mid, e in models.items() for w in e.get('wonders', [])}
+    if wonders:
+        names['wonder'] = wonders
     return names
 
 
@@ -1696,6 +1714,7 @@ def main():
             problem(f'{where}: a generated source was made in Meshy (ai_with, if it says, is "Meshy")')
     models = roster.get('models', {})
     drawn = {}
+    raised = {}
     for mid, e in models.items():
         where = f'roster.models.{mid}'
         if not NAME.match(mid):
@@ -1705,9 +1724,36 @@ def main():
         else:
             check_build_entry(where, e, MODEL, sources)
         specials = e.get('specials', [])
-        if not isinstance(e.get('units'), list) or not isinstance(specials, list) or not (e.get('units') or specials):
-            problem(f'{where}: units should be a list of unit types (empty where it draws specials)')
+        wonders = e.get('wonders', [])
+        if not isinstance(wonders, list) or ('wonders' in e and not wonders):
+            problem(f'{where}: wonders should list the Wonders it draws')
+            wonders = []
+        if not isinstance(e.get('units'), list) or not isinstance(specials, list) or \
+                not (e.get('units') or specials or wonders or 'wonders' in e):
+            problem(f'{where}: units should be a list of unit types (empty where it draws specials or Wonders)')
             specials = []
+        for w in wonders:
+            if w not in WONDERS:
+                problem(f'{where}: {w!r} is not one of the Wonders civ.one\'s 3D map lays on a site')
+            elif w in raised:
+                problem(f'{where}: {w} is already drawn by {raised[w]}')
+            else:
+                raised[w] = mid
+        if wonders and (e.get('units') or specials):
+            problem(f'{where}: a Wonder\'s model draws only Wonders, as the map lays it on its site')
+        if wonders:
+            for k, why in (('scale', 'the map sizes it to its site'), ('owner', 'the map draws it as it is'),
+                           ('stance', 'the map draws it still'), ('rig', 'the map draws it still'),
+                           ('clips', 'the map draws it still'), ('prop', 'it holds nothing')):
+                if k in e:
+                    problem(f'{where}: a Wonder\'s model has no {k}: {why}')
+            stage_ = e.get('stage') if isinstance(e.get('stage'), dict) else {}
+            if set(wonders) & AT_SEA and set(wonders) - AT_SEA:
+                problem(f'{where}: a model draws Wonders on land or at sea, not both, as one floats and the other stands')
+            elif set(wonders) & AT_SEA and 'draught' not in stage_:
+                problem(f'{where}: a Wonder at sea has its origin at the waterline (stage.draught)')
+            if not set(wonders) & AT_SEA and ('draught' in stage_ or stage_.get('centre')):
+                problem(f'{where}: a Wonder on land stands on its origin, the middle of its footprint')
         if 'specials' in e and not specials:
             problem(f'{where}: specials should list the specials it draws')
         for k in specials:
@@ -1750,7 +1796,7 @@ def main():
     for k in sorted(set(manifest) - set(head) - {'models', 'names'}):
         problem(f'manifest: says {k!r}, which build.py does not write')
     if manifest.get('names') != expected_names(models):
-        problem('manifest: names should map each unit type, and each special, to the models the roster says')
+        problem('manifest: names should map each unit type, each special and each Wonder to the models the roster says')
     mm = manifest.get('models', {})
     for mid in sorted(set(mm) ^ set(models)):
         problem(f'manifest: model {mid} is in only one of the manifest and the roster')
@@ -1805,6 +1851,8 @@ def main():
             want['scale'] = entry['scale']
         if measured['animations']:
             want['animations'] = measured['animations']
+            if entry.get('wonders'):
+                problem(f'models/{rel}: a Wonder\'s model is still, as the map draws it, but it has animations')
         rig = rig_of(entry)
         if rig:
             rp = os.path.join(ROOT, 'models', 'rigged', rel)
