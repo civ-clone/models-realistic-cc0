@@ -1729,7 +1729,7 @@ def main():
             problem(f'{where}: wonders should list the Wonders it draws')
             wonders = []
         if not isinstance(e.get('units'), list) or not isinstance(specials, list) or \
-                not (e.get('units') or specials or wonders):
+                not (e.get('units') or specials or wonders or 'wonders' in e):
             problem(f'{where}: units should be a list of unit types (empty where it draws specials or Wonders)')
             specials = []
         for w in wonders:
