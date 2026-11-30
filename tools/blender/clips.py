@@ -26,14 +26,13 @@ textures are MODEL's, untouched, so it stands as MODEL does until a clip moves i
   one side is folded with its twin on the other, so both sides move alike. Twins are found as its source's skin binds
   them: by name (`.L` and `.R`, `_L_` and `_R_`, and the like, as the name is or past a number an exporter ends it
   with, `jnt_L_toe_01_b_029`); then below twins, each the only joint there left to pair (down a chain an author
-  misnamed); then, below each pair of twins (or a joint on the middle, within TWIN of the plane the twins share), any
-  two on either side of that plane at each other's mirror image (as offsets from them), MARGIN times nearer each other
-  than to any other, which overrides their names (the pheasant's author lettered its toes by where they lie, not as
-  mirror images), their old twins then each other's where they're left with none; and of any left, two on either side
-  of the plane at each other's mirror image across it, so clearly. A joint whose twin is a top joint, or folded
-  already, folds alone, as does a joint to one side with no twin. The report says how far any of MODEL's points then
-  moves, at any frame, off where it would with all of KEPT's joints (`folded_off_m`), the twins found by place
-  (`twins_by_place`), and the joints to one side with no twin (`alone_off_middle`), which may fold lopsided.
+  misnamed); then, below twins, two at each other's mirror image (as offsets from them), MARGIN times nearer each
+  other than to any other, which overrides their names (the pheasant's author lettered its toes by where they lie, not
+  as mirror images). So pairing needs names to start from: a joint with no twin found so folds alone (a source with
+  no sided names `mirrored()` reads pairs nothing). A joint whose twin is a top joint, or folded already, folds alone
+  too. The report says how far any of MODEL's points then moves, at any frame, off where it would with all of KEPT's
+  joints (`folded_off_m`), the twins found by place (`twins_by_place`), and the joints folded with no twin
+  (`folded_alone`).
 - **The clips** by role (idle, move and work loop; fight, die and settle play once), each KEPT's clip of that name
   from its first frame to its last (within the clip's own keys), played from 0, sampled at each frame and keyed
   linearly, for the joints it moves (a joint's place, turn or size keyed only where it leaves where it's bound). Each
@@ -483,15 +482,12 @@ def main():
             below_j.setdefault(above_j[j], []).append(j)
         twins = {}
 
-        def pair(a, b):  # -> the twins a and b had, each left with none now
-            gone = []
+        def pair(a, b):
             for x in (a, b):
                 old = twins.pop(x, None)
                 if old is not None and twins.get(old) == x:
                     twins.pop(old)
-                    gone.append(old)
             twins[a], twins[b] = b, a
-            return [g for g in gone if g not in (a, b)]
 
         for strip in (False, True):  # its name mirrored as it is, then past an exporter's number on its end
             key = {j: re.sub(r'_\d+$', '', jname[j]) if strip else jname[j] for j in joints}
@@ -524,21 +520,12 @@ def main():
                     out.append((r, c))
             return out
 
-        def middle_x():  # the plane twins share (or the joints' middle, with none)
-            paired = [j for j in joints if j in twins]
-            return float(np.mean([rest_at[j][0] for j in (paired or joints)]))
-
         by_place = []  # the twins found by place, as pairs
-        middle = middle_x()
         done = set()
-        for p in order:  # below each joint and its twin (or itself, where it's on the middle), from the top down: by
-            if p not in jset or p in done:  # place, as offsets from them, mirrored
-                continue
+        for p in order:  # below each pair of twins, from the top down: by place, as offsets from them, mirrored
             q = twins.get(p)
-            if q is None:
-                if abs(rest_at[p][0] - middle) > TWIN * size:  # a joint to one side with no twin: none of its are
-                    continue
-                q = p
+            if p not in jset or q is None or p in done:
+                continue
             done |= {p, q}
             mine, theirs = below_j.get(p, []), below_j.get(q, [])
             if not mine or not theirs:
@@ -547,26 +534,9 @@ def main():
             o = np.array([rest_at[d] - rest_at[q] for d in theirs])
             for r, c in clear(np.linalg.norm(m[:, None, :] - o[None, :, :], axis=2)):
                 a, b = mine[r], theirs[c]
-                if a != b and twins.get(a) != b and (rest_at[a][0] - middle) * (rest_at[b][0] - middle) < 0:
-                    by_place.append((a, b))
-                    gone = pair(a, b)
-                    if len(gone) == 2 and not set(gone) & set(twins) and \
-                            (rest_at[gone[0]][0] - middle) * (rest_at[gone[1]][0] - middle) < 0:
-                        by_place.append(tuple(gone))  # their old twins, crossed as theirs were, are each other's
-                        pair(*gone)
-        left = [j for j in joints if j not in twins]  # then any left, across the plane the twins share
-        if len(left) > 1:
-            middle = middle_x()
-            sub = np.array([rest_at[j] for j in left])
-            mirror = sub * [-1, 1, 1] + [2 * middle, 0, 0]
-            for r, c in clear(np.linalg.norm(mirror[:, None, :] - sub[None, :, :], axis=2)):
-                a, b = left[r], left[c]
-                if r != c and a not in twins and b not in twins and \
-                        (rest_at[a][0] - middle) * (rest_at[b][0] - middle) < 0:
+                if twins.get(a) != b:
                     by_place.append((a, b))
                     pair(a, b)
-        middle = middle_x()
-        alone = [j for j in joints if j not in twins and abs(rest_at[j][0] - middle) > TWIN * size]
         while len(living) > MAX_JOINTS:
             for e in living - set(tops):
                 if e not in costs or costs[e][0] != up(e):
@@ -587,7 +557,7 @@ def main():
         report['joints_folded'] = len(joints) - len(alive)
         report['folded_off_m'] = round(worst, 4)
         report['twins_by_place'] = [[jname[a], jname[b]] for a, b in by_place if twins.get(a) == b]
-        report['alone_off_middle'] = [jname[j] for j in alone]  # to one side with no twin: they fold on their own
+        report['folded_alone'] = [jname[j] for j in joints if j not in living and j not in twins]  # (with no twin)
     aset = set(alive)
     above = {j: next((a for a in ancestors(j) if a in aset), None) for j in alive}  # None for a top joint
     order2 = [i for i in order if i in aset]
