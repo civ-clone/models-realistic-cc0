@@ -82,7 +82,7 @@ map draws each type from one set.
   Knights' lance. Blender weights each point to the bones near it, and the file's points and normals are moved; nothing
   else in it changes but a mark on the mesh (`extras.posed`).
 - **Rigged and animated:** the Partisans, Riflemen, Marines, Musketmen, Alpine Troops, Explorer, Spy, Warriors,
-  Engineers, Cavalry, Dragoons, Knights, Crusaders and Settlers, so far.
+  Engineers, Cavalry, Dragoons, Knights, Crusaders and Settlers, so far, and the animals but the tuna.
   Each `models/rigged/<model>.glb` is the model as it stands, bound to the skeleton it was posed with, with its clips.
   The Partisans': `idle` (3 s, breathing, looking about and shifting his weight) and `move` (a 1 s stride in place),
   which loop, and `fight` (1.5 s: he steps into the throw and the molotov leaves his hand at 0.5 s, back in it by the
@@ -186,6 +186,16 @@ map draws each type from one set.
     it; they look about, and the boy points ahead.
   - `die` (1.5 s): the man falls forward on his face, clear of the cart, the woman topples over backwards, stiffly,
     and the boy falls back as the Partisans do, his arm flung out away from the cart; the cart tips onto its front.
+
+  The animals (the horses, bison, caribou and fox) each have a skeleton of their own, a mount's as the riders' horses
+  have, with no rider (a beast's, its bones `mount_` too), and one clip, `idle`, as civ.one's 3D map plays a special's.
+  The horses (8 s), the bison (9 s) and the caribou (8 s) lower their heads to the grass and graze, their tails
+  swishing, and lift them again; the fox (7.5 s) looks to its left, puts its nose to the ground and sniffs, and looks
+  to its right and back, its tail swaying. Only the neck, head and tail move, so the hooves and paws stay where they
+  stand, and each idle starts and ends as the model stands. The caribou's antlers, the bison's horns, and the
+  caribou's and horses' ears (all but the very bottom of them) move with the head alone. A neck turns from its base,
+  so as it goes down it stretches at the withers and under the jaw, and creases in front of its base. The tuna stays
+  still.
 
   A figure is rigged by `tools/blender/rig.py`, as its `rig` in `roster.json` says. Each point keeps the four biggest of
   the weights it was posed with (a leg's fading out above the hip, so a step doesn't drag the chest). Each clip is made

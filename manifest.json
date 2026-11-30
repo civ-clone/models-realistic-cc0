@@ -713,7 +713,7 @@
   },
   "horse-bay": {
    "file": "models/horse-bay.glb",
-   "sha256": "4d702ac868ae1df937ebf61db8c48cf2c6f68048e91a3a10f3d12096d14cf89c",
+   "sha256": "8fc0f56049e1d0dd8776e736b2095a948b43da1c070aeb106a0ed3d39f2102b8",
    "extent": {
     "across": [
      -0.315,
@@ -729,11 +729,18 @@
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "generated; simplified; recoloured a bay"
+   "made": "generated; simplified; recoloured a bay; posed as it stands",
+   "rigged": {
+    "file": "models/rigged/horse-bay.glb",
+    "sha256": "e9e1fdadde938407feca8044217083c45e3b594e83de48cbe78c5bd1f7580a55",
+    "clips": {
+     "idle": "idle"
+    }
+   }
   },
   "horse-chestnut": {
    "file": "models/horse-chestnut.glb",
-   "sha256": "e013c9a528ade8e224692c39b3b0bf21dc983eff5ba3b8ecdfa2e90537e249bf",
+   "sha256": "171de97be3504ce944c14be8b53b0f40b068f27b7f299c01225746088ecdfc75",
    "extent": {
     "across": [
      -0.315,
@@ -749,11 +756,18 @@
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "generated; simplified"
+   "made": "generated; simplified; posed as it stands",
+   "rigged": {
+    "file": "models/rigged/horse-chestnut.glb",
+    "sha256": "74f77d765c8a35404f182d6e432df0ede03228ee7730dfff182b64b6409abcaa",
+    "clips": {
+     "idle": "idle"
+    }
+   }
   },
   "horse-grey": {
    "file": "models/horse-grey.glb",
-   "sha256": "15ad4f995f920ccc6f1f178849049317b6b0d4e8a4dc3f8219f63ba9db6181e7",
+   "sha256": "42b51f95d6ca77b5da92217e6dec652044dc5bd76bb1d3104d6cca9765626dfc",
    "extent": {
     "across": [
      -0.315,
@@ -769,11 +783,18 @@
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "generated; simplified; recoloured a grey"
+   "made": "generated; simplified; recoloured a grey; posed as it stands",
+   "rigged": {
+    "file": "models/rigged/horse-grey.glb",
+    "sha256": "7b45e9e3d03f67d4abb0f8377f706a73a2f4d85dc117fb08b3ef0112f702072f",
+    "clips": {
+     "idle": "idle"
+    }
+   }
   },
   "bison": {
    "file": "models/bison.glb",
-   "sha256": "8cde5c3dce3dc8b7e986e1bcf622145d0e2178c4fa3097e3f6726b4a270db513",
+   "sha256": "aedc48b44fc35ccb9747fa8b840cadf9b2a3e40b82af753bc117a4bf7f1fe4a8",
    "extent": {
     "across": [
      -0.522,
@@ -789,11 +810,18 @@
    "from": [
     "https://www.meshy.ai/posts/019691d1-dd2d-7b9c-b3fa-a0b6a22337fa"
    ],
-   "made": "simplified"
+   "made": "simplified; posed as it stands",
+   "rigged": {
+    "file": "models/rigged/bison.glb",
+    "sha256": "2d51cd7000b585305be4d3942560c4a30d9a48476c26cbd2b80d2cf890145644",
+    "clips": {
+     "idle": "idle"
+    }
+   }
   },
   "caribou": {
    "file": "models/caribou.glb",
-   "sha256": "9fb12ece94eb619eef751d4db60e90544534094ae6e04f524aa5421e72780b7f",
+   "sha256": "220e0fd25e4174deaafbbc7eaadd6a752be9481460fdf422bff609af6f7fce00",
    "extent": {
     "across": [
      -0.409,
@@ -809,11 +837,18 @@
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "generated; simplified"
+   "made": "generated; simplified; posed as it stands",
+   "rigged": {
+    "file": "models/rigged/caribou.glb",
+    "sha256": "c6b753aa9a4e6118550875dce260032b7283bac732ef0a45f0cc172b991577cf",
+    "clips": {
+     "idle": "idle"
+    }
+   }
   },
   "fox": {
    "file": "models/fox.glb",
-   "sha256": "97d5f9eeb2d171436f74f5a66f9875d1abedf57ded6edf3d048d92c665d4b2b8",
+   "sha256": "e1bd8d7cc00ef5aea593ca69a5a770b2cb30aed4ff0db2b7aa8619f2e930d450",
    "extent": {
     "across": [
      -0.143,
@@ -829,7 +864,14 @@
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "generated; simplified"
+   "made": "generated; simplified; posed as it stands",
+   "rigged": {
+    "file": "models/rigged/fox.glb",
+    "sha256": "18a93e531fa9952ed22f9b40835e2ddc69be5e24d999cb0b2815715b14d996dc",
+    "clips": {
+     "idle": "idle"
+    }
+   }
   },
   "tuna": {
    "file": "models/tuna.glb",
