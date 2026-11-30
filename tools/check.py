@@ -37,10 +37,10 @@
   past it.
 - **The credits** in CREDITS.md are as build.py writes them.
 - **Each stance** names every joint of the skeleton blender/stance.py fits (a person's; a rider's, his and his
-  mount's, MOUNT_JOINTS; or a beast's, a mount's alone), none of its bones shorter than 5 mm, and only its bones, and any hand's `fingers` (its palm a
-  way across the hand, its knuckles a share between 0 and 1, a radius over 0 and up to 0.2 m, a curl over 0 and up to
-  360°, `together` from 0 to under 1, and a `grip` over 0 and under the radius); a model with one says "posed" in its
-  `made`, and its mesh says `extras.posed`, and only then.
+  mount's, MOUNT_JOINTS; or a beast's, a mount's alone), none of its bones shorter than 5 mm, and only its bones, and
+  any hand's `fingers` (its palm a way across the hand, its knuckles a share between 0 and 1, a radius over 0 and up to
+  0.2 m, a curl over 0 and up to 360°, `together` from 0 to under 1, and a `grip` over 0 and under the radius); a
+  model with one says "posed" in its `made`, and its mesh says `extras.posed`, and only then.
 - **Each rig** is on a figure with a stance, and says only what blender/rig.py reads: its clips by role (idle, move
   and work loop; fight, die and settle play once), each with a length and keys in order (a loop's from 0 to before its
   length; a clip played once from the stance at 0 to a key at its length), any prop a part the stance holds whole, any
@@ -51,8 +51,7 @@
   `late` bones a time from 0, each bone's keys still in order once late (a loop's before its length, none late on its
   first key; a clip played once none late on its last). A clip played once has nothing on its first key but its time
   and feet planted where they stand (`true`). A rider's feet are in his stirrups, so his keys plant none, nor do a
-  beast's, and a beast has no fingers. The bones a
-  rig names are its stance's figure's.
+  beast's, and a beast has no fingers. The bones a rig names are its stance's figure's.
 - **Each rigged figure,** `models/rigged/<model>.glb`, is its model bound to its stance's skeleton:
   - one skin whose joints are the stance's bones (and the prop), each where its inverse bind matrix undoes, so it
     stands as its model does; its mesh, materials and images are its model's, with no morph targets, and four joints

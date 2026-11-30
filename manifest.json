@@ -821,7 +821,7 @@
   },
   "caribou": {
    "file": "models/caribou.glb",
-   "sha256": "befe82e85a58520697fe074287a9a3e0169e6417fc1981834cd4f0967de9e6f8",
+   "sha256": "220e0fd25e4174deaafbbc7eaadd6a752be9481460fdf422bff609af6f7fce00",
    "extent": {
     "across": [
      -0.409,
@@ -840,7 +840,7 @@
    "made": "generated; simplified; posed as it stands",
    "rigged": {
     "file": "models/rigged/caribou.glb",
-    "sha256": "1e446735fec390f6a2ae59adfb728c02777109cf3aa9e8dafb76ee8cfd172874",
+    "sha256": "c6b753aa9a4e6118550875dce260032b7283bac732ef0a45f0cc172b991577cf",
     "clips": {
      "idle": "idle"
     }

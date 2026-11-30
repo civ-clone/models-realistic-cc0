@@ -18,7 +18,7 @@ The rule gives the figure's skeleton as it stands in the file, and how to pose i
   `hand`, `thigh`, `shin` and `foot`. A rider's mount's run `mount_hips` (the root, from its pelvis down; the rider's
   `hips` ride on its back), `mount_back` (its pelvis to its withers), `mount_neck`, `mount_head` and `mount_tail`, and
   on each side, from the top of each leg down, `mount_fore_upper`, `_lower`, `_cannon` and `_hoof` (hung from its
-  back) and `mount_hind_upper`, `_lower`, `_cannon` and `_hoof` (from its hips). A beast's are its mount's alone.
+  back) and `mount_hind_upper`, `_lower`, `_cannon` and `_hoof` (from its hips). A beast's are a mount's alone.
 - `twist`: for any bone, degrees to turn it about its own length once aimed (positive turns it anticlockwise, looking
   from its end back to the joint).
 - `whole`: boxes (metres, as `owner`'s), lines (`line`, two places, and a `radius`: the points within the radius of

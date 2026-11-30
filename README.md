@@ -192,9 +192,10 @@ map draws each type from one set.
   The horses (8 s), the bison (9 s) and the caribou (8 s) lower their heads to the grass and graze, their tails
   swishing, and lift them again; the fox (7.5 s) looks to its left, puts its nose to the ground and sniffs, and looks
   to its right and back, its tail swaying. Only the neck, head and tail move, so the hooves and paws stay where they
-  stand, and each idle starts and ends as the model stands. The caribou's antlers and ears, the bison's horns and the
-  horses' ears move with the head alone. A neck turns from its base, so it creases a little at the withers and under
-  the jaw as it goes down. The tuna stays still.
+  stand, and each idle starts and ends as the model stands. The caribou's antlers, the bison's horns, and the
+  caribou's and horses' ears (all but the very bottom of them) move with the head alone. A neck turns from its base,
+  so as it goes down it stretches at the withers and under the jaw, and creases in front of its base. The tuna stays
+  still.
 
   A figure is rigged by `tools/blender/rig.py`, as its `rig` in `roster.json` says. Each point keeps the four biggest of
   the weights it was posed with (a leg's fading out above the hip, so a step doesn't drag the chest). Each clip is made
