@@ -6,7 +6,8 @@ WEIGHTS what it wrote of its points' weights then. OUT is POSED with a skin and 
 textures are POSED's, untouched, so it stands as POSED does until a clip moves it.
 
 - **The skeleton** is stance.py's, bound where the stance put it: each bone a joint (named as the bone), under a root
-  node `skeleton`. A rider's is his mount's and his, its root the mount's hips (`mount_hips`), his hips on its back.
+  node `skeleton`. A rider's is his mount's and his, its root the mount's hips (`mount_hips`), his hips on its back; a
+  beast's is a mount's alone.
   Each point keeps the four weights stance.py gave it that are biggest, shared again to add up to one, but for a leg's
   above its hip, which fade out (see LEG_REACH).
 - **`prop`:** a part (`part`, counted as stance.py counts them) on a joint of its own, `prop`, a child of the bone
@@ -36,7 +37,7 @@ textures are POSED's, untouched, so it stands as POSED does until a clip moves i
     share their axis and place;
   - `slide`: the whole figure moved across and along, [x, z], in metres;
   - `hips`: the root moved from where it stands, [x, y, z], in metres (the hips, or a rider's mount's, carrying him),
-    and `plant` (not a rider's: his feet are in his stirrups): feet (`L`, `R`) kept on the
+    and `plant` (not a rider's: his feet are in his stirrups; nor a beast's): feet (`L`, `R`) kept on the
     ground, the ankle at a place [x, z] (as the posed figure stands in the file; or `true`: where it stands), the
     legs bent to reach them (the knees bending forward from where the keys put them), so the hips can drop, lean and
     shift their weight, and a foot can step, without the feet sliding, even as the whole figure turns. Between keys

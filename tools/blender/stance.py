@@ -11,14 +11,14 @@ The rule gives the figure's skeleton as it stands in the file, and how to pose i
   `mount_withers`, `mount_poll` (the top of its head), `mount_nose`, `mount_dock` (the root of its tail) and
   `mount_tail` (its end), and on each side its foreleg's `mount_fore_top`, `_elbow`, `_knee`, `_fetlock` and `_toe`
   (the front of the hoof, on the ground) and its hind leg's `mount_hind_top`, `_stifle`, `_hock`, `_fetlock` and
-  `_toe`.
+  `_toe`. A beast's (an animal on its own, as a special's) are a mount's alone.
 - `aim`: for any bone, the way it points once posed, as [x, y, z]. A bone not named keeps its place on its parent.
   The bones run `hips` (from the pelvis down), `spine` (pelvis to chest), `chest` (to the neck), `neck` (to the head),
   `head` (to the top), and on each side `shoulder` (from the chest to the shoulder joint), `upper_arm`, `forearm`,
   `hand`, `thigh`, `shin` and `foot`. A rider's mount's run `mount_hips` (the root, from its pelvis down; the rider's
   `hips` ride on its back), `mount_back` (its pelvis to its withers), `mount_neck`, `mount_head` and `mount_tail`, and
   on each side, from the top of each leg down, `mount_fore_upper`, `_lower`, `_cannon` and `_hoof` (hung from its
-  back) and `mount_hind_upper`, `_lower`, `_cannon` and `_hoof` (from its hips).
+  back) and `mount_hind_upper`, `_lower`, `_cannon` and `_hoof` (from its hips). A beast's are its mount's alone.
 - `twist`: for any bone, degrees to turn it about its own length once aimed (positive turns it anticlockwise, looking
   from its end back to the joint).
 - `whole`: boxes (metres, as `owner`'s), lines (`line`, two places, and a `radius`: the points within the radius of

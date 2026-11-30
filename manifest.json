@@ -732,7 +732,7 @@
    "made": "generated; simplified; recoloured a bay; posed as it stands",
    "rigged": {
     "file": "models/rigged/horse-bay.glb",
-    "sha256": "80ebc01c596c40b4550711b5afebc92ad7a5140132e232e1821fe9f3d89ab586",
+    "sha256": "e9e1fdadde938407feca8044217083c45e3b594e83de48cbe78c5bd1f7580a55",
     "clips": {
      "idle": "idle"
     }
@@ -759,7 +759,7 @@
    "made": "generated; simplified; posed as it stands",
    "rigged": {
     "file": "models/rigged/horse-chestnut.glb",
-    "sha256": "f459b67cc4079b44b0e51a8a1f6439f5816a05820b8d3dd4138634bb4266608e",
+    "sha256": "74f77d765c8a35404f182d6e432df0ede03228ee7730dfff182b64b6409abcaa",
     "clips": {
      "idle": "idle"
     }
@@ -786,7 +786,7 @@
    "made": "generated; simplified; recoloured a grey; posed as it stands",
    "rigged": {
     "file": "models/rigged/horse-grey.glb",
-    "sha256": "f4ba9710326d55782bf50561d0fb509e820e2ac9b06c4ec31674e895dd1a7782",
+    "sha256": "7b45e9e3d03f67d4abb0f8377f706a73a2f4d85dc117fb08b3ef0112f702072f",
     "clips": {
      "idle": "idle"
     }
@@ -813,7 +813,7 @@
    "made": "simplified; posed as it stands",
    "rigged": {
     "file": "models/rigged/bison.glb",
-    "sha256": "041aab8b3d0d6ca2e625ffc791212a54159c9b5864487383f7010882b1632edd",
+    "sha256": "2d51cd7000b585305be4d3942560c4a30d9a48476c26cbd2b80d2cf890145644",
     "clips": {
      "idle": "idle"
     }
@@ -821,7 +821,7 @@
   },
   "caribou": {
    "file": "models/caribou.glb",
-   "sha256": "0f21da77ad03ed7dc62230772a483229ec157c01d142ecd01aa2fa0d486b9e96",
+   "sha256": "befe82e85a58520697fe074287a9a3e0169e6417fc1981834cd4f0967de9e6f8",
    "extent": {
     "across": [
      -0.409,
@@ -840,7 +840,7 @@
    "made": "generated; simplified; posed as it stands",
    "rigged": {
     "file": "models/rigged/caribou.glb",
-    "sha256": "80242838fc532ac2e01344a155b2342ff483f1999e2a2ea1510f3209e8e10526",
+    "sha256": "1e446735fec390f6a2ae59adfb728c02777109cf3aa9e8dafb76ee8cfd172874",
     "clips": {
      "idle": "idle"
     }
