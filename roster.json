@@ -676,6 +676,87 @@
       "prompt": "An 18th-century London trading company's headquarters, like East India House, for Adam Smith's Trading Company, as a single freestanding building: a grand Georgian Palladian facade of pale Portland stone, a central portico of six tall Ionic columns under a triangular pediment with a carved coat of arms, a statue of Britannia on the pediment's peak, rows of tall sash windows, a balustraded parapet, and a small clock cupola on the slate roof. Whole building visible, three-quarter view from the front and slightly above, on a plain light grey background. Isolated architectural miniature, flat bottom, no ground plane, solid enclosed walls, daytime lighting, no people, no street. Realistic, sharp detail.",
       "file": "the generated GLB, kept by me, not published",
       "sha256": "16f9137acfab2ccfc5ffffb44f1e74178a7727c2db31c189b0581e6f1a1ca060"
+    },
+    "made-gold": {
+      "work": "Gold in quartz (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/gold.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/gold.py: three rocks cut through by a white quartz vein flecked with gold, and nuggets at their foot",
+      "file": "tools/made/gold.py's output",
+      "sha256": "70cf8f4fc94ae4079e97aed7492317a6a36ac4a88645c2008f14da8d5d31db02",
+      "ai": false
+    },
+    "made-iron": {
+      "work": "Banded ironstone (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/iron.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/iron.py: three rocks of banded ironstone, rust-red jasper and dark haematite, rusted on top",
+      "file": "tools/made/iron.py's output",
+      "sha256": "6ba017eeb0d72e0b6f144879f0de7366931ab5c145cfc2e3bab4e69302c533b7",
+      "ai": false
+    },
+    "made-silk": {
+      "work": "A mulberry bush with silk cocoons (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/silk.py, which builds this file exactly; not made with AI. Its bush is Poly Haven's shrub_04 (https://polyhaven.com/a/shrub_04), CC0; the script reads its 1k glTF.",
+      "made": "built in Blender by tools/made/silk.py: Poly Haven's shrub_04 hung with white cocoons",
+      "file": "tools/made/silk.py's output",
+      "sha256": "8529a45ca3fbd80f43882f1e0728a2fa4998439d9855b318669e5fc85ba2ef44",
+      "ai": false
+    },
+    "ffish-goldenrod": {
+      "work": "CC0 セイタカアワダチソウ Tall Goldenrod, S. altissima",
+      "author": "ffish.asia / floraZia.com",
+      "url": "https://sketchfab.com/3d-models/cc0-tall-goldenrod-s-altissima-641b51820727417a9ba3135352cd1bf3",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "file": "Sketchfab's download of it as a GLB, its textures at 1k",
+      "sha256": "3be05d2312c85dc62988fc4303df7a71228be656cd49a4607c9da26f5b0fec19"
+    },
+    "made-wine": {
+      "work": "A grapevine on its wire (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/wine.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/wine.py: a vine trained along a wire between two stakes, with lobed leaves and purple bunches of grapes",
+      "file": "tools/made/wine.py's output",
+      "sha256": "f65e5c6d565aa74f2de05fa4663e96ff89aec080677c70b18dca10f5b7432426",
+      "ai": false
+    },
+    "made-swamp-oil": {
+      "work": "An oil derrick in a swamp (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/swamp_oil.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/swamp_oil.py: a timber derrick on a plank platform on piles, an engine shed, a pipe and reeds",
+      "file": "tools/made/swamp_oil.py's output",
+      "sha256": "bf1f38cca55771c120667fb4d089b39ab425ff94bab6058d8e4cadc86ad08d7f",
+      "ai": false
     }
   },
   "models": {
@@ -28461,6 +28542,139 @@
       },
       "budget": 8000,
       "made": "generated; rewrapped"
+    },
+    "gold-quartz": {
+      "units": [],
+      "specials": [
+        "Gold"
+      ],
+      "source": "made-gold",
+      "cut": {
+        "mode": "parts",
+        "tris": 800,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "along",
+        "size": 2.6,
+        "turn": 0
+      },
+      "budget": 800,
+      "made": "made in Blender; baked"
+    },
+    "ironstone": {
+      "units": [],
+      "specials": [
+        "Iron"
+      ],
+      "source": "made-iron",
+      "cut": {
+        "mode": "parts",
+        "tris": 800,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "along",
+        "size": 2.6,
+        "turn": 0
+      },
+      "budget": 800,
+      "made": "made in Blender; baked"
+    },
+    "mulberry": {
+      "units": [],
+      "specials": [
+        "Silk"
+      ],
+      "source": "made-silk",
+      "cut": {
+        "mode": "parts",
+        "tris": 1500,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 1.8,
+        "turn": 0
+      },
+      "budget": 1500,
+      "made": "made in Blender; simplified"
+    },
+    "goldenrod": {
+      "units": [],
+      "specials": [
+        "Spice"
+      ],
+      "source": "ffish-goldenrod",
+      "cut": {
+        "mode": "rewrap",
+        "tris": 1500,
+        "texture": 512,
+        "depth": 7,
+        "solidify": 0.01
+      },
+      "stage": {
+        "measure": "height",
+        "size": 1.5,
+        "turn": 0
+      },
+      "budget": 1500,
+      "made": "rewrapped",
+      "drop": [
+        "Object_4",
+        "Object_6",
+        "Object_7",
+        "Object_8",
+        "Object_9",
+        "Object_10",
+        "Object_11",
+        "Object_12",
+        "Object_13",
+        "Object_14",
+        "Object_15",
+        "Object_16",
+        "Object_17",
+        "Object_18",
+        "Object_19"
+      ]
+    },
+    "grapevine": {
+      "units": [],
+      "specials": [
+        "Wine"
+      ],
+      "source": "made-wine",
+      "cut": {
+        "mode": "parts",
+        "tris": 1500,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 1.3,
+        "turn": 0
+      },
+      "budget": 1500,
+      "made": "made in Blender; baked"
+    },
+    "swamp-derrick": {
+      "units": [],
+      "specials": [
+        "Swamp:Oil"
+      ],
+      "source": "made-swamp-oil",
+      "cut": {
+        "mode": "parts",
+        "tris": 1600,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 7.8,
+        "turn": 0
+      },
+      "budget": 1600,
+      "made": "made in Blender; baked"
     }
   },
   "extras": {}

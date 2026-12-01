@@ -5,20 +5,23 @@ Realistic units, animals for its specials and some of its Wonders, for [civ.one]
 
 Most of these I made for civ.one in [Meshy](https://www.meshy.ai): from each text prompt, Meshy made an image with
 Google's Nano Banana, then a model from the image. The rest are three Meshy community models (the Frigate, the Settlers'
-shovel and the bison), a molotov from OpenGameArt, the Cavalry's sabre from Poly Haven and a scan of a yellowfin tuna
-from Sketchfab, all CC0, and five Wonders I made in Blender (below). All but the molotov, the sabre, the tuna and those
-five Wonders are made with AI, and each file says so. The set
-draws 20 unit types: Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons,
-Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also
-draws the animals of five specials: horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the
-tundra), foxes (Furs) and tuna (Fish). And it draws 11 Wonders, each laid on its site in a city as the map lays a
-Wonder: still and as it is, sized to the site. Six are generated as the units are: St. Peter's Basilica (Michelangelo's
-Chapel), the Doge's Palace (Marco Polo's Embassy), Leipzig's St. Thomas Church (J.S. Bach's Cathedral), a Florentine
-bottega (Leonardo's Workshop), Trinity College's Great Gate (Isaac Newton's College) and a trading company's house after
-East India House (Adam Smith's Trading Co.). Five I made in Blender from scripts in `tools/made/`, not with AI: a double
-helix monument (the Cure for Cancer), the Trinity test site after the shot (the Manhattan Project), a radio telescope
-after Green Bank's (SETI), the United Nations' headquarters, and a Saturn V on its pad (the Apollo Program), its rocket
-NASA's own model (by NASA/Michael D. Carbajal), which NASA publishes free of copyright in the US.
+shovel and the bison), a molotov from OpenGameArt, the Cavalry's sabre from Poly Haven and scans of a yellowfin tuna and
+a goldenrod from Sketchfab, all CC0, and five Wonders and five specials I made in Blender (below). All but the molotov,
+the sabre, the two scans and those ten are made with AI, and each file says so. The set draws 20 unit types: Settlers,
+Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons, Alpine Troops, Partisans, Spy,
+Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also draws the animals of five specials:
+horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the tundra), foxes (Furs) and tuna (Fish). Five
+more I made in Blender from scripts in `tools/made/`, not with AI: gold in a quartz vein, banded ironstone (Iron), a
+mulberry bush hung with cocoons (Silk, the bush Poly Haven's), a grapevine on its wire (Wine) and a timber oil derrick
+in a swamp (Civ1's Oil there); and a goldenrod is its Spice. And it draws 11 Wonders, each laid on its site in a city as
+the map lays a Wonder: still and as it is, sized to the site. Six are generated as the units are: St. Peter's Basilica
+(Michelangelo's Chapel), the Doge's Palace (Marco Polo's Embassy), Leipzig's St. Thomas Church (J.S. Bach's Cathedral),
+a Florentine bottega (Leonardo's Workshop), Trinity College's Great Gate (Isaac Newton's College) and a trading
+company's house after East India House (Adam Smith's Trading Co.). Five I made in Blender from scripts in `tools/made/`,
+not with AI: a double helix monument (the Cure for Cancer), the Trinity test site after the shot (the Manhattan
+Project), a radio telescope after Green Bank's (SETI), the United Nations' headquarters, and a Saturn V on its pad (the
+Apollo Program), its rocket NASA's own model (by NASA/Michael D. Carbajal), which NASA publishes free of copyright in
+the US.
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D
@@ -247,14 +250,15 @@ map draws each type from one set.
     made, the prompt; whether it's made with AI (`ai`), and with what where it isn't Meshy (`ai_with`);
   - each model: the unit types it draws, or the specials (`specials`) or Wonders (`wonders`), its source, a piece its
     original fuses to the figure and how it's split off (`split`: the Rifleman's rifle, made whole from its mirror
-    image) or what's dropped before it's cut (the Explorer's rope), how it's cut (part by part, or wrapped in one new
-    surface, which can be closed over a split piece's slits), how it's turned (or mirrored) and sized, how much of its
-    foot is cut away to stand it flat (`clip`, a share of its height: a building on a hill), how deep a ship floats (or
-    a fish centred), how its texture is tinted (`tint`: the bay and grey horses, from the chestnut), the prop put in
-    (the Partisan's molotov, a weapon generated apart, or the piece split off), turned to be held as the figure is
-    posed, where its owner's colour goes, how a figure is posed, how it's rigged and its clips (or, for a source with a
-    skeleton of its own, the clips of its own it keeps, `clips`, by `tools/blender/clips.py`: none here yet, but
-    models-realistic-by's elephant, elk, pheasant and blue whale), its budget, and its scale where it isn't the set's;
+    image) or what's dropped before it's cut (the Explorer's rope), how it's cut (its see-through cards, such as leaves,
+    first cut to their outline, `trim`; part by part, or wrapped in one new surface, which can be closed over a split
+    piece's slits), how it's turned (or mirrored) and sized, how much of its foot is cut away to stand it flat (`clip`,
+    a share of its height: a building on a hill), how deep a ship floats (or a fish centred), how its texture is tinted
+    (`tint`: the bay and grey horses, from the chestnut), the prop put in (the Partisan's molotov, a weapon generated
+    apart, or the piece split off), turned to be held as the figure is posed, where its owner's colour goes, how a
+    figure is posed, how it's rigged and its clips (or, for a source with a skeleton of its own, the clips of its own it
+    keeps, `clips`, by `tools/blender/clips.py`: none here yet, but models-realistic-by's elephant, elk, pheasant and
+    blue whale), its budget, and its scale where it isn't the set's;
   - a group (the Settlers): its members, each as a model is (one taken from an original with several by `keep`, or
     the piece split off, `piece`), and where each is placed (`place`: a figure where it stands, a thing that rolls
     following a figure's hands or keyed, and its wheels).

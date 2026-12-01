@@ -99,6 +99,8 @@ class Blender:
         """Cuts src into out as the roster's cut says; a rewrap from the model as `pose` poses it, where it's given."""
         args = [src, out, cut['tris'], cut['texture'], cut['mode']] + ([cut['depth']] if cut['mode'] == 'rewrap' else [])
         env = {'REWRAP_' + k.upper(): str(cut[k]) for k in ('solidify', 'close') if k in cut}
+        if 'trim' in cut:  # see-through cards cut to their outline (blender/cut.py)
+            env['CUT_TRIM'] = str(cut['trim'])
         if pose and cut['mode'] == 'rewrap':  # (one cut part by part keeps its skeleton: normalise.py poses it)
             env['CUT_POSE'] = f'{pose[0]},{pose[1]}'
         env = env or None

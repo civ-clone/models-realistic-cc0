@@ -152,7 +152,7 @@ PLACE_NAME = re.compile(r'^[A-Za-z][A-Za-z0-9_]*$')
 MEMBER_NAME = re.compile(r'^[a-z][a-z0-9]*$')
 EXTRA = {'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'made'}
 SPLIT = {'chains', 'drop', 'keep', 'depth', 'mirror'}
-CUT = {'mode', 'tris', 'texture', 'depth', 'solidify', 'close'}
+CUT = {'mode', 'tris', 'texture', 'depth', 'solidify', 'close', 'trim'}
 STAGE = {'measure', 'size', 'turn', 'mirror', 'draught', 'centre', 'tint', 'pose', 'keep', 'clip'}
 TINT = {'within', 'h', 's', 'v'}
 PROP = {'mode', 'source', 'options', 'cut'}
@@ -335,6 +335,8 @@ def check_cut(where, cut):
     elif 'close' in cut and whole(cut.get('depth')) and not (cut['depth'] <= 8 and cut['close'] * 2 ** cut['depth'] >= 1.5):
         problem(f'{where}: a closing works in a box of voxels, so its depth should be 8 or under, and its reach (close) '
                 f'at least one and a half voxels (1.5 / 2^depth)')
+    if 'trim' in cut and not (isinstance(cut['trim'], int) and not isinstance(cut['trim'], bool) and 1 <= cut['trim'] <= 12):
+        problem(f'{where}: trim is how many cuts each edge of a see-through card gets to trace its outline, 1 to 12')
     if 'close' in cut and 'solidify' in cut:
         problem(f'{where}: a rewrap closes or solidifies, not both')
 

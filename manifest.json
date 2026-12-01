@@ -81,6 +81,15 @@
     "name": "CC0 1.0",
     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
    }
+  },
+  {
+   "work": "CC0 セイタカアワダチソウ Tall Goldenrod, S. altissima",
+   "author": "ffish.asia / floraZia.com",
+   "url": "https://sketchfab.com/3d-models/cc0-tall-goldenrod-s-altissima-641b51820727417a9ba3135352cd1bf3",
+   "licence": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   }
   }
  ],
  "scale": 0.093333,
@@ -1122,6 +1131,126 @@
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
    "made": "generated; rewrapped"
+  },
+  "gold-quartz": {
+   "file": "models/gold-quartz.glb",
+   "sha256": "98a411af6884fc3333c139ffc2b20e2d16a56e62670253d2344f9b9ee64b1ac0",
+   "extent": {
+    "across": [
+     -2.085,
+     2.085
+    ],
+    "along": [
+     -1.3,
+     1.3
+    ],
+    "height": 1.898
+   },
+   "triangles": 796,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
+  },
+  "ironstone": {
+   "file": "models/ironstone.glb",
+   "sha256": "d9438218634ff63089fcdb6cb5d02b1d80048b358a6c91c13009662660d1634e",
+   "extent": {
+    "across": [
+     -2.113,
+     2.113
+    ],
+    "along": [
+     -1.3,
+     1.3
+    ],
+    "height": 2.065
+   },
+   "triangles": 798,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
+  },
+  "mulberry": {
+   "file": "models/mulberry.glb",
+   "sha256": "ea947e0c471ff4e12fc2c19a1c7b43101a38cbdfcf821e1fc3cf2165a745d0e3",
+   "extent": {
+    "across": [
+     -1.185,
+     1.185
+    ],
+    "along": [
+     -0.604,
+     0.604
+    ],
+    "height": 1.8
+   },
+   "triangles": 1492,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; simplified"
+  },
+  "goldenrod": {
+   "file": "models/goldenrod.glb",
+   "sha256": "a516d020c5bdcd3561389df1400609c4840cec5b2968d59740d4bcdca3b8787d",
+   "extent": {
+    "across": [
+     -0.337,
+     0.337
+    ],
+    "along": [
+     -0.343,
+     0.343
+    ],
+    "height": 1.5
+   },
+   "triangles": 1453,
+   "from": [
+    "https://sketchfab.com/3d-models/cc0-tall-goldenrod-s-altissima-641b51820727417a9ba3135352cd1bf3"
+   ],
+   "made": "rewrapped"
+  },
+  "grapevine": {
+   "file": "models/grapevine.glb",
+   "sha256": "0a1ce66b7f3f6d33dd21ed4745562fb6b48fab5f65d4d6fb15dc76db1dc4acd4",
+   "extent": {
+    "across": [
+     -1.124,
+     1.124
+    ],
+    "along": [
+     -0.296,
+     0.296
+    ],
+    "height": 1.3
+   },
+   "triangles": 1408,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
+  },
+  "swamp-derrick": {
+   "file": "models/swamp-derrick.glb",
+   "sha256": "e23ba92af3e565ac20e43898d3a0208c5cdba5ab3dc87b2a8e6ede61f2c145e1",
+   "extent": {
+    "across": [
+     -2.714,
+     2.714
+    ],
+    "along": [
+     -2.392,
+     2.392
+    ],
+    "height": 7.8
+   },
+   "triangles": 1503,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
   }
  },
  "names": {
@@ -1156,7 +1285,13 @@
    "Buffalo": "bison",
    "Tundra:Game": "caribou",
    "Furs": "fox",
-   "Fish": "tuna"
+   "Fish": "tuna",
+   "Gold": "gold-quartz",
+   "Iron": "ironstone",
+   "Silk": "mulberry",
+   "Spice": "goldenrod",
+   "Wine": "grapevine",
+   "Swamp:Oil": "swamp-derrick"
   },
   "wonder": {
    "MichelangelosChapel": "st-peters",
