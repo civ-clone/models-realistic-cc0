@@ -1,0 +1,50 @@
+"""The Apollo Program as a Saturn V on its pad: NASA's Saturn V (from NASA's 3D Resources, free of copyright), its
+first stage's navy band repainted white as the real rocket's is, on a Mobile Launcher beside its red Launch Umbilical
+Tower with swing arms and a hammerhead crane, the whole on a concrete pad. Blender z up; the front faces -y (the
+export's +z). Args after --: OUT.glb SATURN_V.glb"""
+import bpy, sys, math, os, mathutils
+import numpy as np
+sys.path.insert(0, os.path.dirname(__file__)); from common import *
+out, saturn = sys.argv[sys.argv.index('--') + 1:][:2]
+reset()
+bpy.ops.import_scene.gltf(filepath=saturn)
+rocket = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+# the navy band: its texture's dark blue made white, keeping its flags and lettering
+for im in bpy.data.images:
+    if im.size[0] == 0:
+        continue
+    px = np.array(im.pixels[:], dtype=np.float32).reshape(-1, 4)
+    navy = (px[:, 2] > 0.25) & (px[:, 2] > px[:, 0] * 2.0) & (px[:, 2] > px[:, 1] * 2.0) & (px[:, 0] < 0.15)
+    if navy.mean() > 0.5:  # the band's own texture: navy all over but for its flags
+        px[navy, :3] = 0.92
+        im.pixels = px.ravel(); im.pack()
+# its size: 110.6 m from its engines to its escape tower's tip, its middle over the launcher's hole
+pts = np.array([tuple(o.matrix_world @ v.co) for o in rocket for v in o.data.vertices])
+lo, hi = pts.min(0), pts.max(0)
+k = 110.6 / (hi[2] - lo[2])
+deck = 2.0 + 7.6
+for o in rocket:
+    o.matrix_world = mathutils.Matrix.Translation((0, 0, deck)) @ mathutils.Matrix.Scale(k, 4) @ \
+        mathutils.Matrix.Translation((-(lo[0] + hi[0]) / 2, -(lo[1] + hi[1]) / 2, -lo[2])) @ o.matrix_world
+# the pad and the Mobile Launcher, 49 by 41 and 7.6 high, a flame hole under the rocket
+concrete = mat('concrete', (0.64, 0.62, 0.58), 0.9); grey = mat('launcher', (0.5, 0.51, 0.53), 0.6, 0.3)
+dark = mat('trench', (0.12, 0.11, 0.1), 0.95); red = mat('tower_red', (0.62, 0.16, 0.12), 0.6, 0.3)
+redd = mat('tower_dark', (0.35, 0.09, 0.07), 0.7, 0.3); steel = mat('steel', (0.6, 0.6, 0.62), 0.5, 0.6)
+box('pad', (110.0, 90.0, 2.0), (0, 8.0, 1.0), concrete)
+box('trench', (16.0, 60.0, 0.2), (0, 8.0, 2.05), dark)
+box('launcher', (49.0, 41.0, 7.6), (0, 6.0, 2.0 + 3.8), grey)
+box('hole', (14.0, 14.0, 0.2), (0, 0, deck + 0.05), dark)
+# the Launch Umbilical Tower: 12 m square, 116 m above the deck, behind the rocket (+y), red with dark bands
+tx, ty, side = 0.0, 18.0, 12.0
+th = 116.0
+box('tower', (side, side, th), (tx, ty, deck + th / 2), red)
+for i in range(1, 12):
+    box(f'band{i}', (side + 0.6, side + 0.6, 1.2), (tx, ty, deck + i * th / 12), redd)
+# its nine swing arms, reaching to the rocket
+for z in (20.0, 32.0, 44.0, 56.0, 66.0, 76.0, 86.0, 96.0, 104.0):
+    box(f'arm{z}', (3.0, ty - side / 2 - 5.0, 2.4), (tx, (ty - side / 2 + 5.0) / 2, deck + z), redd)
+# the hammerhead crane on top
+box('crane_mast', (4.0, 4.0, 10.0), (tx, ty, deck + th + 5.0), red)
+box('crane_jib', (4.0, 34.0, 3.0), (tx, ty - 6.0, deck + th + 11.5), red)
+rod('lightning_mast', (tx, ty + 4.0, deck + th + 10.0), (tx, ty + 4.0, deck + th + 24.0), 0.6, steel, verts=6)
+export(out)

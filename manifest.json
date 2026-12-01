@@ -953,6 +953,106 @@
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
    "made": "generated; rewrapped"
+  },
+  "dna": {
+   "file": "models/dna.glb",
+   "sha256": "41e4f9f3373502fbd3551ed8767399db1500f7d9574fecede9fe8444c8f7c766",
+   "extent": {
+    "across": [
+     -3.5,
+     3.5
+    ],
+    "along": [
+     -2.7,
+     2.7
+    ],
+    "height": 9.87
+   },
+   "triangles": 4180,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
+  },
+  "trinity": {
+   "file": "models/trinity.glb",
+   "sha256": "b145aa9055b970b04a61e1bcf3d147782c05896f0296ec7bceff4d84260daf60",
+   "extent": {
+    "across": [
+     -30.0,
+     30.0
+    ],
+    "along": [
+     -23.0,
+     23.0
+    ],
+    "height": 11.325
+   },
+   "triangles": 742,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
+  },
+  "seti": {
+   "file": "models/seti.glb",
+   "sha256": "f914cf3a1dfe0ff686dff19a46b524f5332afa681cd840e6aa86de9b368160de",
+   "extent": {
+    "across": [
+     -50.0,
+     50.0
+    ],
+    "along": [
+     -53.078,
+     53.078
+    ],
+    "height": 117.426
+   },
+   "triangles": 2092,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
+  },
+  "un": {
+   "file": "models/un.glb",
+   "sha256": "10475dacddf9e64378f1286cfeecad71a3e169a87f3ba64f2e390f7c1824c72a",
+   "extent": {
+    "across": [
+     -95.0,
+     95.0
+    ],
+    "along": [
+     -60.0,
+     60.0
+    ],
+    "height": 158.0
+   },
+   "triangles": 932,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
+  },
+  "apollo": {
+   "file": "models/apollo.glb",
+   "sha256": "7330641107391bb1a9ac486b3b96558049c9b07be7f8d0e563961a1ceb0a1566",
+   "extent": {
+    "across": [
+     -55.043,
+     55.043
+    ],
+    "along": [
+     -45.035,
+     45.035
+    ],
+    "height": 149.6
+   },
+   "triangles": 8010,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
   }
  },
  "names": {
@@ -992,7 +1092,12 @@
   "wonder": {
    "MichelangelosChapel": "st-peters",
    "MarcoPolosEmbassy": "doges-palace",
-   "JsBachsCathedral": "thomaskirche"
+   "JsBachsCathedral": "thomaskirche",
+   "CureForCancer": "dna",
+   "ManhattanProject": "trinity",
+   "SetiProgram": "seti",
+   "UnitedNations": "un",
+   "ApolloProgram": "apollo"
   }
  }
 }

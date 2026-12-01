@@ -10,9 +10,13 @@ from Sketchfab, all CC0. All but the molotov, the sabre and the tuna are made wi
 draws 20 unit types: Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons,
 Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also
 draws the animals of five specials: horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the
-tundra), foxes (Furs) and tuna (Fish). And it draws three Wonders, generated as the units are: St. Peter's Basilica
+tundra), foxes (Furs) and tuna (Fish). And it draws eight Wonders, each laid on its site in a city as the map lays a
+Wonder: still and as it is, sized to the site. Three are generated as the units are: St. Peter's Basilica
 (Michelangelo's Chapel), the Doge's Palace (Marco Polo's Embassy) and Leipzig's St. Thomas Church (J.S. Bach's
-Cathedral), each laid on its site in a city as the map lays a Wonder: still and as it is, sized to the site.
+Cathedral). Five I made in Blender from scripts in `tools/made/`, not with AI: a double helix monument (the Cure for
+Cancer), the Trinity test site after the shot (the Manhattan Project), a radio telescope after Green Bank's (SETI), the
+United Nations' headquarters, and a Saturn V on its pad (the Apollo Program), its rocket NASA's own model, which NASA
+publishes free of copyright.
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D
@@ -255,8 +259,10 @@ map draws each type from one set.
   The set's scale draws a 1.8 m person as tall as the other sets' people, 0.168 squares. The 3D map draws units
   bigger than life, so the rest have scales of their own, close to models-cimpletoon's sizes: riders 0.21 to 0.22
   squares long, aircraft about 0.24 across their wings, ships 0.30 to 0.38 long.
-- **`tools/`:** the build (`build.py`, with the Blender scripts it runs in `tools/blender/`) and the check CI runs
-  (`check.py`).
+- **`tools/`:** the build (`build.py`, with the Blender scripts it runs in `tools/blender/`), the check CI runs
+  (`check.py`), and the Blender scripts I made five Wonders' originals with (`tools/made/`: each builds its original
+  exactly, as `blender -b --factory-startup -P tools/made/dna.py -- dna.glb`; the Saturn V's also takes NASA's
+  `Saturn V.glb`).
 - **`CREDITS.md`:** everyone whose work is here.
 
 ## Building them again

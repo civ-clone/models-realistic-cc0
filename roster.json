@@ -558,6 +558,71 @@
       "prompt": "St. Thomas Church (Thomaskirche) in Leipzig as a single freestanding building: a late-Gothic hall church with pale cream rendered walls and tall pointed windows, a very steep high roof, and a single tall west tower with an octagonal upper stage and a baroque copper-green lantern cupola. Whole building visible, three-quarter view from the front and slightly above, on a plain light grey background. No square, no statue, no trees, no people. Realistic architectural scale model, even soft lighting, sharp detail.",
       "file": "the generated GLB, kept by me, not published",
       "sha256": "3b8f4ad6688fd4f6708443148d542cb4509b90a65088eff9736d90791e69d3c8"
+    },
+    "made-dna": {
+      "work": "A double helix monument for the Cure for Cancer (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/dna.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/dna.py: a stepped stone plinth with a bronze and a silver strand and coloured base pairs",
+      "file": "tools/made/dna.py's output",
+      "sha256": "398bd4433c0e34012f10075c395ba25138a79963a4f2e9f51adf63bd0c69fee7"
+    },
+    "made-trinity": {
+      "work": "The Trinity test site for the Manhattan Project (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/trinity.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/trinity.py: a scorched square round ground zero, the shot tower's footings and the obelisk, bunkers, sheds and observation towers",
+      "file": "tools/made/trinity.py's output",
+      "sha256": "760a6551a96bd008b07a69372726796ec3d495739f27fa76f8601713170aa57a"
+    },
+    "made-seti": {
+      "work": "A radio telescope for SETI, after the Green Bank Telescope (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/seti.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/seti.py: a great dish tipped up on a wheeled alidade, its feed arm curving over it",
+      "file": "tools/made/seti.py's output",
+      "sha256": "fd1b366835b6ab8fcc3c4f000b49a2be26e3ed0b6afa8680461f96667a27e87b"
+    },
+    "made-un": {
+      "work": "The United Nations headquarters for the United Nations (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/un.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/un.py: the Secretariat's glass slab, the General Assembly and its dome, and a row of flags",
+      "file": "tools/made/un.py's output",
+      "sha256": "ef2be67bdd81c8afcc91864811dc85d36256e654b6a8f8a5216da628cbed3d56"
+    },
+    "made-apollo": {
+      "work": "A Saturn V on its pad for the Apollo Program (made for civ.one, with NASA's Saturn V)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/apollo.py, which builds this file exactly (from Saturn V.glb, sha256 6c44497bce54ee0b09d0edb8e33a6f484762a320dab1c54b383e434f5bba06b5); not made with AI. Its rocket is NASA's Saturn V from NASA's 3D Resources (https://science.nasa.gov/3d-resources/saturn-v/), which NASA publishes free and without copyright; its navy band is repainted white. The rest is mine.",
+      "made": "built in Blender by tools/made/apollo.py: NASA's Saturn V on a Mobile Launcher beside a red umbilical tower, on a concrete pad",
+      "file": "tools/made/apollo.py's output",
+      "sha256": "2e6441a32aacaaf27253fe5266d32deb94fd92e4ba6794b6b7f77fbba0a46598"
     }
   },
   "models": {
@@ -28188,6 +28253,101 @@
       },
       "budget": 8000,
       "made": "generated; rewrapped"
+    },
+    "dna": {
+      "units": [],
+      "wonders": [
+        "CureForCancer"
+      ],
+      "source": "made-dna",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "height",
+        "size": 9.87,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "trinity": {
+      "units": [],
+      "wonders": [
+        "ManhattanProject"
+      ],
+      "source": "made-trinity",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "height",
+        "size": 11.325,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "seti": {
+      "units": [],
+      "wonders": [
+        "SetiProgram"
+      ],
+      "source": "made-seti",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "height",
+        "size": 117.426,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "un": {
+      "units": [],
+      "wonders": [
+        "UnitedNations"
+      ],
+      "source": "made-un",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "height",
+        "size": 158.0,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "apollo": {
+      "units": [],
+      "wonders": [
+        "ApolloProgram"
+      ],
+      "source": "made-apollo",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "height",
+        "size": 149.6,
+        "turn": 0
+      },
+      "budget": 8100,
+      "made": "made in Blender; baked"
     }
   },
   "extras": {}
