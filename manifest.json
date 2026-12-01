@@ -896,7 +896,7 @@
   },
   "st-peters": {
    "file": "models/st-peters.glb",
-   "sha256": "0467ff91375a9ee2848b33181d8c5ddc223165c3e1133cbeae0d0bf383d6cd5e",
+   "sha256": "6b6279b7328f644fa2958ec053724d4535810270d8011abbd144f14eb6990334",
    "extent": {
     "across": [
      -62.816,
@@ -912,11 +912,11 @@
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "rewrapped and simplified"
+   "made": "generated; rewrapped"
   },
   "doges-palace": {
    "file": "models/doges-palace.glb",
-   "sha256": "fae2c8f690c87d80149a52658e5018bb69bdd501fcb80c2a50f04ac88583b034",
+   "sha256": "1e9ea6a815458f9da8510925d70fee99306e7b2a6948314619ad358577f0477b",
    "extent": {
     "across": [
      -25.891,
@@ -932,11 +932,11 @@
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "rewrapped and simplified"
+   "made": "generated; rewrapped"
   },
   "thomaskirche": {
    "file": "models/thomaskirche.glb",
-   "sha256": "46b70c5a3131513bc17ac628bb90fd6af5e61f253b6bf78689f192ca2305eb1f",
+   "sha256": "bdef3359035dde558c0d27aedded2c423c0f2fedc7fb116d11321d2d449e0e2c",
    "extent": {
     "across": [
      -33.846,
@@ -952,7 +952,7 @@
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "rewrapped and simplified"
+   "made": "generated; rewrapped"
   }
  },
  "names": {

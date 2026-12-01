@@ -28147,7 +28147,7 @@
         "turn": 0
       },
       "budget": 8000,
-      "made": "rewrapped and simplified"
+      "made": "generated; rewrapped"
     },
     "doges-palace": {
       "units": [],
@@ -28167,7 +28167,7 @@
         "turn": 0
       },
       "budget": 8000,
-      "made": "rewrapped and simplified"
+      "made": "generated; rewrapped"
     },
     "thomaskirche": {
       "units": [],
@@ -28187,7 +28187,7 @@
         "turn": 90
       },
       "budget": 8000,
-      "made": "rewrapped and simplified"
+      "made": "generated; rewrapped"
     }
   },
   "extras": {}
