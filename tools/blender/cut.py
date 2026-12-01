@@ -13,11 +13,15 @@ cut off a figure, which an open surface's voxels would leave a sliver of, and ke
 voxel (a little thinner, smoothed). The reach should be at least one and a half voxels (check.py holds it to that, and
 DEPTH to 8 or under, as the closing works in a box of voxels). A long thin piece wants a coarse DEPTH (7): cut far
 down from fine voxels, a rifle's barrel collapses to a spike.
+CUT_TRIM (N) first cuts each see-through card (a face whose material takes its alpha from its texture, as glTF's
+MASK imports, such as a leaf) to its outline: its edges each cut N times, and the pieces whose middle the texture
+less than a third covers (its alpha, averaged over a few points) deleted; it's then drawn solid.
 CUT_POSE ("clip,frame") makes a rewrap from the model as that clip of its skeleton poses it at that frame, rather than
 as its skin binds it (a model cut part by part keeps its skeleton, and normalise.py poses it after).
 Writes OUTDIR/cut.glb, OUTDIR/colour.png, pictures before and after (OUTDIR/orig_*.png, cut_*.png) and OUTDIR/stats.json.
 Only reads the GLB as data; no scripts from it run (Blender is started with -Y and factory settings)."""
 import bpy, bmesh, sys, os, math, json, mathutils
+import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import common
 
@@ -50,8 +54,77 @@ if os.environ.get("CUT_POSE"):  # (or, for a rewrap, as a clip poses them)
     sc.frame_set(int(frame))
     arms[0].data.pose_position = "POSE"
 objs = [o for o in sc.objects if o.type == "MESH" and not o.hide_render and o.visible_get()]
+
+
+def see_through(m):
+    """The image a material takes its alpha from, as pixels (rows from the bottom, RGBA), where its alpha comes from a
+    texture's (glTF's MASK, as Blender imports it, through its cutoff's maths nodes; or BLEND's, straight in), or
+    None."""
+    if not (m and m.use_nodes):
+        return None
+    bsdf = next((n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED"), None)
+    link = bsdf and next((l for l in m.node_tree.links if l.to_socket == bsdf.inputs.get("Alpha")), None)
+    while link and link.from_node.type == "MATH":  # (MASK's cutoff, as the importer builds it, between)
+        link = next((l for l in m.node_tree.links if l.to_node == link.from_node), None)
+    node = link and link.from_node
+    if not (node and node.type == "TEX_IMAGE" and node.image and link.from_socket.name == "Alpha"):
+        return None
+    w, h = node.image.size
+    px = np.empty(w * h * 4, dtype=np.float32)
+    node.image.pixels.foreach_get(px)
+    return w, h, px[3::4].copy()  # its alpha alone, rows from the bottom
+
+
+TRIM_COVER = 1 / 3  # how much of a piece of a card must be leaf (its alpha, averaged) for the piece to be kept
+if os.environ.get("CUT_TRIM"):  # see-through cards (leaves) cut to their alpha's outline, so they're drawn solid
+    cuts = int(os.environ["CUT_TRIM"])
+    # Every see-through material first, before any is made solid, as parts may share one.
+    alphas = {m: see_through(m) for o in objs for m in o.data.materials}
+    alphas = {m: a for m, a in alphas.items() if a}
+    if not alphas:
+        raise RuntimeError("Error: trim is for a model with see-through cards, and this has none")
+    trimmed = 0
+    for me in dict.fromkeys(o.data for o in objs):  # each mesh once, though parts share it
+        cardmats = {i: alphas[m] for i, m in enumerate(me.materials) if m in alphas}
+        if not cardmats:
+            continue
+        bm = bmesh.new(); bm.from_mesh(me)
+        uv = bm.loops.layers.uv.active
+        if uv is None:
+            raise RuntimeError(f"Error: {me.name} has see-through cards but no texture coordinates to trim them by")
+        cards = [f for f in bm.faces if f.material_index in cardmats]
+        bmesh.ops.triangulate(bm, faces=cards, quad_method="FIXED", ngon_method="EAR_CLIP")
+        cards = [f for f in bm.faces if f.material_index in cardmats]
+        edges = list({e for f in cards for e in f.edges})
+        bmesh.ops.subdivide_edges(bm, edges=edges, cuts=cuts, use_grid_fill=True)
+        gone = []
+        for f in bm.faces:
+            a = cardmats.get(f.material_index)
+            if not a:
+                continue
+            w, h, px = a
+            corners = [l[uv].uv for l in f.loops]
+            seen = []
+            for i in range(4):  # its alpha over a few points across it: kept where it's at least a third leaf
+                for j in range(4 - i):
+                    b = ((i + 1 / 3) / 4.333, (j + 1 / 3) / 4.333)
+                    q = corners[0] * (1 - b[0] - b[1]) + corners[1] * b[0] + corners[-1] * b[1]
+                    x = min(int((q.x % 1.0) * w), w - 1); y = min(int((q.y % 1.0) * h), h - 1)
+                    seen.append(float(px[y * w + x]))
+            if sum(seen) / len(seen) < TRIM_COVER:
+                gone.append(f)
+        bmesh.ops.delete(bm, geom=gone, context="FACES")
+        trimmed += len(gone)
+        bm.to_mesh(me); bm.free(); me.update()
+    for m in alphas:  # drawn solid now
+        bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
+        for l in [l for l in m.node_tree.links if l.to_socket == bsdf.inputs["Alpha"]]:
+            m.node_tree.links.remove(l)
+        bsdf.inputs["Alpha"].default_value = 1.0
+    print("TRIMMED", trimmed, "faces")
 skinned = [o for o in objs if any(m.type == "ARMATURE" for m in o.modifiers)]
 stats = {"glb": glb, "target": target, "mode": mode, "parts_in": len(objs), "skinned_parts": len(skinned),
+         **({"trim": int(os.environ["CUT_TRIM"])} if os.environ.get("CUT_TRIM") else {}),
          "anims": [a.name for a in bpy.data.actions]}
 
 def tri_count(me):
