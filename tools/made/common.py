@@ -22,6 +22,14 @@ def rod(name, a, b, r, m, verts=8):
     o = bpy.context.object; o.name = name
     o.rotation_euler = d.to_track_quat('Z', 'Y').to_euler(); bpy.ops.object.transform_apply(rotation=True)
     o.data.materials.append(m); return o
+def join_all(name):
+    # Every mesh joined into one object (its materials kept), so a part-by-part cut takes it as one part: cut to a
+    #  share of its triangles each, a small piece (a cocoon, a nugget) left as its own part would keep too few for its
+    #  bake's rays to find it.
+    meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+    for o in bpy.context.scene.objects: o.select_set(o in meshes)
+    bpy.context.view_layer.objects.active = meshes[0]
+    bpy.ops.object.join(); bpy.context.view_layer.objects.active.name = name
 def export(path):
     # Every mesh triangulated here, the same way each run: left to the exporter, an n-gon's (a sphere's caps') triangles
     #  can come out in another order from one run to the next, and the file with them.

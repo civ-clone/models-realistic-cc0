@@ -7,7 +7,7 @@
  "licence": {
   "name": "CC0 1.0",
   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0, and five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the five Wonders made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+  "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0, and five Wonders and five specials dom111 made in Blender (one of them on Poly Haven's shrub_04 by Rico Cilliers, CC0), one Wonder on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
  },
  "credits": [
   {
@@ -77,15 +77,6 @@
    "work": "A Saturn V on its pad for the Apollo Program (made for civ.one, with NASA's Saturn V)",
    "author": "dom111, with NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources)",
    "url": "https://science.nasa.gov/3d-resources/saturn-v/",
-   "licence": {
-    "name": "CC0 1.0",
-    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
-   }
-  },
-  {
-   "work": "CC0 セイタカアワダチソウ Tall Goldenrod, S. altissima",
-   "author": "ffish.asia / floraZia.com",
-   "url": "https://sketchfab.com/3d-models/cc0-tall-goldenrod-s-altissima-641b51820727417a9ba3135352cd1bf3",
    "licence": {
     "name": "CC0 1.0",
     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -1134,19 +1125,19 @@
   },
   "gold-quartz": {
    "file": "models/gold-quartz.glb",
-   "sha256": "98a411af6884fc3333c139ffc2b20e2d16a56e62670253d2344f9b9ee64b1ac0",
+   "sha256": "9109f4012e2b025df2fd7fa3de420dbc713e1b497a7b12bdac87d5cac65339af",
    "extent": {
     "across": [
-     -2.085,
-     2.085
+     -2.071,
+     2.071
     ],
     "along": [
      -1.3,
      1.3
     ],
-    "height": 1.898
+    "height": 1.889
    },
-   "triangles": 796,
+   "triangles": 799,
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
@@ -1174,7 +1165,7 @@
   },
   "mulberry": {
    "file": "models/mulberry.glb",
-   "sha256": "ea947e0c471ff4e12fc2c19a1c7b43101a38cbdfcf821e1fc3cf2165a745d0e3",
+   "sha256": "a9ab47f3f9341f1e9e329dde4c0325e641e65d478150f73d43f341dc14568933",
    "extent": {
     "across": [
      -1.185,
@@ -1186,47 +1177,27 @@
     ],
     "height": 1.8
    },
-   "triangles": 1492,
+   "triangles": 1500,
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
    "made": "made in Blender; simplified"
   },
-  "goldenrod": {
-   "file": "models/goldenrod.glb",
-   "sha256": "a516d020c5bdcd3561389df1400609c4840cec5b2968d59740d4bcdca3b8787d",
-   "extent": {
-    "across": [
-     -0.337,
-     0.337
-    ],
-    "along": [
-     -0.343,
-     0.343
-    ],
-    "height": 1.5
-   },
-   "triangles": 1453,
-   "from": [
-    "https://sketchfab.com/3d-models/cc0-tall-goldenrod-s-altissima-641b51820727417a9ba3135352cd1bf3"
-   ],
-   "made": "rewrapped"
-  },
   "grapevine": {
    "file": "models/grapevine.glb",
-   "sha256": "0a1ce66b7f3f6d33dd21ed4745562fb6b48fab5f65d4d6fb15dc76db1dc4acd4",
+   "sha256": "169ea838fd79a8d8467e26fa2da643a6cd73fd75c7a8341f380d3530af156a8c",
    "extent": {
     "across": [
-     -1.124,
-     1.124
+     -1.129,
+     1.129
     ],
     "along": [
-     -0.296,
-     0.296
+     -0.285,
+     0.285
     ],
     "height": 1.3
    },
-   "triangles": 1408,
+   "triangles": 1485,
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
@@ -1289,7 +1260,6 @@
    "Gold": "gold-quartz",
    "Iron": "ironstone",
    "Silk": "mulberry",
-   "Spice": "goldenrod",
    "Wine": "grapevine",
    "Swamp:Oil": "swamp-derrick"
   },

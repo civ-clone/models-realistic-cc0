@@ -1,5 +1,5 @@
-"""Silk: a mulberry bush, the silkworms' food, hung with their white cocoons. The bush is Poly Haven's shrub_04 (CC0),
-its biggest plant; the cocoons are made here. Blender z up. Args after --: SHRUB.gltf OUT.glb"""
+"""Silk: a mulberry bush, the silkworms' food, hung with their white cocoons. The bush is Poly Haven's shrub_04 (by Rico
+Cilliers, CC0), two of its four plants; the cocoons are made here. Blender z up. Args after --: SHRUB.gltf OUT.glb"""
 import bpy, sys, math, os, bmesh, mathutils
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__)); from common import *
@@ -8,8 +8,8 @@ reset()
 bpy.ops.import_scene.gltf(filepath=shrub)
 bpy.context.view_layer.update()
 
-# The biggest plant: the file lays its four side by side along x, so the plants are told apart by the gaps between
-#  them, and the rest deleted; its foot at the origin.
+# The file lays its plants side by side along x: the widest run of them without a gap (two, as they overlap) is
+#  kept, and the rest deleted; its foot at the origin.
 bush = next(o for o in bpy.context.scene.objects if o.type == 'MESH')
 bush.data.transform(bush.matrix_world); bush.matrix_world = mathutils.Matrix()
 for o in [o for o in bpy.context.scene.objects if o is not bush]:
@@ -56,4 +56,5 @@ for k, p in enumerate(sorted(picks.tolist())):
     for f in me.polygons: f.use_smooth = True
     o = bpy.data.objects.new(f'cocoon{k}', me); bpy.context.scene.collection.objects.link(o); me.materials.append(white)
 
+join_all('silk')
 export(out)

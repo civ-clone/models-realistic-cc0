@@ -24,9 +24,9 @@ def fbm(p, octaves=4):
     p = np.asarray(p, dtype=float)
     return sum(noise(p * 2 ** k + 7.3 * k) / 2 ** k for k in range(octaves)) / (2 - 2 ** (1 - octaves)) - 0.5
 
-# The vein: a slab of quartz, tilted, through all three rocks (a plane through VEIN_AT, its normal VEIN_N), wandering
+# The vein: a slab of quartz, steep, along the outcrop through all three rocks (a plane through VEIN_AT, its normal VEIN_N), wandering
 #  in thickness; gold where a second noise runs high within it, and thinly along its edges.
-VEIN_AT = np.array([0.1, 0.0, 0.5]); VEIN_N = np.array([0.85, -0.45, 0.25]); VEIN_N = VEIN_N / np.linalg.norm(VEIN_N)
+VEIN_AT = np.array([0.0, -0.08, 0.5]); VEIN_N = np.array([0.40, 0.88, 0.25]); VEIN_N = VEIN_N / np.linalg.norm(VEIN_N)
 ROCK = np.array([0.56, 0.51, 0.45]); ROCK_DARK = np.array([0.30, 0.27, 0.24]); LICHEN = np.array([0.46, 0.47, 0.36])
 QUARTZ = np.array([0.90, 0.88, 0.84]); GOLD = np.array([0.93, 0.70, 0.18]); GOLD_DARK = np.array([0.62, 0.42, 0.08])
 def colour(p):
@@ -100,4 +100,5 @@ for k, (x, y, s) in enumerate(((0.55, 0.6, 0.09), (0.3, 0.8, 0.07), (-0.5, -0.5,
     me = bpy.data.meshes.new(f'nugget{k}'); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new(f'nugget{k}', me); bpy.context.scene.collection.objects.link(o); me.materials.append(gold)
 
+join_all('gold')
 export(out)

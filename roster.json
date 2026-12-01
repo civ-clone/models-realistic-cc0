@@ -5,7 +5,7 @@
     "licence": {
       "name": "CC0 1.0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0, and five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the five Wonders made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+      "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0, and five Wonders and five specials dom111 made in Blender (one of them on Poly Haven's shrub_04 by Rico Cilliers, CC0), one Wonder on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
     }
   },
   "date": "22 November 2026",
@@ -686,9 +686,9 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "note": "Made in Blender 4.5 from a script, tools/made/gold.py, which builds this file exactly; not made with AI.",
-      "made": "built in Blender by tools/made/gold.py: three rocks cut through by a white quartz vein flecked with gold, and nuggets at their foot",
+      "made": "built in Blender by tools/made/gold.py: three rocks with a white quartz vein along them, flecked with gold, and nuggets at their foot",
       "file": "tools/made/gold.py's output",
-      "sha256": "70cf8f4fc94ae4079e97aed7492317a6a36ac4a88645c2008f14da8d5d31db02",
+      "sha256": "561726ba142f7ec4e2b94d487ae72f15d1594d5a1d3bc6e979f8aad156785a68",
       "ai": false
     },
     "made-iron": {
@@ -706,7 +706,7 @@
       "ai": false
     },
     "made-silk": {
-      "work": "A mulberry bush with silk cocoons (made for civ.one)",
+      "work": "A mulberry bush with silk cocoons (made for civ.one, its bush Poly Haven's shrub_04 by Rico Cilliers, CC0)",
       "author": "dom111",
       "url": "https://github.com/civ-clone/models-realistic-cc0",
       "licence": {
@@ -714,21 +714,10 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "note": "Made in Blender 4.5 from a script, tools/made/silk.py, which builds this file exactly; not made with AI. Its bush is Poly Haven's shrub_04 (https://polyhaven.com/a/shrub_04), CC0; the script reads its 1k glTF.",
-      "made": "built in Blender by tools/made/silk.py: Poly Haven's shrub_04 hung with white cocoons",
+      "made": "built in Blender by tools/made/silk.py: two plants of Poly Haven's shrub_04 hung with white cocoons",
       "file": "tools/made/silk.py's output",
-      "sha256": "8529a45ca3fbd80f43882f1e0728a2fa4998439d9855b318669e5fc85ba2ef44",
+      "sha256": "232df60f0413e0d5b53df4771fefbda5f0d809e37c2c440de02f42421d59454d",
       "ai": false
-    },
-    "ffish-goldenrod": {
-      "work": "CC0 セイタカアワダチソウ Tall Goldenrod, S. altissima",
-      "author": "ffish.asia / floraZia.com",
-      "url": "https://sketchfab.com/3d-models/cc0-tall-goldenrod-s-altissima-641b51820727417a9ba3135352cd1bf3",
-      "licence": {
-        "name": "CC0 1.0",
-        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
-      },
-      "file": "Sketchfab's download of it as a GLB, its textures at 1k",
-      "sha256": "3be05d2312c85dc62988fc4303df7a71228be656cd49a4607c9da26f5b0fec19"
     },
     "made-wine": {
       "work": "A grapevine on its wire (made for civ.one)",
@@ -739,9 +728,9 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "note": "Made in Blender 4.5 from a script, tools/made/wine.py, which builds this file exactly; not made with AI.",
-      "made": "built in Blender by tools/made/wine.py: a vine trained along a wire between two stakes, with lobed leaves and purple bunches of grapes",
+      "made": "built in Blender by tools/made/wine.py: a vine trained along a wire between two stakes, with lobed leaves on its shoots and purple bunches of grapes",
       "file": "tools/made/wine.py's output",
-      "sha256": "f65e5c6d565aa74f2de05fa4663e96ff89aec080677c70b18dca10f5b7432426",
+      "sha256": "67010a3687cef0ec7e7c1b502a07a057b8516e9387c711e381e5dea3fc7f5459",
       "ai": false
     },
     "made-swamp-oil": {
@@ -28590,7 +28579,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1500,
-        "texture": 512
+        "texture": 1024
       },
       "stage": {
         "measure": "height",
@@ -28599,44 +28588,6 @@
       },
       "budget": 1500,
       "made": "made in Blender; simplified"
-    },
-    "goldenrod": {
-      "units": [],
-      "specials": [
-        "Spice"
-      ],
-      "source": "ffish-goldenrod",
-      "cut": {
-        "mode": "rewrap",
-        "tris": 1500,
-        "texture": 512,
-        "depth": 7,
-        "solidify": 0.01
-      },
-      "stage": {
-        "measure": "height",
-        "size": 1.5,
-        "turn": 0
-      },
-      "budget": 1500,
-      "made": "rewrapped",
-      "drop": [
-        "Object_4",
-        "Object_6",
-        "Object_7",
-        "Object_8",
-        "Object_9",
-        "Object_10",
-        "Object_11",
-        "Object_12",
-        "Object_13",
-        "Object_14",
-        "Object_15",
-        "Object_16",
-        "Object_17",
-        "Object_18",
-        "Object_19"
-      ]
     },
     "grapevine": {
       "units": [],
@@ -28647,7 +28598,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1500,
-        "texture": 512
+        "texture": 1024
       },
       "stage": {
         "measure": "height",

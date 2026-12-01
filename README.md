@@ -5,23 +5,22 @@ Realistic units, animals for its specials and some of its Wonders, for [civ.one]
 
 Most of these I made for civ.one in [Meshy](https://www.meshy.ai): from each text prompt, Meshy made an image with
 Google's Nano Banana, then a model from the image. The rest are three Meshy community models (the Frigate, the Settlers'
-shovel and the bison), a molotov from OpenGameArt, the Cavalry's sabre from Poly Haven and scans of a yellowfin tuna and
-a goldenrod from Sketchfab, all CC0, and five Wonders and five specials I made in Blender (below). All but the molotov,
-the sabre, the two scans and those ten are made with AI, and each file says so. The set draws 20 unit types: Settlers,
-Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons, Alpine Troops, Partisans, Spy,
-Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also draws the animals of five specials:
-horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the tundra), foxes (Furs) and tuna (Fish). Five
-more I made in Blender from scripts in `tools/made/`, not with AI: gold in a quartz vein, banded ironstone (Iron), a
-mulberry bush hung with cocoons (Silk, the bush Poly Haven's), a grapevine on its wire (Wine) and a timber oil derrick
-in a swamp (Civ1's Oil there); and a goldenrod is its Spice. And it draws 11 Wonders, each laid on its site in a city as
-the map lays a Wonder: still and as it is, sized to the site. Six are generated as the units are: St. Peter's Basilica
-(Michelangelo's Chapel), the Doge's Palace (Marco Polo's Embassy), Leipzig's St. Thomas Church (J.S. Bach's Cathedral),
-a Florentine bottega (Leonardo's Workshop), Trinity College's Great Gate (Isaac Newton's College) and a trading
-company's house after East India House (Adam Smith's Trading Co.). Five I made in Blender from scripts in `tools/made/`,
-not with AI: a double helix monument (the Cure for Cancer), the Trinity test site after the shot (the Manhattan
-Project), a radio telescope after Green Bank's (SETI), the United Nations' headquarters, and a Saturn V on its pad (the
-Apollo Program), its rocket NASA's own model (by NASA/Michael D. Carbajal), which NASA publishes free of copyright in
-the US.
+shovel and the bison), a molotov from OpenGameArt, the Cavalry's sabre from Poly Haven and a scan of a yellowfin tuna
+from Sketchfab, all CC0, and five Wonders and five specials I made in Blender (below). All but the molotov, the sabre,
+the tuna and those ten are made with AI, and each file says so. The set draws 20 unit types: Settlers, Warriors,
+Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons, Alpine Troops, Partisans, Spy, Marines,
+Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also draws the animals of five specials: horses
+(a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the tundra), foxes (Furs) and tuna (Fish). Five more I
+made in Blender from scripts in `tools/made/`, not with AI: gold in a quartz vein, banded ironstone (Iron), a mulberry
+bush hung with cocoons (Silk, the bush Poly Haven's), a grapevine on its wire (Wine) and a timber oil derrick in a swamp
+(Civ1's Oil there). And it draws 11 Wonders, each laid on its site in a city as the map lays a Wonder: still and as it
+is, sized to the site. Six are generated as the units are: St. Peter's Basilica (Michelangelo's Chapel), the Doge's
+Palace (Marco Polo's Embassy), Leipzig's St. Thomas Church (J.S. Bach's Cathedral), a Florentine bottega (Leonardo's
+Workshop), Trinity College's Great Gate (Isaac Newton's College) and a trading company's house after East India House
+(Adam Smith's Trading Co.). Five I made in Blender from scripts in `tools/made/`, not with AI: a double helix monument
+(the Cure for Cancer), the Trinity test site after the shot (the Manhattan Project), a radio telescope after Green
+Bank's (SETI), the United Nations' headquarters, and a Saturn V on its pad (the Apollo Program), its rocket NASA's own
+model (by NASA/Michael D. Carbajal), which NASA publishes free of copyright in the US.
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D

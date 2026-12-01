@@ -1,5 +1,5 @@
 """Wine: a grapevine trained along a wire between two stakes, as in a vineyard's row: a gnarled trunk, two arms along
-the wire, lobed leaves in clusters over them and purple bunches of grapes hanging beneath. Blender z up, its row along
+the wire, lobed leaves on the shoots growing up from them and purple bunches of grapes hanging beneath. Blender z up, its row along
 x. Args after --: OUT.glb"""
 import bpy, sys, math, os, bmesh, mathutils
 import numpy as np
@@ -14,6 +14,7 @@ wood = mat('stake', (0.42, 0.31, 0.20), rough=0.9)
 bark = mat('vine-bark', (0.33, 0.24, 0.17), rough=0.95)
 leafm = mat('vine-leaf', (0.24, 0.45, 0.14), rough=0.7)
 leaf2 = mat('vine-leaf-pale', (0.38, 0.52, 0.18), rough=0.7)
+shootm = mat('vine-shoot', (0.36, 0.42, 0.18), rough=0.8)
 grape = mat('grape', (0.27, 0.08, 0.22), rough=0.35)
 wire = mat('wire', (0.55, 0.55, 0.55), rough=0.4, metal=1.0)
 
@@ -57,16 +58,14 @@ def leaf(at, size, facing, tilt, m):
     me = bpy.data.meshes.new('leaf'); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new('leaf', me); bpy.context.scene.collection.objects.link(o); me.materials.append(m)
 
-# A bunch of grapes: berries in a hanging cone, widest at the top.
+# A bunch of grapes: one lumpy cone, widest at the top, its berries bumps on its surface (one shape, so a cut keeps it).
 def bunch(top, length):
-    bm = bmesh.new()
-    n = 16
-    for k in range(n):
-        t = k / (n - 1); r = (1 - t) * length * 0.32 + 0.012
-        a = k * 2.4; z = -t * length
-        c = V(top) + V((math.cos(a) * r * 0.8, math.sin(a) * r * 0.8, z))
-        g = bmesh.ops.create_icosphere(bm, subdivisions=1, radius=0.022)
-        bmesh.ops.translate(bm, vec=c, verts=g['verts'])
+    bm = bmesh.new(); bmesh.ops.create_icosphere(bm, subdivisions=2, radius=1.0)
+    for v in bm.verts:
+        t = (1 - v.co.z) / 2  # 0 at its top, 1 at its tip
+        r = (1 - 0.75 * t) * length * 0.3
+        bump = 1 + 0.18 * math.sin(v.co.x * 17) * math.sin(v.co.y * 19) * math.sin(v.co.z * 13)
+        v.co = V((v.co.x * r * bump, v.co.y * r * bump, -t * length)) + V(top)
     me = bpy.data.meshes.new('grapes'); bm.to_mesh(me); bm.free()
     o = bpy.data.objects.new('grapes', me); bpy.context.scene.collection.objects.link(o); me.materials.append(grape)
     for f in me.polygons: f.use_smooth = True
@@ -75,8 +74,11 @@ def bunch(top, length):
 for a in arms:
     for i in range(1, len(a)):
         p = a[i]
+        shoot = p + V((float(rng.uniform(-0.08, 0.08)), float(rng.uniform(-0.08, 0.08)), 0.3))
+        rod('shoot', p, shoot, 0.007, shootm, verts=4)
         for j in range(9):
-            at = p + V((float(rng.uniform(-0.14, 0.14)), float(rng.uniform(-0.16, 0.16)), float(rng.uniform(-0.04, 0.32))))
+            t = float(rng.uniform(0, 1))
+            at = p.lerp(shoot, t) + V((float(rng.uniform(-0.12, 0.12)), float(rng.uniform(-0.12, 0.12)), 0.0))
             leaf(at, float(rng.uniform(0.13, 0.19)), float(rng.uniform(0, 2 * math.pi)), float(rng.uniform(-0.4, 0.4)),
                  leafm if (i + j) % 3 else leaf2)
         if i % 2 == 0:
@@ -85,4 +87,5 @@ for a in arms:
 for p in trunk[2:4]:
     leaf(p + V((0.08, 0.1, 0)), 0.1, 0.4, 0.3, leafm)
 
+join_all('wine')
 export(out)
