@@ -63,7 +63,7 @@ bpy.ops.object.transform_apply(location=True, rotation=True)
 box('backing', (30.0, 10.0, 20.0), (0.0, 12.0, 64.0), grey, rot=0)
 def on_dish(x, y):
     # a point on the dish's back, in the world: the paraboloid at (x, y), tipped up and moved as the dish is
-    p = mathutils.Matrix.Rotation(tilt, 3, 'X') @ mathutils.Vector((x, y, (x * x + y * y) / (4 * f_len) - 1.0))
+    p = mathutils.Matrix.Rotation(tilt, 3, 'X') @ mathutils.Vector((x, y, (x * x + y * y) / (4 * f_len) - 1.8))
     return tuple(mathutils.Vector((0.0, -6.0, 72.0)) + p)
 rod('strut_centre', (0.0, 12.0, 64.0), on_dish(0.0, 0.0), 2.4, grey, verts=8)
 for sx in (-1, 1):

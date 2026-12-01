@@ -16,8 +16,8 @@ Wonder: still and as it is, sized to the site. Three are generated as the units 
 (Michelangelo's Chapel), the Doge's Palace (Marco Polo's Embassy) and Leipzig's St. Thomas Church (J.S. Bach's
 Cathedral). Five I made in Blender from scripts in `tools/made/`, not with AI: a double helix monument (the Cure for
 Cancer), the Trinity test site after the shot (the Manhattan Project), a radio telescope after Green Bank's (SETI), the
-United Nations' headquarters, and a Saturn V on its pad (the Apollo Program), its rocket NASA's own model, which NASA
-publishes free of copyright.
+United Nations' headquarters, and a Saturn V on its pad (the Apollo Program), its rocket NASA's own model (by
+NASA/Michael D. Carbajal), which NASA publishes free of copyright in the US.
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D

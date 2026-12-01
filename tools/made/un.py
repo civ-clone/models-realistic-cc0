@@ -47,8 +47,21 @@ box('secretariat_cap', (W + 1.0, D + 1.0, 3.0), (cx, cy, 1.0 + H + 1.5), roof)
 ga_x, ga_y = 45.0, -25.0
 box('assembly', (90.0, 40.0, 24.0), (ga_x, ga_y, 13.0), marble)
 box('assembly_roof', (92.0, 42.0, 2.0), (ga_x, ga_y, 26.0), roof)
-bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=8, radius=14.0, location=(ga_x, ga_y, 24.0))
-d = bpy.context.object; d.name = 'dome'; d.scale = (1, 1, 0.45); bpy.ops.object.transform_apply(scale=True); d.data.materials.append(copper)
+# the dome, a flattened half-sphere, built here: Blender's own sphere comes out in another order from one run to the next
+import bmesh
+bm = bmesh.new()
+segs, rings, R = 24, 6, 14.0
+top = bm.verts.new((ga_x, ga_y, 24.0 + R * 0.45))
+rows = [[bm.verts.new((ga_x + R * math.sin(math.pi / 2 * i / rings) * math.cos(2 * math.pi * j / segs),
+                       ga_y + R * math.sin(math.pi / 2 * i / rings) * math.sin(2 * math.pi * j / segs),
+                       24.0 + R * 0.45 * math.cos(math.pi / 2 * i / rings))) for j in range(segs)] for i in range(1, rings + 1)]
+for j in range(segs):
+    bm.faces.new((top, rows[0][j], rows[0][(j + 1) % segs]))
+for i in range(rings - 1):
+    for j in range(segs):
+        bm.faces.new((rows[i][j], rows[i + 1][j], rows[i + 1][(j + 1) % segs], rows[i][(j + 1) % segs]))
+me = bpy.data.meshes.new('dome'); bm.to_mesh(me); bm.free()
+d = bpy.data.objects.new('dome', me); bpy.context.collection.objects.link(d); me.materials.append(copper)
 # the conference building: a long low block joining them by the river side
 box('conference', (70.0, 18.0, 14.0), (5.0, 48.0, 8.0), stone)
 # the flagpoles along the front, each flag hanging still from its pole's top, as on a day with no wind

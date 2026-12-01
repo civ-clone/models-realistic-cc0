@@ -14,14 +14,21 @@ size = 512
 ys, xs = np.mgrid[0:size, 0:size]
 x = (xs + 0.5) / size * W - W / 2 - gz[0]; y = (ys + 0.5) / size * D - D / 2 - gz[1]
 rng = np.random.default_rng(1945)
-noise = sum(np.repeat(np.repeat(rng.random((size // k, size // k)), k, 0), k, 1) / (i + 1) for i, k in enumerate((64, 32, 16, 8, 4)))
-# blurred, so its blocks don't show as a checker
-for _ in range(6):
-    noise = sum(np.roll(np.roll(noise, dy, 0), dx, 1) for dy in (-2, 0, 2) for dx in (-2, 0, 2)) / 9
+def smooth(k):
+    # noise on a grid k px apart, taken between its points smoothly, so it has no blocks to show as a checker
+    g = rng.random((size // k + 2, size // k + 2))
+    fy, fx = ys / k, xs / k
+    iy, ix = fy.astype(int), fx.astype(int)
+    ty, tx = fy - iy, fx - ix
+    ty, tx = ty * ty * (3 - 2 * ty), tx * tx * (3 - 2 * tx)
+    top = g[iy, ix] * (1 - tx) + g[iy, ix + 1] * tx
+    bottom = g[iy + 1, ix] * (1 - tx) + g[iy + 1, ix + 1] * tx
+    return top * (1 - ty) + bottom * ty
+noise = sum(smooth(k) / (i + 1) for i, k in enumerate((64, 32, 16, 8, 4)))
 noise = (noise - noise.mean()) / noise.std()
 a = np.arctan2(y, x)
 r = np.hypot(x, y) + 1.6 * np.sin(7 * a) + 1.2 * noise
-stops = [(0.0, (0.16, 0.26, 0.17)), (4.5, (0.13, 0.17, 0.12)), (9.0, (0.11, 0.1, 0.09)), (15.0, (0.26, 0.23, 0.19)),
+stops = [(0.0, (0.2, 0.42, 0.24)), (6.0, (0.16, 0.32, 0.18)), (9.5, (0.1, 0.12, 0.09)), (15.0, (0.26, 0.23, 0.19)),
          (22.0, (0.43, 0.35, 0.26)), (28.0, (0.72, 0.6, 0.44))]
 rgb = np.zeros((size, size, 3))
 for k in range(3):
@@ -34,7 +41,7 @@ ground = bpy.data.materials.new('ground'); ground.use_nodes = True
 tex = ground.node_tree.nodes.new('ShaderNodeTexImage'); tex.image = img
 p_ = ground.node_tree.nodes['Principled BSDF']; p_.inputs['Roughness'].default_value = 0.95
 ground.node_tree.links.new(tex.outputs['Color'], p_.inputs['Base Color'])
-bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0.42))
+bpy.ops.mesh.primitive_plane_add(size=1, location=(0, 0, 0.5))
 g = bpy.context.object; g.name = 'ground'; g.scale = (W, D, 1); bpy.ops.object.transform_apply(scale=True)
 g.data.materials.append(ground)
 sand = mat('sand', (0.72, 0.6, 0.44), 0.95)
@@ -44,8 +51,9 @@ concrete = mat('concrete', (0.6, 0.58, 0.54), 0.9); lava = mat('lava_rock', (0.1
 for sx in (-1, 1):
     for sy in (-1, 1):
         box(f'footing{sx}{sy}', (0.9, 0.9, 0.7), (gz[0] + sx * 2.2, gz[1] + sy * 2.2, 0.75), concrete)
-cyl('obelisk_base', 1.4, 0.6, (gz[0] + 4.5, gz[1] - 3.5, 0.7), lava, verts=10)
-bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=0.9, radius2=0.45, depth=3.6, location=(gz[0] + 4.5, gz[1] - 3.5, 2.8), rotation=(0, 0, math.pi / 4))
+cyl('obelisk_base', 2.0, 0.8, (gz[0] + 4.5, gz[1] - 3.5, 0.9), lava, verts=10)
+bpy.ops.mesh.primitive_cone_add(vertices=4, radius1=1.4, radius2=0.6, depth=7.0, location=(gz[0] + 4.5, gz[1] - 3.5, 4.8),
+                                rotation=(0, 0, math.pi / 4))
 o = bpy.context.object; bpy.ops.object.transform_apply(rotation=True); o.data.materials.append(lava)
 # two earth-banked bunkers, their slit windows facing ground zero
 earth = mat('earth', (0.55, 0.44, 0.32), 0.95); slit = mat('slit', (0.05, 0.05, 0.05), 0.9)

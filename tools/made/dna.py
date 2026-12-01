@@ -1,5 +1,5 @@
-"""A double helix monument for the Cure for Cancer: a stepped stone plinth, the helix two bronze backbones and
-coloured base pairs. Blender z up; the export turns it to glTF's y up. Args after --: OUT.glb"""
+"""A double helix monument for the Cure for Cancer: a stepped stone plinth, the helix a bronze and a silver
+backbone, and coloured base pairs. Blender z up; the export turns it to glTF's y up. Args after --: OUT.glb"""
 import bpy, sys, math, os
 sys.path.insert(0, os.path.dirname(__file__)); from common import *
 out = sys.argv[sys.argv.index('--') + 1]
