@@ -539,9 +539,9 @@
       "ai": true,
       "generated": true,
       "made": "an image from the prompt with Nano Banana, then Meshy 7.5 image to 3D (High Detail, Ultra 2K, 2K texture)",
-      "prompt": "The Doge's Palace in Venice as a single freestanding building: Venetian Gothic, its upper walls in a pink and white diamond pattern with a few large pointed windows, two tiers of white pointed-arch arcades below (an open ground-floor portico and a loggia with quatrefoil tracery), a crenellated roofline with small spires, and the corner where its two long facades meet. Whole building visible, three-quarter view from a corner and slightly above, on a plain light grey background. No water, no square, no basilica, no people. Realistic architectural scale model, even soft lighting, sharp detail.",
+      "prompt": "The Doge's Palace in Venice as a single freestanding building, seen from a corner and from well above so its roof is clearly visible: a low hipped roof of dark grey lead sheets above a white crenellated parapet with small spires at the corners; Venetian Gothic walls in a pink and white diamond pattern with a few large pointed windows; two tiers of white pointed-arch arcades below (an open ground-floor portico and a loggia with quatrefoil tracery), both long facades visible. Whole building visible, on a plain light grey background. No water, no square, no basilica, no people. Realistic architectural scale model, even soft lighting, sharp detail.",
       "file": "the generated GLB, kept by me, not published",
-      "sha256": "a9a342bc43abf6e5425e88d4aa6f6d967e5547709f7d5d67add617674aba14e5"
+      "sha256": "ad88d230768ecf55849527708a49c0c7cc5561b56fb21493cdeef2396c055fcd"
     },
     "generated-thomaskirche": {
       "work": "St. Thomas Church, Leipzig, for J.S. Bach's Cathedral (generated for civ.one)",

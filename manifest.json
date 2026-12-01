@@ -916,19 +916,19 @@
   },
   "doges-palace": {
    "file": "models/doges-palace.glb",
-   "sha256": "87a1677be0ff3c8dfaaca671b301a0cbe15cb928227c220059b8afcf7162a8b2",
+   "sha256": "fae2c8f690c87d80149a52658e5018bb69bdd501fcb80c2a50f04ac88583b034",
    "extent": {
     "across": [
-     -23.516,
-     23.516
+     -25.891,
+     25.891
     ],
     "along": [
-     -20.846,
-     20.846
+     -8.503,
+     8.503
     ],
     "height": 25.0
    },
-   "triangles": 8000,
+   "triangles": 7938,
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],

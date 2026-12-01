@@ -29,10 +29,12 @@ map draws each type from one set.
   3,500 for a ship, 300 to 1,000 for an animal and 8,000 for a Wonder), and its colour baked into the texture. Each
   carries its credit in `asset.copyright`, and its credit, licence and what was done to it in `asset.extras`.
 - **Standing and floating:** a model stands on its origin, centred across and along, at its real size in metres (a
-  group, the Settlers, stands where its members are placed about it). A ship floats with its origin at the waterline,
-  its draught under it (`extent.draught`). A fish, the tuna, has its origin at its middle (`centre`), as the map's
-  shoals swim and leap about it, so half its height is under it (`extent.draught` too).
-- **The owner's colour:** each model takes its owner's colour on one part, as models-0ad and models-cimpletoon do:
+  Wonder at its real height, its footprint as it came; a group, the Settlers, stands where its members are placed
+  about it). A ship floats with its origin at the waterline, its draught under it (`extent.draught`). A fish, the tuna,
+  has its origin at its middle (`centre`), as the map's shoals swim and leap about it, so half its height is under it
+  (`extent.draught` too).
+- **The owner's colour:** each unit's model takes its owner's colour on one part, as models-0ad and models-cimpletoon
+  do (the animals and the Wonders are drawn as they are):
   - **people and riders:** their coat, jacket or other main garment, the Cavalry's and Dragoons' saddle cloths, the
     Knight's caparison, the Crusader's surcoat, caparison and shield, and the Settlers' load;
   - **sailing ships:** their sails;
@@ -233,7 +235,7 @@ map draws each type from one set.
   - which unit types each model draws (`names.unit`, by the engine's names for them), and which specials
     (`names.special`, by the engine's names for them, or as a special on a terrain of its own, `Tundra:Game`): one
     model, or a herd's models, drawn in turn (the three horses); and which Wonders (`names.wonder`, by the engine's
-    names for them, `Pyramids`; none here yet): one model each.
+    names for them, `JsBachsCathedral`): one model each.
 - **`roster.json`:** what's built, and how:
   - each source: its page, author and licence, where its file came from and that file's SHA-256, and, for the ones I
     made, the prompt; whether it's made with AI (`ai`), and with what where it isn't Meshy (`ai_with`);
