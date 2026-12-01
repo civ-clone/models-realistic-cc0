@@ -81,11 +81,10 @@ for a in arms:
             at = p.lerp(shoot, t) + V((float(rng.uniform(-0.12, 0.12)), float(rng.uniform(-0.12, 0.12)), 0.0))
             leaf(at, float(rng.uniform(0.13, 0.19)), float(rng.uniform(0, 2 * math.pi)), float(rng.uniform(-0.4, 0.4)),
                  leafm if (i + j) % 3 else leaf2)
-        if i % 2 == 0:
-            bunch(p + V((float(rng.uniform(-0.05, 0.05)), float(rng.choice([-0.17, 0.17])), -0.05)),
-                  float(rng.uniform(0.16, 0.22)))
-for p in trunk[2:4]:
-    leaf(p + V((0.08, 0.1, 0)), 0.1, 0.4, 0.3, leafm)
+        if i % 2 == 0:  # a bunch on a short stalk from the arm, hanging out beside the wire
+            hang = p + V((float(rng.uniform(-0.05, 0.05)), float(rng.choice([-0.17, 0.17])), -0.05))
+            rod('stalk', p, hang, 0.006, shootm, verts=4)
+            bunch(hang, float(rng.uniform(0.16, 0.22)))
 
 join_all('wine')
 export(out)

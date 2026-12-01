@@ -5,7 +5,7 @@
     "licence": {
       "name": "CC0 1.0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0, and five Wonders and five specials dom111 made in Blender (one of them on Poly Haven's shrub_04 by Rico Cilliers, CC0), one Wonder on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+      "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
     }
   },
   "date": "22 November 2026",
@@ -730,7 +730,7 @@
       "note": "Made in Blender 4.5 from a script, tools/made/wine.py, which builds this file exactly; not made with AI.",
       "made": "built in Blender by tools/made/wine.py: a vine trained along a wire between two stakes, with lobed leaves on its shoots and purple bunches of grapes",
       "file": "tools/made/wine.py's output",
-      "sha256": "67010a3687cef0ec7e7c1b502a07a057b8516e9387c711e381e5dea3fc7f5459",
+      "sha256": "7bcc78d6dc1dc4af685ae6d27e7143a1f038cd222f9c8f0bced4670c5ef8520c",
       "ai": false
     },
     "made-swamp-oil": {

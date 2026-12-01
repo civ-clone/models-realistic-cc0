@@ -21,6 +21,7 @@ as its skin binds it (a model cut part by part keeps its skeleton, and normalise
 Writes OUTDIR/cut.glb, OUTDIR/colour.png, pictures before and after (OUTDIR/orig_*.png, cut_*.png) and OUTDIR/stats.json.
 Only reads the GLB as data; no scripts from it run (Blender is started with -Y and factory settings)."""
 import bpy, bmesh, sys, os, math, json, mathutils
+import numpy as np
 sys.path.insert(0, os.path.dirname(__file__))
 import common
 
@@ -69,9 +70,9 @@ def see_through(m):
     if not (node and node.type == "TEX_IMAGE" and node.image and link.from_socket.name == "Alpha"):
         return None
     w, h = node.image.size
-    px = [0.0] * (w * h * 4)
+    px = np.empty(w * h * 4, dtype=np.float32)
     node.image.pixels.foreach_get(px)
-    return w, h, px
+    return w, h, px[3::4].copy()  # its alpha alone, rows from the bottom
 
 
 TRIM_COVER = 1 / 3  # how much of a piece of a card must be leaf (its alpha, averaged) for the piece to be kept
@@ -83,12 +84,14 @@ if os.environ.get("CUT_TRIM"):  # see-through cards (leaves) cut to their alpha'
     if not alphas:
         raise RuntimeError("Error: trim is for a model with see-through cards, and this has none")
     trimmed = 0
-    for o in objs:
-        cardmats = {i: alphas[m] for i, m in enumerate(o.data.materials) if m in alphas}
+    for me in dict.fromkeys(o.data for o in objs):  # each mesh once, though parts share it
+        cardmats = {i: alphas[m] for i, m in enumerate(me.materials) if m in alphas}
         if not cardmats:
             continue
-        bm = bmesh.new(); bm.from_mesh(o.data)
+        bm = bmesh.new(); bm.from_mesh(me)
         uv = bm.loops.layers.uv.active
+        if uv is None:
+            raise RuntimeError(f"Error: {me.name} has see-through cards but no texture coordinates to trim them by")
         cards = [f for f in bm.faces if f.material_index in cardmats]
         bmesh.ops.triangulate(bm, faces=cards, quad_method="FIXED", ngon_method="EAR_CLIP")
         cards = [f for f in bm.faces if f.material_index in cardmats]
@@ -107,12 +110,12 @@ if os.environ.get("CUT_TRIM"):  # see-through cards (leaves) cut to their alpha'
                     b = ((i + 1 / 3) / 4.333, (j + 1 / 3) / 4.333)
                     q = corners[0] * (1 - b[0] - b[1]) + corners[1] * b[0] + corners[-1] * b[1]
                     x = min(int((q.x % 1.0) * w), w - 1); y = min(int((q.y % 1.0) * h), h - 1)
-                    seen.append(px[(y * w + x) * 4 + 3])
+                    seen.append(float(px[y * w + x]))
             if sum(seen) / len(seen) < TRIM_COVER:
                 gone.append(f)
         bmesh.ops.delete(bm, geom=gone, context="FACES")
         trimmed += len(gone)
-        bm.to_mesh(o.data); bm.free(); o.data.update()
+        bm.to_mesh(me); bm.free(); me.update()
     for m in alphas:  # drawn solid now
         bsdf = next(n for n in m.node_tree.nodes if n.type == "BSDF_PRINCIPLED")
         for l in [l for l in m.node_tree.links if l.to_socket == bsdf.inputs["Alpha"]]:

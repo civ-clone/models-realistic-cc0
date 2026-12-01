@@ -8,8 +8,8 @@ reset()
 bpy.ops.import_scene.gltf(filepath=shrub)
 bpy.context.view_layer.update()
 
-# The file lays its plants side by side along x: the widest run of them without a gap (two, as they overlap) is
-#  kept, and the rest deleted; its foot at the origin.
+# The file lays its plants side by side along x: the run of them without a gap that has the most points (two, as
+#  they overlap) is kept, and the rest deleted; its foot at the origin.
 bush = next(o for o in bpy.context.scene.objects if o.type == 'MESH')
 bush.data.transform(bush.matrix_world); bush.matrix_world = mathutils.Matrix()
 for o in [o for o in bpy.context.scene.objects if o is not bush]:
