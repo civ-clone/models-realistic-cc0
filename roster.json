@@ -5,7 +5,7 @@
     "licence": {
       "name": "CC0 1.0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0: reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre and the tuna are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+      "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0, and five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the five Wonders made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
     }
   },
   "date": "22 November 2026",
@@ -558,6 +558,76 @@
       "prompt": "St. Thomas Church (Thomaskirche) in Leipzig as a single freestanding building: a late-Gothic hall church with pale cream rendered walls and tall pointed windows, a very steep high roof, and a single tall west tower with an octagonal upper stage and a baroque copper-green lantern cupola. Whole building visible, three-quarter view from the front and slightly above, on a plain light grey background. No square, no statue, no trees, no people. Realistic architectural scale model, even soft lighting, sharp detail.",
       "file": "the generated GLB, kept by me, not published",
       "sha256": "3b8f4ad6688fd4f6708443148d542cb4509b90a65088eff9736d90791e69d3c8"
+    },
+    "made-dna": {
+      "work": "A double helix monument for the Cure for Cancer (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/dna.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/dna.py: a stepped stone plinth with a bronze and a silver strand and coloured base pairs",
+      "file": "tools/made/dna.py's output",
+      "sha256": "4d6fbb5b2f8c0be035aaffe2b86885035b4314d191e59320e6f1dbbf474f4810",
+      "ai": false
+    },
+    "made-trinity": {
+      "work": "The Trinity test site for the Manhattan Project (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/trinity.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/trinity.py: a scorched square round ground zero, the shot tower's footings and the obelisk, bunkers, sheds and observation towers",
+      "file": "tools/made/trinity.py's output",
+      "sha256": "1699447904c7f66c25110ebef7baa2d395050cdbdc165074c16725f5ef6e50d8",
+      "ai": false
+    },
+    "made-seti": {
+      "work": "A radio telescope for SETI, after the Green Bank Telescope (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/seti.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/seti.py: a great dish tipped up on a wheeled alidade, its feed arm curving over it",
+      "file": "tools/made/seti.py's output",
+      "sha256": "a5b5657e4e7bd028979d45e54a5ebb52a670edb2f0bb81df2d8e723a729b3dff",
+      "ai": false
+    },
+    "made-un": {
+      "work": "The United Nations headquarters for the United Nations (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/un.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/un.py: the Secretariat's glass slab, the General Assembly and its dome, and a row of flags",
+      "file": "tools/made/un.py's output",
+      "sha256": "c23ab4e4c146e7d406a74634103f001a342e3380ece9e41b96e536a057013ca1",
+      "ai": false
+    },
+    "made-apollo": {
+      "work": "A Saturn V on its pad for the Apollo Program (made for civ.one, with NASA's Saturn V)",
+      "author": "dom111, with NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources)",
+      "url": "https://science.nasa.gov/3d-resources/saturn-v/",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/apollo.py, which builds this file exactly (from Saturn V.glb, sha256 6c44497bce54ee0b09d0edb8e33a6f484762a320dab1c54b383e434f5bba06b5); not made with AI. Its rocket is NASA's Saturn V, cut down to about 6,000 triangles, from NASA's 3D Resources (https://science.nasa.gov/3d-resources/saturn-v/), which NASA publishes free and without copyright (NASA content is not subject to copyright in the US); its navy band is repainted white. The rest is mine.",
+      "made": "built in Blender by tools/made/apollo.py: NASA's Saturn V on a Mobile Launcher beside a red umbilical tower, on a concrete pad",
+      "file": "tools/made/apollo.py's output",
+      "sha256": "82831794c2fb5dd2f8e94b1dad6a042a942dc78af2927c63f49dd15568d458cb",
+      "ai": false
     }
   },
   "models": {
@@ -28188,6 +28258,101 @@
       },
       "budget": 8000,
       "made": "generated; rewrapped"
+    },
+    "dna": {
+      "units": [],
+      "wonders": [
+        "CureForCancer"
+      ],
+      "source": "made-dna",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "height",
+        "size": 9.87,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "trinity": {
+      "units": [],
+      "wonders": [
+        "ManhattanProject"
+      ],
+      "source": "made-trinity",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "height",
+        "size": 11.325,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "seti": {
+      "units": [],
+      "wonders": [
+        "SetiProgram"
+      ],
+      "source": "made-seti",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "height",
+        "size": 117.426,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "un": {
+      "units": [],
+      "wonders": [
+        "UnitedNations"
+      ],
+      "source": "made-un",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "height",
+        "size": 158.0,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "apollo": {
+      "units": [],
+      "wonders": [
+        "ApolloProgram"
+      ],
+      "source": "made-apollo",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "height",
+        "size": 149.6,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
     }
   },
   "extras": {}
