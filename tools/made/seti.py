@@ -33,30 +33,42 @@ tilt = math.radians(45)
 R = 50.0; f_len = 60.0
 bm = bmesh.new()
 rings, segs = 10, 40
-verts = [[None] * segs for _ in range(rings + 1)]
-for i in range(rings + 1):
-    r = R * i / rings
+# two surfaces 1.2 apart (the back one lower), joined at the rim: built here, as solidify's output comes out in another
+#  order from one run to the next
+def surface(dz):
+    centre = bm.verts.new((0, 0, dz))
+    rows = [[bm.verts.new((R * i / rings * math.cos(2 * math.pi * j / segs), R * i / rings * math.sin(2 * math.pi * j / segs),
+                           (R * i / rings) ** 2 / (4 * f_len) + dz)) for j in range(segs)] for i in range(1, rings + 1)]
+    return centre, rows
+front, back = surface(0.0), surface(-1.2)
+for (centre, rows), flip in ((front, False), (back, True)):
     for j in range(segs):
-        a = 2 * math.pi * j / segs
-        x, y = r * math.cos(a), r * math.sin(a)
-        z = (x * x + y * y) / (4 * f_len)
-        verts[i][j] = bm.verts.new((x, y, z))
-centre = bm.verts.new((0, 0, 0))
+        f = (centre, rows[0][j], rows[0][(j + 1) % segs])
+        bm.faces.new(f[::-1] if flip else f)
+    for i in range(rings - 1):
+        for j in range(segs):
+            f = (rows[i][j], rows[i + 1][j], rows[i + 1][(j + 1) % segs], rows[i][(j + 1) % segs])
+            bm.faces.new(f[::-1] if flip else f)
 for j in range(segs):
-    bm.faces.new((centre, verts[1][j], verts[1][(j + 1) % segs]))
-for i in range(1, rings):
-    for j in range(segs):
-        bm.faces.new((verts[i][j], verts[i + 1][j], verts[i + 1][(j + 1) % segs], verts[i][(j + 1) % segs]))
-bmesh.ops.solidify(bm, geom=bm.faces[:], thickness=-1.2)
-bmesh.ops.recalc_face_normals(bm, faces=bm.faces[:])
+    a, b = front[1][-1][j], front[1][-1][(j + 1) % segs]
+    c, d = back[1][-1][(j + 1) % segs], back[1][-1][j]
+    bm.faces.new((a, d, c, b))
 me = bpy.data.meshes.new('dish'); bm.to_mesh(me); bm.free()
 dish = bpy.data.objects.new('dish', me); bpy.context.collection.objects.link(dish); me.materials.append(white)
 # the dish faces -y and up: its axis tilted from straight up towards -y
 dish.rotation_euler = (tilt, 0, 0); dish.location = (0.0, -6.0, 64.0 + 8.0)
 bpy.context.view_layer.objects.active = dish; dish.select_set(True)
 bpy.ops.object.transform_apply(location=True, rotation=True)
-# the backing structure: a box behind the dish, joining it to the axle
+# the backing structure: a box behind the dish, and struts from the axle and its bearings to the dish's back
 box('backing', (30.0, 10.0, 20.0), (0.0, 12.0, 64.0), grey, rot=0)
+def on_dish(x, y):
+    # a point on the dish's back, in the world: the paraboloid at (x, y), tipped up and moved as the dish is
+    p = mathutils.Matrix.Rotation(tilt, 3, 'X') @ mathutils.Vector((x, y, (x * x + y * y) / (4 * f_len) - 1.0))
+    return tuple(mathutils.Vector((0.0, -6.0, 72.0)) + p)
+rod('strut_centre', (0.0, 12.0, 64.0), on_dish(0.0, 0.0), 2.4, grey, verts=8)
+for sx in (-1, 1):
+    rod(f'strut{sx}', (sx * 24.0, 0.0, 64.0), on_dish(sx * 22.0, 0.0), 1.6, grey, verts=8)
+    rod(f'strut_low{sx}', (sx * 24.0, 0.0, 64.0), on_dish(sx * 14.0, 20.0), 1.4, grey, verts=8)
 # the feed arm: from the dish's lower rim, curving up and over in front of the dish to the receiver room
 ax = mathutils.Vector((0, -math.sin(tilt), math.cos(tilt)))  # the dish's axis
 rim_low = mathutils.Vector((0.0, -6.0, 72.0)) + mathutils.Matrix.Rotation(tilt, 3, 'X') @ mathutils.Vector((0, -R, R * R / (4 * f_len)))

@@ -18,6 +18,18 @@ for im in bpy.data.images:
     if navy.mean() > 0.5:  # the band's own texture: navy all over but for its flags
         px[navy, :3] = 0.92
         im.pixels = px.ravel(); im.pack()
+# the rocket cut down here to about 6,000 triangles (7,400 with the rest), so the build's cut, which cuts every part by one ratio, leaves the
+#  launcher, tower and pad (a dozen triangles a box) whole. Only its heavy parts are cut (the five engines' bells, at
+#  6,000 triangles each), so its body, fins and small parts stay whole.
+count = lambda o: sum(len(p.vertices) - 2 for p in o.data.polygons)
+heavy = [o for o in rocket if count(o) > 3000]
+light = sum(count(o) for o in rocket if o not in heavy)
+for o in heavy:
+    bpy.context.view_layer.objects.active = o
+    d = o.modifiers.new('cut', 'DECIMATE'); d.decimate_type = 'COLLAPSE'
+    d.ratio = max(0.02, (6000 - light) / sum(count(h) for h in heavy))
+    d.use_collapse_triangulate = True
+    bpy.ops.object.modifier_apply(modifier='cut')
 # its size: 110.6 m from its engines to its escape tower's tip, its middle over the launcher's hole
 pts = np.array([tuple(o.matrix_world @ v.co) for o in rocket for v in o.data.vertices])
 lo, hi = pts.min(0), pts.max(0)

@@ -5,7 +5,7 @@
     "licence": {
       "name": "CC0 1.0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0: reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre and the tuna are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+      "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0, and five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA 3D Resources, free of copyright): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the five Wonders made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
     }
   },
   "date": "22 November 2026",
@@ -570,7 +570,7 @@
       "note": "Made in Blender 4.5 from a script, tools/made/dna.py, which builds this file exactly; not made with AI.",
       "made": "built in Blender by tools/made/dna.py: a stepped stone plinth with a bronze and a silver strand and coloured base pairs",
       "file": "tools/made/dna.py's output",
-      "sha256": "398bd4433c0e34012f10075c395ba25138a79963a4f2e9f51adf63bd0c69fee7"
+      "sha256": "4d6fbb5b2f8c0be035aaffe2b86885035b4314d191e59320e6f1dbbf474f4810"
     },
     "made-trinity": {
       "work": "The Trinity test site for the Manhattan Project (made for civ.one)",
@@ -583,7 +583,7 @@
       "note": "Made in Blender 4.5 from a script, tools/made/trinity.py, which builds this file exactly; not made with AI.",
       "made": "built in Blender by tools/made/trinity.py: a scorched square round ground zero, the shot tower's footings and the obelisk, bunkers, sheds and observation towers",
       "file": "tools/made/trinity.py's output",
-      "sha256": "760a6551a96bd008b07a69372726796ec3d495739f27fa76f8601713170aa57a"
+      "sha256": "2de2812940f82f43b51cc60b4452c829ca1087f382eb36ed41b45de84a8a8bab"
     },
     "made-seti": {
       "work": "A radio telescope for SETI, after the Green Bank Telescope (made for civ.one)",
@@ -596,7 +596,7 @@
       "note": "Made in Blender 4.5 from a script, tools/made/seti.py, which builds this file exactly; not made with AI.",
       "made": "built in Blender by tools/made/seti.py: a great dish tipped up on a wheeled alidade, its feed arm curving over it",
       "file": "tools/made/seti.py's output",
-      "sha256": "fd1b366835b6ab8fcc3c4f000b49a2be26e3ed0b6afa8680461f96667a27e87b"
+      "sha256": "98ccfc96fcc6a2a0829a16e8a1c9da283cceb793e83fa1d4d1c5f189f3399e00"
     },
     "made-un": {
       "work": "The United Nations headquarters for the United Nations (made for civ.one)",
@@ -609,20 +609,20 @@
       "note": "Made in Blender 4.5 from a script, tools/made/un.py, which builds this file exactly; not made with AI.",
       "made": "built in Blender by tools/made/un.py: the Secretariat's glass slab, the General Assembly and its dome, and a row of flags",
       "file": "tools/made/un.py's output",
-      "sha256": "ef2be67bdd81c8afcc91864811dc85d36256e654b6a8f8a5216da628cbed3d56"
+      "sha256": "d4b6e4437dc8c303548816c7e0f3cac9587e7c2872d5540c63660d0a6c206285"
     },
     "made-apollo": {
       "work": "A Saturn V on its pad for the Apollo Program (made for civ.one, with NASA's Saturn V)",
-      "author": "dom111",
-      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "author": "dom111, with NASA's Saturn V (NASA 3D Resources)",
+      "url": "https://science.nasa.gov/3d-resources/saturn-v/",
       "licence": {
         "name": "CC0 1.0",
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
-      "note": "Made in Blender 4.5 from a script, tools/made/apollo.py, which builds this file exactly (from Saturn V.glb, sha256 6c44497bce54ee0b09d0edb8e33a6f484762a320dab1c54b383e434f5bba06b5); not made with AI. Its rocket is NASA's Saturn V from NASA's 3D Resources (https://science.nasa.gov/3d-resources/saturn-v/), which NASA publishes free and without copyright; its navy band is repainted white. The rest is mine.",
+      "note": "Made in Blender 4.5 from a script, tools/made/apollo.py, which builds this file exactly (from Saturn V.glb, sha256 6c44497bce54ee0b09d0edb8e33a6f484762a320dab1c54b383e434f5bba06b5); not made with AI. Its rocket is NASA's Saturn V, cut down to about 6,000 triangles, from NASA's 3D Resources (https://science.nasa.gov/3d-resources/saturn-v/), which NASA publishes free and without copyright; its navy band is repainted white. The rest is mine.",
       "made": "built in Blender by tools/made/apollo.py: NASA's Saturn V on a Mobile Launcher beside a red umbilical tower, on a concrete pad",
       "file": "tools/made/apollo.py's output",
-      "sha256": "2e6441a32aacaaf27253fe5266d32deb94fd92e4ba6794b6b7f77fbba0a46598"
+      "sha256": "82831794c2fb5dd2f8e94b1dad6a042a942dc78af2927c63f49dd15568d458cb"
     }
   },
   "models": {
@@ -28346,7 +28346,7 @@
         "size": 149.6,
         "turn": 0
       },
-      "budget": 8100,
+      "budget": 8000,
       "made": "made in Blender; baked"
     }
   },

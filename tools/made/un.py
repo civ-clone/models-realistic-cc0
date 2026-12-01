@@ -1,6 +1,6 @@
 """The United Nations as its New York headquarters: the Secretariat's tall glass slab with its marble end walls, the
-low General Assembly building beside it with its shallow dome, and a row of flagpoles in front. Blender z up; the
-front faces -y (the export's +z). Args after --: OUT.glb"""
+low General Assembly building beside it with its shallow dome, and a row of flagpoles in front, their flags hanging
+still. Blender z up; the front faces -y (the export's +z). Args after --: OUT.glb"""
 import bpy, sys, math, os
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__)); from common import *
@@ -43,7 +43,7 @@ for poly in s.data.polygons:
     else:
         poly.material_index = 1
 box('secretariat_cap', (W + 1.0, D + 1.0, 3.0), (cx, cy, 1.0 + H + 1.5), roof)
-# the General Assembly: a long low building with a concave front, and its shallow dome
+# the General Assembly: a long low building, and its shallow dome
 ga_x, ga_y = 45.0, -25.0
 box('assembly', (90.0, 40.0, 24.0), (ga_x, ga_y, 13.0), marble)
 box('assembly_roof', (92.0, 42.0, 2.0), (ga_x, ga_y, 26.0), roof)
@@ -51,11 +51,11 @@ bpy.ops.mesh.primitive_uv_sphere_add(segments=24, ring_count=8, radius=14.0, loc
 d = bpy.context.object; d.name = 'dome'; d.scale = (1, 1, 0.45); bpy.ops.object.transform_apply(scale=True); d.data.materials.append(copper)
 # the conference building: a long low block joining them by the river side
 box('conference', (70.0, 18.0, 14.0), (5.0, 48.0, 8.0), stone)
-# the flagpoles along the front
+# the flagpoles along the front, each flag hanging still from its pole's top, as on a day with no wind
 pole = mat('pole', (0.75, 0.75, 0.75), 0.4, 0.8)
 cols = [(0.8, 0.2, 0.2), (0.2, 0.35, 0.75), (0.95, 0.8, 0.2), (0.2, 0.6, 0.3), (0.95, 0.95, 0.95)]
 for i in range(16):
     x = -85.0 + i * 8.5
     rod(f'pole{i}', (x, -55.0, 1.0), (x, -55.0, 16.0), 0.25, pole, verts=6)
-    box(f'flag{i}', (3.6, 0.2, 2.4), (x + 1.9, -55.0, 14.6), mat(f'flag{i % 5}', cols[i % 5], 0.8))
+    box(f'flag{i}', (1.2, 0.15, 3.4), (x + 0.85, -55.0, 14.2), mat(f'flag{i % 5}', cols[i % 5], 0.8))
 export(out)

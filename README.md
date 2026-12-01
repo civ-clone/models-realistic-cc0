@@ -6,7 +6,8 @@ Realistic units, animals for its specials and some of its Wonders, for [civ.one]
 Most of these I made for civ.one in [Meshy](https://www.meshy.ai): from each text prompt, Meshy made an image with
 Google's Nano Banana, then a model from the image. The rest are three Meshy community models (the Frigate, the Settlers'
 shovel and the bison), a molotov from OpenGameArt, the Cavalry's sabre from Poly Haven and a scan of a yellowfin tuna
-from Sketchfab, all CC0. All but the molotov, the sabre and the tuna are made with AI, and each file says so. The set
+from Sketchfab, all CC0, and five Wonders I made in Blender (below). All but the molotov, the sabre, the tuna and those
+five Wonders are made with AI, and each file says so. The set
 draws 20 unit types: Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons,
 Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also
 draws the animals of five specials: horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the

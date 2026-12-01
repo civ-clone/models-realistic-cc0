@@ -15,6 +15,9 @@ ys, xs = np.mgrid[0:size, 0:size]
 x = (xs + 0.5) / size * W - W / 2 - gz[0]; y = (ys + 0.5) / size * D - D / 2 - gz[1]
 rng = np.random.default_rng(1945)
 noise = sum(np.repeat(np.repeat(rng.random((size // k, size // k)), k, 0), k, 1) / (i + 1) for i, k in enumerate((64, 32, 16, 8, 4)))
+# blurred, so its blocks don't show as a checker
+for _ in range(6):
+    noise = sum(np.roll(np.roll(noise, dy, 0), dx, 1) for dy in (-2, 0, 2) for dx in (-2, 0, 2)) / 9
 noise = (noise - noise.mean()) / noise.std()
 a = np.arctan2(y, x)
 r = np.hypot(x, y) + 1.6 * np.sin(7 * a) + 1.2 * noise

@@ -7,7 +7,7 @@
  "licence": {
   "name": "CC0 1.0",
   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0: reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre and the tuna are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+  "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0, and five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA 3D Resources, free of copyright): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the five Wonders made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
  },
  "credits": [
   {
@@ -68,6 +68,15 @@
    "work": "CC0 キハダ 🐟 Yellowfin Tuna, Thunnus albacares",
    "author": "ffish.asia / floraZia.com",
    "url": "https://sketchfab.com/3d-models/cc0-yellowfin-tuna-thunnus-albacares-d4eeea976932414d91fc786ce6cec547",
+   "licence": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "work": "A Saturn V on its pad for the Apollo Program (made for civ.one, with NASA's Saturn V)",
+   "author": "dom111, with NASA's Saturn V (NASA 3D Resources)",
+   "url": "https://science.nasa.gov/3d-resources/saturn-v/",
    "licence": {
     "name": "CC0 1.0",
     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -956,7 +965,7 @@
   },
   "dna": {
    "file": "models/dna.glb",
-   "sha256": "41e4f9f3373502fbd3551ed8767399db1500f7d9574fecede9fe8444c8f7c766",
+   "sha256": "198224690bd4d83186b4b09cba7932c408ef43dda444bb4dba4a1db3ea07f5ec",
    "extent": {
     "across": [
      -3.5,
@@ -976,7 +985,7 @@
   },
   "trinity": {
    "file": "models/trinity.glb",
-   "sha256": "b145aa9055b970b04a61e1bcf3d147782c05896f0296ec7bceff4d84260daf60",
+   "sha256": "c55c41a0f4ac855db9aea84f2b3b8c7652c0f8f0415dbe9ba3cd1e6030706c8b",
    "extent": {
     "across": [
      -30.0,
@@ -996,7 +1005,7 @@
   },
   "seti": {
    "file": "models/seti.glb",
-   "sha256": "f914cf3a1dfe0ff686dff19a46b524f5332afa681cd840e6aa86de9b368160de",
+   "sha256": "a46656125fc81e1463d411fdffcc7a89cf0f0bd77a0c4e8ff663ae1bcec31b19",
    "extent": {
     "across": [
      -50.0,
@@ -1008,7 +1017,7 @@
     ],
     "height": 117.426
    },
-   "triangles": 2092,
+   "triangles": 3072,
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
@@ -1016,7 +1025,7 @@
   },
   "un": {
    "file": "models/un.glb",
-   "sha256": "10475dacddf9e64378f1286cfeecad71a3e169a87f3ba64f2e390f7c1824c72a",
+   "sha256": "d504c5a7de216ac66bf8d3d89e40a4eae55b8bb27b8be00cf62e75dfa11f112b",
    "extent": {
     "across": [
      -95.0,
@@ -1036,21 +1045,21 @@
   },
   "apollo": {
    "file": "models/apollo.glb",
-   "sha256": "7330641107391bb1a9ac486b3b96558049c9b07be7f8d0e563961a1ceb0a1566",
+   "sha256": "0658959c2f632cb99d7e4b7e3dfa6858c49b451ef5e2db844bb0e486231e2ffa",
    "extent": {
     "across": [
-     -55.043,
-     55.043
+     -55.0,
+     55.0
     ],
     "along": [
-     -45.035,
-     45.035
+     -45.0,
+     45.0
     ],
     "height": 149.6
    },
-   "triangles": 8010,
+   "triangles": 6927,
    "from": [
-    "https://github.com/civ-clone/models-realistic-cc0"
+    "https://science.nasa.gov/3d-resources/saturn-v/"
    ],
    "made": "made in Blender; baked"
   }
