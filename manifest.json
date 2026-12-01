@@ -1062,6 +1062,66 @@
     "https://science.nasa.gov/3d-resources/saturn-v/"
    ],
    "made": "made in Blender; baked"
+  },
+  "leonardos-workshop": {
+   "file": "models/leonardos-workshop.glb",
+   "sha256": "58f568e1283f59cc789625c4cc5310885901149500bf830f8b137a3282e24961",
+   "extent": {
+    "across": [
+     -7.589,
+     7.589
+    ],
+    "along": [
+     -5.453,
+     5.453
+    ],
+    "height": 16.0
+   },
+   "triangles": 7966,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "generated; rewrapped"
+  },
+  "great-gate": {
+   "file": "models/great-gate.glb",
+   "sha256": "d63da4b3c90d8ed5fd10e9d74ee13df9f9e5229b3bf38151b568ab66ec46d25f",
+   "extent": {
+    "across": [
+     -13.835,
+     13.835
+    ],
+    "along": [
+     -5.86,
+     5.86
+    ],
+    "height": 21.0
+   },
+   "triangles": 8000,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "generated; rewrapped"
+  },
+  "trading-house": {
+   "file": "models/trading-house.glb",
+   "sha256": "6c81e288419facf04f013caa29d72def26f70cfc9d51b9194f68bd4e590e99cc",
+   "extent": {
+    "across": [
+     -14.308,
+     14.308
+    ],
+    "along": [
+     -6.975,
+     6.975
+    ],
+    "height": 24.0
+   },
+   "triangles": 7992,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "generated; rewrapped"
   }
  },
  "names": {
@@ -1106,7 +1166,10 @@
    "ManhattanProject": "trinity",
    "SetiProgram": "seti",
    "UnitedNations": "un",
-   "ApolloProgram": "apollo"
+   "ApolloProgram": "apollo",
+   "LeonardosWorkshop": "leonardos-workshop",
+   "IsaacNewtonsCollege": "great-gate",
+   "AdamSmithsTradingCompany": "trading-house"
   }
  }
 }

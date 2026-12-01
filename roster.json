@@ -628,6 +628,54 @@
       "file": "tools/made/apollo.py's output",
       "sha256": "82831794c2fb5dd2f8e94b1dad6a042a942dc78af2927c63f49dd15568d458cb",
       "ai": false
+    },
+    "generated-leonardos-workshop": {
+      "work": "A Florentine workshop for Leonardo's Workshop (generated for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Generated in Meshy (meshy.ai) on a paid plan, so mine under Meshy's terms, and dedicated to the public domain. Made with AI.",
+      "ai": true,
+      "generated": true,
+      "made": "an image from the prompt with Nano Banana, then Meshy 7.5 image to 3D (High Detail, Ultra 2K, 2K texture)",
+      "prompt": "Leonardo da Vinci's workshop as a single freestanding Renaissance building in Florence: a two-storey Tuscan bottega of pale ochre stucco and grey pietra serena stone, wide round-arched workshop openings on the ground floor with wooden doors, small square windows with green shutters above, a shallow terracotta tile roof with deep eaves, and a covered roof loggia with slender columns. Whole building visible, three-quarter view from the front and slightly above, on a plain light grey background. Isolated architectural miniature, flat bottom, no ground plane, solid enclosed walls, daytime lighting, no people, no street. Realistic, sharp detail.",
+      "file": "the generated GLB, kept by me, not published",
+      "sha256": "0f80336ffae340b16a8dab7635ab3a2a2bb3f0b2877cc0c8994d707c3cc6b989"
+    },
+    "generated-great-gate": {
+      "work": "Trinity College's Great Gate for Isaac Newton's College (generated for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Generated in Meshy (meshy.ai) on a paid plan, so mine under Meshy's terms, and dedicated to the public domain. Made with AI.",
+      "ai": true,
+      "generated": true,
+      "made": "an image from the prompt with Nano Banana, then Meshy 7.5 image to 3D (High Detail, Ultra 2K, 2K texture)",
+      "prompt": "The Great Gate of Trinity College, Cambridge, for Isaac Newton's College, as a single freestanding building: a Tudor brick gatehouse of warm red brick with pale stone dressings, four tall octagonal corner turrets with battlements, a large arched gateway with heavy wooden doors, a stone statue niche and coat of arms above the arch, oriel windows, and short two-storey brick ranges with stone mullioned windows and crenellated parapets to either side. Whole building visible, three-quarter view from the front and slightly above, on a plain light grey background. Isolated architectural miniature, flat bottom, no ground plane, solid enclosed walls, daytime lighting, no people, no street.",
+      "file": "the generated GLB, kept by me, not published",
+      "sha256": "04af63d7e07a62f08e015050476154f6adb260e991f9a888e130f7bc3ac299b3"
+    },
+    "generated-trading-house": {
+      "work": "A trading company's house for Adam Smith's Trading Co. (generated for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Generated in Meshy (meshy.ai) on a paid plan, so mine under Meshy's terms, and dedicated to the public domain. Made with AI.",
+      "ai": true,
+      "generated": true,
+      "made": "an image from the prompt with Nano Banana, then Meshy 7.5 image to 3D (High Detail, Ultra 2K, 2K texture)",
+      "prompt": "An 18th-century London trading company's headquarters, like East India House, for Adam Smith's Trading Company, as a single freestanding building: a grand Georgian Palladian facade of pale Portland stone, a central portico of six tall Ionic columns under a triangular pediment with a carved coat of arms, a statue of Britannia on the pediment's peak, rows of tall sash windows, a balustraded parapet, and a small clock cupola on the slate roof. Whole building visible, three-quarter view from the front and slightly above, on a plain light grey background. Isolated architectural miniature, flat bottom, no ground plane, solid enclosed walls, daytime lighting, no people, no street. Realistic, sharp detail.",
+      "file": "the generated GLB, kept by me, not published",
+      "sha256": "16f9137acfab2ccfc5ffffb44f1e74178a7727c2db31c189b0581e6f1a1ca060"
     }
   },
   "models": {
@@ -28353,6 +28401,66 @@
       },
       "budget": 8000,
       "made": "made in Blender; baked"
+    },
+    "leonardos-workshop": {
+      "units": [],
+      "wonders": [
+        "LeonardosWorkshop"
+      ],
+      "source": "generated-leonardos-workshop",
+      "cut": {
+        "mode": "rewrap",
+        "tris": 8000,
+        "texture": 1024,
+        "depth": 8
+      },
+      "stage": {
+        "measure": "height",
+        "size": 16.0,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "generated; rewrapped"
+    },
+    "great-gate": {
+      "units": [],
+      "wonders": [
+        "IsaacNewtonsCollege"
+      ],
+      "source": "generated-great-gate",
+      "cut": {
+        "mode": "rewrap",
+        "tris": 8000,
+        "texture": 1024,
+        "depth": 8
+      },
+      "stage": {
+        "measure": "height",
+        "size": 21.0,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "generated; rewrapped"
+    },
+    "trading-house": {
+      "units": [],
+      "wonders": [
+        "AdamSmithsTradingCompany"
+      ],
+      "source": "generated-trading-house",
+      "cut": {
+        "mode": "rewrap",
+        "tris": 8000,
+        "texture": 1024,
+        "depth": 8
+      },
+      "stage": {
+        "measure": "height",
+        "size": 24.0,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "generated; rewrapped"
     }
   },
   "extras": {}
