@@ -30,14 +30,14 @@ for k in range(9):  # planks across
 box('stain', (1.1, 0.9, 0.01), (0.15, -0.1, DECK + 0.005), oil, rot=0.4)
 
 # The derrick: four legs leaning in to a crown block, girts and diagonal braces between them on each side.
-H = 7.0; base = 1.0; top = 0.25
+H = 6.0; base = 1.0; top = 0.25
 legs = [(sx, sy) for sx in (-1, 1) for sy in (-1, 1)]
 def at(sx, sy, z):
     w = base + (top - base) * z / H
     return V((sx * w, sy * w, DECK + z))
 for sx, sy in legs:
     rod('leg', at(sx, sy, 0), at(sx, sy, H), 0.07, timber, verts=6)
-levels = [0.0, 1.8, 3.5, 5.0, 6.1, H]
+levels = [0.0, 1.5, 3.0, 4.3, 5.3, H]
 sides = [((-1, -1), (1, -1)), ((1, -1), (1, 1)), ((1, 1), (-1, 1)), ((-1, 1), (-1, -1))]
 for i, z in enumerate(levels[1:], 1):
     for a, b in sides:

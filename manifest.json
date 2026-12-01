@@ -1205,17 +1205,17 @@
   },
   "swamp-derrick": {
    "file": "models/swamp-derrick.glb",
-   "sha256": "e23ba92af3e565ac20e43898d3a0208c5cdba5ab3dc87b2a8e6ede61f2c145e1",
+   "sha256": "5231a68fc45115f166ed28843dddf3c562acb2630554cd1a493f0870bcff7d1b",
    "extent": {
     "across": [
-     -2.714,
-     2.714
+     -2.708,
+     2.708
     ],
     "along": [
-     -2.392,
-     2.392
+     -2.388,
+     2.388
     ],
-    "height": 7.8
+    "height": 6.8
    },
    "triangles": 1503,
    "from": [

@@ -744,7 +744,7 @@
       "note": "Made in Blender 4.5 from a script, tools/made/swamp_oil.py, which builds this file exactly; not made with AI.",
       "made": "built in Blender by tools/made/swamp_oil.py: a timber derrick on a plank platform on piles, an engine shed, a pipe and reeds",
       "file": "tools/made/swamp_oil.py's output",
-      "sha256": "bf1f38cca55771c120667fb4d089b39ab425ff94bab6058d8e4cadc86ad08d7f",
+      "sha256": "1c03b1256f05bed11ea54a3d2dc9c88c5a0b487345497a04f05ae9f211ce5589",
       "ai": false
     }
   },
@@ -28621,7 +28621,7 @@
       },
       "stage": {
         "measure": "height",
-        "size": 7.8,
+        "size": 6.8,
         "turn": 0
       },
       "budget": 1600,
