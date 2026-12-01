@@ -713,7 +713,8 @@ def check_build_entry(where, e, allowed, sources, member=False):
             problem(f'{where}.stage: mirror should be true or false, and not for a model that keeps its hierarchy')
         if not isinstance(st.get('centre', False), bool) or (st.get('centre') and 'draught' in st):
             problem(f'{where}.stage: centre should be true or false, and not with a draught')
-        if 'clip' in st and (not number(st['clip'], 0) or st['clip'] >= 1 or set(st) & {'keep', 'draught', 'centre'}):
+        if 'clip' in st and (not number(st['clip'], 0) or st['clip'] >= 1 or st.get('keep') or 'draught' in st
+                             or st.get('centre')):
             problem(f'{where}.stage: clip should be a share of its height over 0 and under 1, and not with keep, '
                     'draught or centre')
         if 'tint' in st:
