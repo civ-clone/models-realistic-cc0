@@ -1,6 +1,6 @@
 # models-realistic-cc0
 
-Realistic units, and animals for its specials, for [civ.one](https://civ.one)'s 3D map, under
+Realistic units, animals for its specials and some of its Wonders, for [civ.one](https://civ.one)'s 3D map, under
 [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 Most of these I made for civ.one in [Meshy](https://www.meshy.ai): from each text prompt, Meshy made an image with
@@ -10,7 +10,9 @@ from Sketchfab, all CC0. All but the molotov, the sabre and the tuna are made wi
 draws 20 unit types: Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons,
 Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also
 draws the animals of five specials: horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the
-tundra), foxes (Furs) and tuna (Fish).
+tundra), foxes (Furs) and tuna (Fish). And it draws three Wonders, generated as the units are: St. Peter's Basilica
+(Michelangelo's Chapel), the Doge's Palace (Marco Polo's Embassy) and Leipzig's St. Thomas Church (J.S. Bach's
+Cathedral), each laid on its site in a city as the map lays a Wonder: still and as it is, sized to the site.
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D
@@ -24,13 +26,15 @@ map draws each type from one set.
   molotov, rifle, musket, sabre or carbine. The Settlers, a group, have one for each member: the man, the woman and the
   boy (512 px), the man's shovel and the cart's wheel (256 px) and the cart (1024 px). Each was cut down to its budget
   where it was over (2,000 triangles for a person, 3,000 for a rider, 4,500 for the Settlers, 2,500 for an aircraft,
-  3,500 for a ship, and 300 to 1,000 for an animal), and its colour baked into the texture. Each carries its credit in
-  `asset.copyright`, and its credit, licence and what was done to it in `asset.extras`.
+  3,500 for a ship, 300 to 1,000 for an animal and 8,000 for a Wonder), and its colour baked into the texture. Each
+  carries its credit in `asset.copyright`, and its credit, licence and what was done to it in `asset.extras`.
 - **Standing and floating:** a model stands on its origin, centred across and along, at its real size in metres (a
-  group, the Settlers, stands where its members are placed about it). A ship floats with its origin at the waterline,
-  its draught under it (`extent.draught`). A fish, the tuna, has its origin at its middle (`centre`), as the map's
-  shoals swim and leap about it, so half its height is under it (`extent.draught` too).
-- **The owner's colour:** each model takes its owner's colour on one part, as models-0ad and models-cimpletoon do:
+  Wonder at its real height, its footprint as it came; a group, the Settlers, stands where its members are placed
+  about it). A ship floats with its origin at the waterline, its draught under it (`extent.draught`). A fish, the tuna,
+  has its origin at its middle (`centre`), as the map's shoals swim and leap about it, so half its height is under it
+  (`extent.draught` too).
+- **The owner's colour:** each unit's model takes its owner's colour on one part, as models-0ad and models-cimpletoon
+  do (the animals and the Wonders are drawn as they are):
   - **people and riders:** their coat, jacket or other main garment, the Cavalry's and Dragoons' saddle cloths, the
     Knight's caparison, the Crusader's surcoat, caparison and shield, and the Settlers' load;
   - **sailing ships:** their sails;
@@ -231,7 +235,7 @@ map draws each type from one set.
   - which unit types each model draws (`names.unit`, by the engine's names for them), and which specials
     (`names.special`, by the engine's names for them, or as a special on a terrain of its own, `Tundra:Game`): one
     model, or a herd's models, drawn in turn (the three horses); and which Wonders (`names.wonder`, by the engine's
-    names for them, `Pyramids`; none here yet): one model each.
+    names for them, `JsBachsCathedral`): one model each.
 - **`roster.json`:** what's built, and how:
   - each source: its page, author and licence, where its file came from and that file's SHA-256, and, for the ones I
     made, the prompt; whether it's made with AI (`ai`), and with what where it isn't Meshy (`ai_with`);
