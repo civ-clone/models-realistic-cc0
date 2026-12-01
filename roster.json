@@ -510,6 +510,54 @@
       "ai": false,
       "file": "Sketchfab's GLB download (1k textures)",
       "sha256": "77c8521b4b8f4bdb9fb769dc1413c809d1b185645719ad3a7eff955c7b68a216"
+    },
+    "generated-st-peters": {
+      "work": "St. Peter's Basilica for Michelangelo's Chapel (generated for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Generated in Meshy (meshy.ai) on a paid plan, so mine under Meshy's terms, and dedicated to the public domain. Made with AI.",
+      "ai": true,
+      "generated": true,
+      "made": "an image from the prompt with Nano Banana, then Meshy 7.5 image to 3D (High Detail, Ultra 2K, 2K texture)",
+      "prompt": "St. Peter's Basilica in Rome as a single freestanding building: Michelangelo's great ribbed dome on its tall drum with its lantern, two smaller side domes, and the wide travertine front facade with giant columns and statues along the top. Whole building visible, three-quarter view from the front and slightly above, on a plain light grey background. No square, no colonnade, no people, no ground clutter. Realistic architectural scale model, even soft lighting, sharp detail.",
+      "file": "the generated GLB, kept by me, not published",
+      "sha256": "4b6cb587adae892c189984a10340a23aaf362ae105e125f3d2502f6a36857ada"
+    },
+    "generated-doges-palace": {
+      "work": "The Doge's Palace for Marco Polo's Embassy (generated for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Generated in Meshy (meshy.ai) on a paid plan, so mine under Meshy's terms, and dedicated to the public domain. Made with AI.",
+      "ai": true,
+      "generated": true,
+      "made": "an image from the prompt with Nano Banana, then Meshy 7.5 image to 3D (High Detail, Ultra 2K, 2K texture)",
+      "prompt": "The Doge's Palace in Venice as a single freestanding building: Venetian Gothic, its upper walls in a pink and white diamond pattern with a few large pointed windows, two tiers of white pointed-arch arcades below (an open ground-floor portico and a loggia with quatrefoil tracery), a crenellated roofline with small spires, and the corner where its two long facades meet. Whole building visible, three-quarter view from a corner and slightly above, on a plain light grey background. No water, no square, no basilica, no people. Realistic architectural scale model, even soft lighting, sharp detail.",
+      "file": "the generated GLB, kept by me, not published",
+      "sha256": "a9a342bc43abf6e5425e88d4aa6f6d967e5547709f7d5d67add617674aba14e5"
+    },
+    "generated-thomaskirche": {
+      "work": "St. Thomas Church, Leipzig, for J.S. Bach's Cathedral (generated for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Generated in Meshy (meshy.ai) on a paid plan, so mine under Meshy's terms, and dedicated to the public domain. Made with AI.",
+      "ai": true,
+      "generated": true,
+      "made": "an image from the prompt with Nano Banana, then Meshy 7.5 image to 3D (High Detail, Ultra 2K, 2K texture)",
+      "prompt": "St. Thomas Church (Thomaskirche) in Leipzig as a single freestanding building: a late-Gothic hall church with pale cream rendered walls and tall pointed windows, a very steep high roof, and a single tall west tower with an octagonal upper stage and a baroque copper-green lantern cupola. Whole building visible, three-quarter view from the front and slightly above, on a plain light grey background. No square, no statue, no trees, no people. Realistic architectural scale model, even soft lighting, sharp detail.",
+      "file": "the generated GLB, kept by me, not published",
+      "sha256": "3b8f4ad6688fd4f6708443148d542cb4509b90a65088eff9736d90791e69d3c8"
     }
   },
   "models": {
@@ -28080,6 +28128,66 @@
       },
       "budget": 300,
       "made": "a stray cube dropped; rewrapped"
+    },
+    "st-peters": {
+      "units": [],
+      "wonders": [
+        "MichelangelosChapel"
+      ],
+      "source": "generated-st-peters",
+      "cut": {
+        "mode": "rewrap",
+        "tris": 8000,
+        "texture": 1024,
+        "depth": 8
+      },
+      "stage": {
+        "measure": "height",
+        "size": 136.6,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "rewrapped and simplified"
+    },
+    "doges-palace": {
+      "units": [],
+      "wonders": [
+        "MarcoPolosEmbassy"
+      ],
+      "source": "generated-doges-palace",
+      "cut": {
+        "mode": "rewrap",
+        "tris": 8000,
+        "texture": 1024,
+        "depth": 8
+      },
+      "stage": {
+        "measure": "height",
+        "size": 25.0,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "rewrapped and simplified"
+    },
+    "thomaskirche": {
+      "units": [],
+      "wonders": [
+        "JsBachsCathedral"
+      ],
+      "source": "generated-thomaskirche",
+      "cut": {
+        "mode": "rewrap",
+        "tris": 8000,
+        "texture": 1024,
+        "depth": 8
+      },
+      "stage": {
+        "measure": "height",
+        "size": 68.0,
+        "turn": 90
+      },
+      "budget": 8000,
+      "made": "rewrapped and simplified"
     }
   },
   "extras": {}

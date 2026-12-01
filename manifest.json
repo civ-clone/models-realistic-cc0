@@ -893,6 +893,66 @@
     "https://sketchfab.com/3d-models/cc0-yellowfin-tuna-thunnus-albacares-d4eeea976932414d91fc786ce6cec547"
    ],
    "made": "a stray cube dropped; rewrapped"
+  },
+  "st-peters": {
+   "file": "models/st-peters.glb",
+   "sha256": "0467ff91375a9ee2848b33181d8c5ddc223165c3e1133cbeae0d0bf383d6cd5e",
+   "extent": {
+    "across": [
+     -62.816,
+     62.816
+    ],
+    "along": [
+     -66.033,
+     66.033
+    ],
+    "height": 136.6
+   },
+   "triangles": 8000,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "rewrapped and simplified"
+  },
+  "doges-palace": {
+   "file": "models/doges-palace.glb",
+   "sha256": "87a1677be0ff3c8dfaaca671b301a0cbe15cb928227c220059b8afcf7162a8b2",
+   "extent": {
+    "across": [
+     -23.516,
+     23.516
+    ],
+    "along": [
+     -20.846,
+     20.846
+    ],
+    "height": 25.0
+   },
+   "triangles": 8000,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "rewrapped and simplified"
+  },
+  "thomaskirche": {
+   "file": "models/thomaskirche.glb",
+   "sha256": "46b70c5a3131513bc17ac628bb90fd6af5e61f253b6bf78689f192ca2305eb1f",
+   "extent": {
+    "across": [
+     -33.846,
+     33.846
+    ],
+    "along": [
+     -16.521,
+     16.521
+    ],
+    "height": 68.0
+   },
+   "triangles": 7997,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "rewrapped and simplified"
   }
  },
  "names": {
@@ -928,6 +988,11 @@
    "Tundra:Game": "caribou",
    "Furs": "fox",
    "Fish": "tuna"
+  },
+  "wonder": {
+   "MichelangelosChapel": "st-peters",
+   "MarcoPolosEmbassy": "doges-palace",
+   "JsBachsCathedral": "thomaskirche"
   }
  }
 }
