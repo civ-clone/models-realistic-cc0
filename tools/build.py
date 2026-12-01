@@ -206,33 +206,19 @@ class Blender:
                 with open(rig, 'w', encoding='utf-8') as f:
                     json.dump(entry['rig'], f)
                 self.run('rig.py', out, weights, rule, rig, rigged_path(out))
-        if 'clips' in entry:  # its source's own clips, staged as the model was
+        if 'clips' in entry:  # its source's own skeleton and clips, staged as the model was (blender/clips.py)
             info = json.load(open(os.path.join(os.path.dirname(staged), slug + '.json'), encoding='utf-8'))
-            # Its source's own skeleton (blender/clips.py), or, where its clips move its rigid parts as nodes (no skin),
-            #  its cut with its parts kept as nodes (blender/node_clips.py).
-            nodes = not glb_json(cut).get('skins')
             kept = os.path.join(self.work, 'kept', slug + '.glb')
             spec = os.path.join(self.work, 'kept', slug + '-stage.json')
             os.makedirs(os.path.dirname(kept), exist_ok=True)
             with open(spec, 'w', encoding='utf-8') as f:
-                json.dump({slug: {'src': cut if nodes else src, 'measure': entry['stage']['measure'],
-                                  'size': entry['stage']['size'], 'keep': True, 'matrix': info['matrix'],
-                                  'out': os.path.basename(kept)}}, f)
+                json.dump({slug: {'src': src, 'measure': entry['stage']['measure'], 'size': entry['stage']['size'],
+                                  'keep': True, 'matrix': info['matrix'], 'out': os.path.basename(kept)}}, f)
             self.run('normalise.py', spec, os.path.dirname(kept), slug)
             clips = os.path.join(self.work, 'kept', slug + '-clips.json')
             with open(clips, 'w', encoding='utf-8') as f:
                 json.dump({'pose': entry['stage'].get('pose'), 'clips': entry['clips']}, f)
-            if nodes:
-                self.run('node_clips.py', kept, clips, rigged_path(out))
-            else:
-                self.run('clips.py', out, kept, clips, rigged_path(out))
-
-
-def glb_json(path):
-    """A GLB's JSON chunk."""
-    with open(path, 'rb') as f:
-        head = f.read(20)
-        return json.loads(f.read(int.from_bytes(head[12:16], 'little')))
+            self.run('clips.py', out, kept, clips, rigged_path(out))
 
 
 def rigged_of(entry):
