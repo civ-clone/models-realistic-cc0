@@ -1042,13 +1042,54 @@ def same(a, b, path, tolerance):
     return close or (path == 'rotation' and all(abs(x + y) <= tolerance for x, y in zip(a, b)))
 
 
+def check_node_clipped(rel, entry, gltf, binary, static, static_bin):
+    """A model's rigged copy whose source moves its rigid parts as nodes (blender/node_clips.py): its parts as the cut
+    left them, with the roster's clips, each named for its role. Checks what civ.one's player and the static model
+    need of it, adding any problem."""
+    nodes = gltf['nodes']
+    anims = gltf.get('animations', [])
+    if sorted(a.get('name', '') for a in anims) != sorted(entry['clips']):
+        raise glb.Bad(f'its clips should be the roster\'s, each named for its role ({", ".join(sorted(entry["clips"]))})')
+    moved = {c['target']['node'] for a in anims for c in a['channels']}
+    names = [nodes[i].get('name') for i in sorted(moved)]
+    if None in names or '' in names:
+        raise glb.Bad('a node its clips move has no name, which the map plays a clip by')
+    clean = [re.sub(r'[\[\]\.:/]', '', re.sub(r'\s', '_', n.get('name', ''))) for n in nodes]  # as three.js cleans
+    if any(clean.count(clean[i]) > 1 for i in moved):
+        raise glb.Bad('two of its nodes\' names are alike once three.js takes out what it can\'t bind by ([].:/)')
+    if os.path.getsize(os.path.join(ROOT, 'models', rel)) > CLIP_BYTES:
+        raise glb.Bad(f'it\'s bigger than the {CLIP_BYTES:,} bytes the map asks of a special')
+    for a in anims:
+        times = sorted({t[0] if isinstance(t, (tuple, list)) else t for c in a['channels']
+                        for t in glb.accessor(gltf, binary, a['samplers'][c['sampler']]['input'])})
+        if not times or times[0] != 0:
+            raise glb.Bad(f'clip {a.get("name")} should start at 0')
+        length = times[-1]
+        if a.get('name') in LOOPS and not CLIP_LOOP[0] <= length <= CLIP_LOOP[1]:
+            raise glb.Bad(f'clip {a.get("name")} should run {CLIP_LOOP[0]} to {CLIP_LOOP[1]} s, as the map plays a loop')
+        if (len(times) - 1) / max(length, 1e-9) > CLIP_FPS + 1e-6:
+            raise glb.Bad(f'clip {a.get("name")} has more than {CLIP_FPS} keys a second, as the map asks of a special')
+    def tris(g, b):
+        return sum(len(glb.triangles(g, b, p)) for m, _ in glb.placed_meshes(g) for p in g['meshes'][m]['primitives'])
+    if tris(gltf, binary) != tris(static, static_bin):
+        raise glb.Bad(f'it should have models/{rel.split("/", 1)[1]}\'s triangles')
+    def data(g, b, i):
+        v = g['bufferViews'][i['bufferView']]
+        return b[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]
+    if [data(gltf, binary, i) for i in gltf.get('images', [])] != [data(static, static_bin, i) for i in static.get('images', [])]:
+        raise glb.Bad(f'its images should be models/{rel.split("/", 1)[1]}\'s')
+
+
 def check_clipped(rel, entry):
     """A model's rigged figure with its source's own clips (blender/clips.py): its model, bound to its source's
     skeleton where the model stands, with the roster's clips. Checks what civ.one's player and the static model need of
-    it, adding any problem."""
+    it, adding any problem. One whose source moves its parts as nodes is checked by check_node_clipped."""
     try:
         gltf, binary = glb.read(os.path.join(ROOT, 'models', rel))
         static, static_bin = glb.read(os.path.join(ROOT, 'models', rel.split('/', 1)[1]))
+        if not gltf.get('skins') and special_alone(entry):
+            check_node_clipped(rel, entry, gltf, binary, static, static_bin)
+            return
         nodes = gltf['nodes']
         skins = gltf.get('skins', [])
         if len(skins) != 1:
