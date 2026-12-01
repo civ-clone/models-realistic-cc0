@@ -153,7 +153,7 @@ MEMBER_NAME = re.compile(r'^[a-z][a-z0-9]*$')
 EXTRA = {'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'made'}
 SPLIT = {'chains', 'drop', 'keep', 'depth', 'mirror'}
 CUT = {'mode', 'tris', 'texture', 'depth', 'solidify', 'close'}
-STAGE = {'measure', 'size', 'turn', 'mirror', 'draught', 'centre', 'tint', 'pose', 'keep'}
+STAGE = {'measure', 'size', 'turn', 'mirror', 'draught', 'centre', 'tint', 'pose', 'keep', 'clip'}
 TINT = {'within', 'h', 's', 'v'}
 PROP = {'mode', 'source', 'options', 'cut'}
 OWNER = {'part', 'colours', 'within', 'without', 'sides', 'cut', 'share', 'smooth', 'light'}
@@ -713,6 +713,10 @@ def check_build_entry(where, e, allowed, sources, member=False):
             problem(f'{where}.stage: mirror should be true or false, and not for a model that keeps its hierarchy')
         if not isinstance(st.get('centre', False), bool) or (st.get('centre') and 'draught' in st):
             problem(f'{where}.stage: centre should be true or false, and not with a draught')
+        if 'clip' in st and (not number(st['clip'], 0) or st['clip'] >= 1 or st.get('keep') or 'draught' in st
+                             or st.get('centre')):
+            problem(f'{where}.stage: clip should be a share of its height over 0 and under 1, and not with keep, '
+                    'draught or centre')
         if 'tint' in st:
             check_tint(f'{where}.stage.tint', st['tint'], st)
     # whether it splits a piece off (not only dropping): None where check_split finds its rule malformed (said there)
@@ -722,8 +726,8 @@ def check_build_entry(where, e, allowed, sources, member=False):
         check_split(f'{where}.split', e['split'])
         if splits and 'prop' not in e and not e.get('piece'):
             problem(f'{where}: a piece split off should be put back as its prop')
-        if isinstance(st, dict) and set(st) & {'draught', 'keep', 'pose'}:
-            problem(f'{where}: split.py stages a figure as it stands, so its stage can\'t have draught, keep or pose')
+        if isinstance(st, dict) and set(st) & {'draught', 'keep', 'pose', 'clip'}:
+            problem(f'{where}: split.py stages a figure as it stands, so its stage can\'t have draught, keep, pose or clip')
     if 'piece' in e and not (e['piece'] is True and splits and 'prop' not in e):
         problem(f'{where}: piece (true) takes the piece a split cuts off (with chains) as the member, so it has no prop')
     if 'prop' in e and keys_ok(f'{where}.prop', e['prop'], PROP):
