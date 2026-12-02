@@ -626,7 +626,7 @@
       "note": "Made in Blender 4.5 from a script, tools/made/apollo.py, which builds this file exactly (from Saturn V.glb, sha256 6c44497bce54ee0b09d0edb8e33a6f484762a320dab1c54b383e434f5bba06b5); not made with AI. Its rocket is NASA's Saturn V, cut down to about 6,000 triangles, from NASA's 3D Resources (https://science.nasa.gov/3d-resources/saturn-v/), which NASA publishes free and without copyright (NASA content is not subject to copyright in the US); its navy band is repainted white. The rest is mine.",
       "made": "built in Blender by tools/made/apollo.py: NASA's Saturn V on a Mobile Launcher beside a red umbilical tower, on a concrete pad",
       "file": "tools/made/apollo.py's output",
-      "sha256": "4d32de042aefcb07849a73ce74cce65b287f82593a4fff9c0775cfd1129b72fa",
+      "sha256": "fb3af4f513fd2a0f853e6d1ca13b92ab24eeedcb8bd840ece9fc95106a81483d",
       "ai": false
     },
     "generated-leonardos-workshop": {
@@ -28491,7 +28491,7 @@
         "turn": 0
       },
       "budget": 8000,
-      "made": "generated; rewrapped"
+      "made": "generated; rewrapped, its specks dropped"
     },
     "great-gate": {
       "units": [],
@@ -28532,7 +28532,7 @@
         "turn": 0
       },
       "budget": 8000,
-      "made": "generated; rewrapped"
+      "made": "generated; rewrapped, its specks dropped"
     },
     "gold-quartz": {
       "units": [],
