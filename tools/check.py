@@ -1,19 +1,20 @@
 """check.py : checks the set against roster.json, as CI runs it. Standard library only.
 
 - **The roster** says only what build.py reads, with values of the right kind. Each model is named as civ.one's build
-  takes it (lowercase letters, digits and dashes), draws unit types the engine has, or specials civ.one's 3D map
-  draws (or both), or Wonders, or pond life, and is built from sources the roster lists, each with its page, licence, where its file came from
-  (and, for a zip, the GLB in it) and that file's SHA-256. Every source's licence is one this set's licence allows. A
-  source made with AI says so (`ai`), and with what where it isn't Meshy (`ai_with`, "" where its page doesn't say;
-  a generated one is Meshy's). A special is named by its feature, or by its feature on a terrain (`Tundra:Game`,
-  capitalised as the engine's terrains are), never `River`; a model that draws only specials has no scale of its own,
-  a fish's model is centred on its middle (`centre`), and a whale's floats at a draught. A Wonder is named as the
-  engine names it (`Pyramids`), and drawn by one model, which draws nothing else: it has no scale, owner's colour,
-  stance, rig or animations, as the map sizes it to its site and draws it still and as it is, and it stands on its
-  origin, the middle of its footprint, or floats at a draught where the map lays it at sea (the Colossus, Magellan's
-  and Darwin's), and not both. Pond life (`duck`) is drawn by one model each, which draws nothing else: it has no
-  scale, owner's colour, stance, rig or animations, as the map sizes it and bobs it on its ponds, and it floats with
-  its origin at the waterline: at a draught, or cut flat there, with nothing below it.
+  takes it (lowercase letters, digits and dashes), draws unit types the engine has, or specials civ.one's 3D map draws
+  (or both), or Wonders, or pond life, and is built from sources the roster lists, each with its page, licence, where
+  its file came from (and, for a zip, the GLB in it) and that file's SHA-256. Every source's licence is one this set's
+  licence allows. A source made with AI says so (`ai`), and with what where it isn't Meshy (`ai_with`, "" where its page
+  doesn't say; a generated one is Meshy's). A special is named by its feature, or by its feature on a terrain
+  (`Tundra:Game`, capitalised as the engine's terrains are), never `River`; a model that draws only specials has no
+  scale of its own, a fish's model is centred on its middle (`centre`), and a whale's floats at a draught. A Wonder is
+  named as the engine names it (`Pyramids`), and drawn by one model, which draws nothing else: it has no scale, owner's
+  colour, stance, rig or animations, as the map sizes it to its site and draws it still and as it is, and it stands on
+  its origin, the middle of its footprint, or floats at a draught where the map lays it at sea (the Colossus, Magellan's
+  and Darwin's), and not both. Pond life (`duck`) is drawn by one model each, which draws nothing else: it has no scale,
+  owner's colour, stance, rig or animations, as the map sizes it and bobs it on its ponds, and it floats with its origin
+  at the waterline: at a draught, or cut flat there, with nothing below it. It holds nothing (no prop), its texture is
+  no bigger than POND_TEXTURE and its budget no more than POND_BUDGET, as the map asks.
 - **The manifest** is the set as civ.one's library reads it: schema 1, kind `models`, the roster's id, name, licence
   (with the credit to show, `licence.attribution`) and scale, and its credits as build.py writes them. Its models are
   the roster's, no more and no fewer, and each unit type is drawn by one model, the one the roster says; each special
@@ -147,6 +148,7 @@ AT_SEA = {'Colossus', 'MagellansExpedition', 'DarwinsVoyage'}
 #  its origin at the waterline.
 POND = {'duck'}
 POND_TEXTURE = 1024  # the biggest texture a model of pond life has, as the map asks
+POND_BUDGET = 3000  # the most triangles a model of pond life has, as the map asks
 LICENCES = {
     'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
@@ -1876,6 +1878,8 @@ def main():
             cut_ = e.get('cut') if isinstance(e.get('cut'), dict) else {}
             if isinstance(cut_.get('texture'), int) and cut_['texture'] > POND_TEXTURE:
                 problem(f'{where}: a model of pond life\'s texture is no bigger than {POND_TEXTURE} px, as the map asks')
+            if isinstance(e.get('budget'), int) and e['budget'] > POND_BUDGET:
+                problem(f'{where}: a model of pond life has no more than {POND_BUDGET} triangles, as the map asks')
             stage_ = e.get('stage') if isinstance(e.get('stage'), dict) else {}
             if not ('draught' in stage_ or stage_.get('clip')) or stage_.get('centre'):
                 problem(f'{where}: pond life floats with its origin at the waterline, at its draught (stage.draught) or '
@@ -1883,6 +1887,8 @@ def main():
         for w in wonders:
             if not isinstance(w, str) or w not in WONDERS:
                 problem(f'{where}: {w!r} is not one of the Wonders civ.one\'s 3D map lays on a site')
+            elif raised.get(w) == mid:
+                problem(f'{where}: names {w} twice')
             elif w in raised:
                 problem(f'{where}: {w} is already drawn by {raised[w]}')
             else:

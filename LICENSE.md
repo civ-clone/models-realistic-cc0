@@ -5,18 +5,19 @@ This repository holds two kinds of work under two licences.
 ## The models: CC0 1.0
 
 `models/`, `manifest.json` and `CREDITS.md` are dedicated to the public domain under the Creative Commons CC0 1.0
-Universal Public Domain Dedication: https://creativecommons.org/publicdomain/zero/1.0/
+Universal Public Domain Dedication: https://creativecommons.org/publicdomain/zero/1.0/ (all but NASA's Saturn V, below,
+which isn't mine to dedicate).
 
 They come from these sources, all CC0 but NASA's Saturn V, which NASA publishes free of copyright in the US:
 - **Made for civ.one:** I generated these in [Meshy](https://www.meshy.ai) on a paid plan: from each text prompt,
   Meshy made an image with Google's Nano Banana, then a model from the image. Meshy's terms (section 3.2) make what I
   generate on a paid plan mine, and I dedicate them to the public domain. They're made with AI.
-- **Four Meshy community models:** the Frigate is a post on Meshy's community, CC0 under section 3.3 of Meshy's Terms
-  of Service (as updated on 19 September 2026), as the post's own record says. The Settlers' shovel, "Worn Iron Digging
-  Shovel", by Nope, the bison by miguel.parra2000.mp (a post with no title, its page titled by its prompt,
-  "Hyper-realistic 3D model of an American bison…") and the mallard by simon (a post with no title too, its page
-  titled by its prompt, "I photorealistic male mallard peacefully swimming…") are posts their authors dedicated to the
-  public domain under CC0, as their pages and their records say. All four are made with AI.
+- **Four Meshy community models:** the Frigate, and the mallard by simon (a post with no title, its page titled by its
+  prompt, "I photorealistic male mallard peacefully swimming…"), are posts on Meshy's community, CC0 under section 3.3
+  of Meshy's Terms of Service (as updated on 19 September 2026), as the posts' own records say. The Settlers' shovel,
+  "Worn Iron Digging Shovel", by Nope, and the bison by miguel.parra2000.mp (a post with no title, its page titled by
+  its prompt, "Hyper-realistic 3D model of an American bison…"), are posts their authors dedicated to the public domain
+  under CC0, as their pages and their records say. All four are made with AI.
 - **Lowpoly Molotov:** by [Lucian Pavel](https://opengameart.org/content/lowpoly-molotov) on OpenGameArt, CC0.
 - **Wooden Handle Saber:** by Ulan Cabanilla on [Poly Haven](https://polyhaven.com/a/wooden_handle_saber), CC0, for
   the Cavalry.
@@ -56,7 +57,8 @@ You may use, change and share them, for any purpose, with no conditions. A credi
 [CREDITS.md](CREDITS.md) lists every source.
 
 CC0 covers only the rights that I, and the other sources' authors, hold. It grants nothing in anyone else's designs or
-trademarks, such as those of the real aircraft and ships some of these depict.
+trademarks, such as those of the real aircraft and ships some of these depict. NASA's Saturn V, the Apollo Program's
+rocket, isn't dedicated under CC0: NASA publishes it free of copyright in the US.
 
 ## The tools: MIT
 
