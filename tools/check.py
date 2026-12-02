@@ -2,7 +2,7 @@
 
 - **The roster** says only what build.py reads, with values of the right kind. Each model is named as civ.one's build
   takes it (lowercase letters, digits and dashes), draws unit types the engine has, or specials civ.one's 3D map
-  draws (or both), and is built from sources the roster lists, each with its page, licence, where its file came from
+  draws (or both), or Wonders, or pond life, and is built from sources the roster lists, each with its page, licence, where its file came from
   (and, for a zip, the GLB in it) and that file's SHA-256. Every source's licence is one this set's licence allows. A
   source made with AI says so (`ai`), and with what where it isn't Meshy (`ai_with`, "" where its page doesn't say;
   a generated one is Meshy's). A special is named by its feature, or by its feature on a terrain (`Tundra:Game`,
@@ -146,6 +146,7 @@ AT_SEA = {'Colossus', 'MagellansExpedition', 'DarwinsVoyage'}
 # What civ.one's 3D map draws on its ponds, by the names its manifest's `names.pond` keys: each floats on the water,
 #  its origin at the waterline.
 POND = {'duck'}
+POND_TEXTURE = 1024  # the biggest texture a model of pond life has, as the map asks
 LICENCES = {
     'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
@@ -1856,8 +1857,10 @@ def main():
             problem(f'{where}: units should be a list of unit types (empty where it draws specials, Wonders or pond life)')
             specials = []
         for k in pond:
-            if k not in POND:
+            if not isinstance(k, str) or k not in POND:
                 problem(f'{where}: {k!r} is not pond life civ.one\'s 3D map draws')
+            elif floats.get(k) == mid:
+                problem(f'{where}: names {k} twice')
             elif k in floats:
                 problem(f'{where}: {k} is already drawn by {floats[k]}')
             else:
@@ -1870,17 +1873,21 @@ def main():
                            ('clips', 'the map bobs it itself'), ('prop', 'it holds nothing')):
                 if k in e:
                     problem(f'{where}: a model of pond life has no {k}: {why}')
+            cut_ = e.get('cut') if isinstance(e.get('cut'), dict) else {}
+            if isinstance(cut_.get('texture'), int) and cut_['texture'] > POND_TEXTURE:
+                problem(f'{where}: a model of pond life\'s texture is no bigger than {POND_TEXTURE} px, as the map asks')
             stage_ = e.get('stage') if isinstance(e.get('stage'), dict) else {}
             if not ('draught' in stage_ or stage_.get('clip')) or stage_.get('centre'):
                 problem(f'{where}: pond life floats with its origin at the waterline, at its draught (stage.draught) or '
                         f'cut flat there (stage.clip)')
         for w in wonders:
-            if w not in WONDERS:
+            if not isinstance(w, str) or w not in WONDERS:
                 problem(f'{where}: {w!r} is not one of the Wonders civ.one\'s 3D map lays on a site')
             elif w in raised:
                 problem(f'{where}: {w} is already drawn by {raised[w]}')
             else:
                 raised[w] = mid
+        wonders = [w for w in wonders if isinstance(w, str)]
         if wonders and (e.get('units') or specials):
             problem(f'{where}: a Wonder\'s model draws only Wonders, as the map lays it on its site')
         if wonders:
@@ -1995,6 +2002,8 @@ def main():
             want['animations'] = measured['animations']
             if entry.get('wonders'):
                 problem(f'models/{rel}: a Wonder\'s model is still, as the map draws it, but it has animations')
+            if entry.get('pond'):
+                problem(f'models/{rel}: a model of pond life is still, as the map bobs it itself, but it has animations')
         rig = rig_of(entry)
         if rig:
             rp = os.path.join(ROOT, 'models', 'rigged', rel)

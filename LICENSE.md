@@ -7,27 +7,33 @@ This repository holds two kinds of work under two licences.
 `models/`, `manifest.json` and `CREDITS.md` are dedicated to the public domain under the Creative Commons CC0 1.0
 Universal Public Domain Dedication: https://creativecommons.org/publicdomain/zero/1.0/
 
-They come from five kinds of source, all CC0:
+They come from these sources, all CC0 but NASA's Saturn V, which NASA publishes free of copyright in the US:
 - **Made for civ.one:** I generated these in [Meshy](https://www.meshy.ai) on a paid plan: from each text prompt,
   Meshy made an image with Google's Nano Banana, then a model from the image. Meshy's terms (section 3.2) make what I
   generate on a paid plan mine, and I dedicate them to the public domain. They're made with AI.
-- **Three Meshy community models:** the Frigate is a post on Meshy's community, CC0 under section 3.3 of Meshy's Terms
+- **Four Meshy community models:** the Frigate is a post on Meshy's community, CC0 under section 3.3 of Meshy's Terms
   of Service (as updated on 19 September 2026), as the post's own record says. The Settlers' shovel, "Worn Iron Digging
-  Shovel", by Nope, and the bison by miguel.parra2000.mp (a post with no title, its page titled by its prompt,
-  "Hyper-realistic 3D model of an American bison…"), are posts their authors dedicated to the public domain under CC0,
-  as their pages and their records say. All three are made with AI.
+  Shovel", by Nope, the bison by miguel.parra2000.mp (a post with no title, its page titled by its prompt,
+  "Hyper-realistic 3D model of an American bison…") and the mallard by simon (a post with no title too, its page
+  titled by its prompt, "I photorealistic male mallard peacefully swimming…") are posts their authors dedicated to the
+  public domain under CC0, as their pages and their records say. All four are made with AI.
 - **Lowpoly Molotov:** by [Lucian Pavel](https://opengameart.org/content/lowpoly-molotov) on OpenGameArt, CC0.
 - **Wooden Handle Saber:** by Ulan Cabanilla on [Poly Haven](https://polyhaven.com/a/wooden_handle_saber), CC0, for
   the Cavalry.
 - **Yellowfin Tuna:** a scan of a real fish by ffish.asia / floraZia.com on
   [Sketchfab](https://sketchfab.com/3d-models/cc0-yellowfin-tuna-thunnus-albacares-d4eeea976932414d91fc786ce6cec547),
   CC0, for the Fish special.
+- **Made in Blender:** five Wonders and five specials I made in Blender from scripts in `tools/made/`, not with AI,
+  which I dedicate to the public domain. Two of them build on others' work:
+  - the Apollo Program's rocket is NASA's [Saturn V](https://science.nasa.gov/3d-resources/saturn-v/) (NASA/Michael D.
+    Carbajal, NASA 3D Resources), which NASA publishes free of copyright in the US;
+  - the Silk special's mulberry is Poly Haven's [shrub_04](https://polyhaven.com/a/shrub_04) by Rico Cilliers, CC0.
 
 I made these changes, and dedicate them to the public domain under CC0 1.0 too:
 - **Fewer triangles:** each is cut down, part by part or wrapped in one new surface, to no more than `roster.json`
   says, and its colour baked into one texture.
 - **Placing:** each is turned to face `+z` (the Cavalry mirrored first), sized in metres, and stood on the ground,
-  floated at its waterline, or, the tuna, centred on its middle.
+  floated at its waterline (the duck cut flat there), or, the tuna, centred on its middle.
 - **Assembly:** the molotov, the sabre and the weapons I generated apart are put in hands (the Dragoons' carbine is
   the Musketmen's musket, scaled down).
 - **The owner's colour:** on each unit, the faces that take their owner's colour, as `roster.json` says, are a
@@ -39,9 +45,12 @@ I made these changes, and dedicate them to the public domain under CC0 1.0 too:
 
 You may use, change and share them, for any purpose, with no conditions. A credit, though none is needed:
 
-> Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan
-> Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0: reduced, rebaked,
-> recoloured and converted by dom111. All but the molotov, the sabre and the tuna are made with AI.
+> Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan
+> Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; five Wonders
+> dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright
+> in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0):
+> reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in
+> Blender are made with AI.
 > Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md
 
 [CREDITS.md](CREDITS.md) lists every source.

@@ -30,14 +30,14 @@ map draws each type from one set.
 ## What's here
 
 - **`models/*.glb`:** one glTF binary for each model, facing `+z`, with one baked colour texture (JPEG, 512 px for
-  people and animals and 1024 px for the rest), and, for a unit, a PNG at half that size for its owner's colour; the
-  Partisans, Riflemen, Marines, Musketmen, Alpine Troops, Cavalry and Dragoons have a second JPEG (256 px), for their
-  molotov, rifle, musket, sabre or carbine. The Settlers, a group, have one for each member: the man, the woman and the
-  boy (512 px), the man's shovel and the cart's wheel (256 px) and the cart (1024 px). Each was cut down to its budget
-  where it was over (2,000 triangles for a person, 3,000 for a rider, 4,500 for the Settlers, 2,500 for an aircraft,
-  3,500 for a ship, 300 to 1,000 for an animal, 3,000 for the duck and 8,000 for a Wonder), and its colour baked into
-  the texture. Each carries its credit in `asset.copyright`, and its credit, licence and what was done to it in
-  `asset.extras`.
+  people and animals but the duck, and 1024 px for the rest), and, for a unit, a PNG at half that size for its owner's
+  colour; the Partisans, Riflemen, Marines, Musketmen, Alpine Troops, Cavalry and Dragoons have a second JPEG (256 px),
+  for their molotov, rifle, musket, sabre or carbine. The Settlers, a group, have one for each member: the man, the
+  woman and the boy (512 px), the man's shovel and the cart's wheel (256 px) and the cart (1024 px). Each was cut down
+  to its budget where it was over (2,000 triangles for a person, 3,000 for a rider, 4,500 for the Settlers, 2,500 for an
+  aircraft, 3,500 for a ship, 300 to 1,000 for an animal, 3,000 for the duck and 8,000 for a Wonder), and its colour
+  baked into the texture. Each carries its credit in `asset.copyright`, and its credit, licence and what was done to it
+  in `asset.extras`.
 - **Standing and floating:** a model stands on its origin, centred across and along, at its real size in metres (a
   Wonder at its real height, its footprint as it came; a group, the Settlers, stands where its members are placed
   about it). A ship floats with its origin at the waterline, its draught under it (`extent.draught`). A fish, the tuna,
