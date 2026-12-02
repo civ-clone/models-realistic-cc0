@@ -79,7 +79,13 @@
 - **Each model's own clips** (`clips`, blender/clips.py) are its source's, by role, each a clip and the frames it runs
   from and to (from 0, the last after the first; a loop CLIP_LOOP seconds long), on a model with no stance, rig or
   prop, whose stage doesn't keep its source's hierarchy or mirror it, and poses it as its clips begin (each clip's
-  own name and first frame are its pose). Its rigged figure, `models/rigged/<model>.glb`:
+  own name and first frame are its pose). A model with `rigid` (its source's parts moved by morph targets, made nodes
+  by blender/rigid_morphs.py) is cut part by part and its rigged copy's parts are nodes its clips move
+  (blender/node_clips.py): no skin or morph targets; its clips the roster's, each node and path keyed once, linearly,
+  from 0 for the roster's frames, each beginning where its node rests; a loop ending as it starts, its steps into and
+  across its seam no bigger than three times it moves either side; every node they move named, no two alike as
+  three.js cleans names; the model's triangles and images; standing as its model does, point for point. Otherwise its
+  rigged figure, `models/rigged/<model>.glb`:
   - one skin, its joints each named, no two alike, hanging from one root node, `skeleton`, with no transform, each
     where its inverse bind matrix undoes, so it stands as its model does; its mesh, materials and images are its
     model's, with no morph targets, and four joints and weights to each point, the weights adding up to one, no joint
@@ -144,7 +150,7 @@ SHA = re.compile(r'[0-9a-f]{64}\Z')
 TOP = {'set', 'date', 'scale', 'generated', 'sources', 'models', 'extras'}
 SOURCE = {'work', 'author', 'url', 'licence', 'note', 'ai', 'ai_with', 'generated', 'made', 'prompt', 'file', 'sha256',
           'member'}
-MODEL = {'units', 'specials', 'wonders', 'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'clips', 'scale',
+MODEL = {'units', 'specials', 'wonders', 'source', 'drop', 'rigid', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'clips', 'scale',
          'budget', 'made'}
 GROUP = {'units', 'members', 'place', 'scale', 'budget', 'made'}
 MEMBER = {'source', 'drop', 'split', 'piece', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig'}
@@ -704,6 +710,8 @@ def check_build_entry(where, e, allowed, sources, member=False):
         return
     if e.get('source') not in sources:
         problem(f'{where}: source {e.get("source")!r} is not in the roster\'s sources')
+    if 'rigid' in e and not (e['rigid'] is True and isinstance(e.get('cut'), dict) and e['cut'].get('mode') == 'parts' and e.get('clips')):
+        problem(f'{where}: rigid (true) makes parts its source moves by morph targets into nodes for its clips, so it wants clips and a cut part by part')
     if 'drop' in e and not (isinstance(e['drop'], list) and all(isinstance(n, str) for n in e['drop'])):
         problem(f'{where}: drop should be a list of part names')
     check_cut(f'{where}.cut', e.get('cut'))
@@ -1044,13 +1052,106 @@ def same(a, b, path, tolerance):
     return close or (path == 'rotation' and all(abs(x + y) <= tolerance for x, y in zip(a, b)))
 
 
+def check_node_clipped(rel, entry, gltf, binary, static, static_bin):
+    """A model's rigged copy whose parts its clips move as nodes (`rigid`, blender/node_clips.py): its parts as the cut
+    left them, with the roster's clips, each named for its role. Checks what civ.one's player and the static model
+    need of it, adding any problem."""
+    nodes = gltf['nodes']
+    anims = gltf.get('animations', [])
+    if gltf.get('skins') or any('targets' in p or 'weights' in m for m in gltf.get('meshes', []) for p in m['primitives']):
+        raise glb.Bad('its parts are moved as nodes: it should have no skin and no morph targets')
+    if sorted(a.get('name', '') for a in anims) != sorted(entry['clips']):
+        raise glb.Bad(f'its clips should be the roster\'s, each named for its role ({", ".join(sorted(entry["clips"]))})')
+    moved = {c['target']['node'] for a in anims for c in a['channels']}
+    names = [nodes[i].get('name') for i in sorted(moved)]
+    if None in names or '' in names:
+        raise glb.Bad('a node its clips move has no name, which the map plays a clip by')
+    clean = [re.sub(r'[\[\]\.:/]', '', re.sub(r'\s', '_', n.get('name', ''))) for n in nodes]  # as three.js cleans
+    if any(clean.count(clean[i]) > 1 for i in moved):
+        raise glb.Bad('two of its nodes\' names are alike once three.js takes out what it can\'t bind by ([].:/)')
+    if os.path.getsize(os.path.join(ROOT, 'models', rel)) > CLIP_BYTES:
+        raise glb.Bad(f'it\'s bigger than the {CLIP_BYTES:,} bytes the map asks of a special')
+
+    def step(a_, b_, path):  # how far a channel moves from one key to the next: metres, a turn's radians, or a factor
+        if path == 'rotation':
+            return 2 * math.acos(min(1.0, abs(sum(x * y for x, y in zip(a_, b_)))))
+        return math.dist(a_, b_)
+    for a in anims:
+        role = a.get('name')
+        first, last = entry['clips'][role][1:3]
+        want = (last - first + (1 if role in LOOPS else 0)) / FPS  # (a loop closed by a key a frame after its last)
+        keyed = set()
+        for c in a['channels']:
+            sampler = a['samplers'][c['sampler']]
+            target = (c['target']['node'], c['target']['path'])
+            if target in keyed:
+                raise glb.Bad(f'clip {role} keys {nodes[target[0]].get("name")}\'s {target[1]} twice')
+            keyed.add(target)
+            if sampler.get('interpolation', 'LINEAR') != 'LINEAR':
+                raise glb.Bad(f'clip {role} steps or curves between its keys: the map plays them linearly')
+            times = [t[0] if isinstance(t, (tuple, list)) else t for t in glb.accessor(gltf, binary, sampler['input'])]
+            values = [list(v) for v in glb.accessor(gltf, binary, sampler['output'])]
+            if not times or times[0] != 0 or abs(times[-1] - want) > 1e-3:
+                raise glb.Bad(f'clip {role} should run from 0 to {want:.3f} s on every channel, as the roster\'s frames')
+            if role in LOOPS and not CLIP_LOOP[0] <= want <= CLIP_LOOP[1]:
+                raise glb.Bad(f'clip {role} should run {CLIP_LOOP[0]} to {CLIP_LOOP[1]} s, as the map plays a loop')
+            if (len(times) - 1) / max(want, 1e-9) > CLIP_FPS + 1e-6:
+                raise glb.Bad(f'clip {role} has more than {CLIP_FPS} keys a second, as the map asks of a special')
+            # It begins where its node rests (as the static model stands), so it doesn't snap as it starts.
+            rest = nodes[target[0]].get(target[1], {'translation': [0, 0, 0], 'rotation': [0, 0, 0, 1],
+                                                    'scale': [1, 1, 1]}.get(target[1]))
+            if rest is not None and not same(list(rest), values[0], target[1], 1e-4):
+                raise glb.Bad(f'clip {role} begins {nodes[target[0]].get("name")}\'s {target[1]} away from where it rests, '
+                              'so it snaps as it starts')
+            if role in LOOPS and len(values) > 2:
+                # It comes round without a jump: it ends as it starts, and its steps into and across the seam (its
+                #  last two, the last onto its start again) are no bigger than it moves either side of it (three
+                #  times the most it moves in four steps before them or in its second and third, or a hair).
+                path = c['target']['path']
+                each = [step(x, y, path) for x, y in zip(values, values[1:])]
+                around = max(each[-6:-2] + each[1:3]) if len(each) > 5 else max(each)  # (not its first: a jump out of it)
+                if not same(values[0], values[-1], path, 1e-4) or max(each[-2:]) > 3 * around + 1e-4:
+                    raise glb.Bad(f'clip {role} jumps as it comes round on {nodes[target[0]].get("name")}\'s {path}')
+    def tris(g, b):
+        return sum(len(glb.triangles(g, b, p)) for m, _ in glb.placed_meshes(g) for p in g['meshes'][m]['primitives'])
+    if tris(gltf, binary) != tris(static, static_bin):
+        raise glb.Bad(f'it should have models/{rel.split("/", 1)[1]}\'s triangles')
+    def data(g, b, i):
+        v = g['bufferViews'][i['bufferView']]
+        return b[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']]
+    if [data(gltf, binary, i) for i in gltf.get('images', [])] != [data(static, static_bin, i) for i in static.get('images', [])]:
+        raise glb.Bad(f'its images should be models/{rel.split("/", 1)[1]}\'s')
+    def points(g, b):  # its points as it stands (each node as its own place puts it, as the clips begin)
+        out = []
+        for m, world in glb.placed_meshes(g):
+            for p in g['meshes'][m]['primitives']:
+                for x, y, z in glb.accessor(g, b, p['attributes']['POSITION']):
+                    out.append(tuple(world[i][0] * x + world[i][1] * y + world[i][2] * z + world[i][3] for i in range(3)))
+        return out
+    rigged_pts, static_pts = points(gltf, binary), points(static, static_bin)
+    size = math.dist([min(c) for c in zip(*static_pts)], [max(c) for c in zip(*static_pts)])
+    near = 0.002 * size
+    grid = {}
+    for q in static_pts:
+        grid.setdefault(tuple(int(math.floor(c / near)) for c in q), []).append(q)
+    for q in rigged_pts:  # each of its points where the static model has one, within a fifth of a percent of its size
+        cell = [int(math.floor(c / near)) for c in q]
+        if not any(math.dist(q, r) <= near for dx in (-1, 0, 1) for dy in (-1, 0, 1) for dz in (-1, 0, 1)
+                   for r in grid.get((cell[0] + dx, cell[1] + dy, cell[2] + dz), ())):
+            raise glb.Bad(f'it doesn\'t stand as models/{rel.split("/", 1)[1]} does (a point {tuple(round(c, 3) for c in q)} '
+                          'it hasn\'t)')
+
+
 def check_clipped(rel, entry):
     """A model's rigged figure with its source's own clips (blender/clips.py): its model, bound to its source's
     skeleton where the model stands, with the roster's clips. Checks what civ.one's player and the static model need of
-    it, adding any problem."""
+    it, adding any problem. One whose source moves its parts as nodes is checked by check_node_clipped."""
     try:
         gltf, binary = glb.read(os.path.join(ROOT, 'models', rel))
         static, static_bin = glb.read(os.path.join(ROOT, 'models', rel.split('/', 1)[1]))
+        if entry.get('rigid'):  # (its parts made nodes, which its clips move)
+            check_node_clipped(rel, entry, gltf, binary, static, static_bin)
+            return
         nodes = gltf['nodes']
         skins = gltf.get('skins', [])
         if len(skins) != 1:
