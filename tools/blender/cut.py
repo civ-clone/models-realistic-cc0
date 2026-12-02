@@ -361,7 +361,7 @@ if mode == "rewrap":
     if os.environ.get("REWRAP_ISLANDS"):  # loose pieces smaller than this share of the surface (a fleck) dropped
         share = float(os.environ["REWRAP_ISLANDS"])
         bm = bmesh.new(); bm.from_mesh(lo.data); bm.faces.ensure_lookup_table()
-        seen, gone = set(), []
+        seen, gone, pieces = set(), [], []
         for f in bm.faces:
             if f.index in seen:
                 continue
@@ -372,7 +372,10 @@ if mode == "rewrap":
                     for h in e.link_faces:
                         if h.index not in seen:
                             seen.add(h.index); stack.append(h)
-            if len(piece) < share * len(bm.faces):
+            pieces.append(piece)
+        biggest = max(pieces, key=len)  # (kept, whatever its size, so nothing's left empty)
+        for piece in pieces:
+            if piece is not biggest and len(piece) < share * len(bm.faces):
                 gone += piece
         bmesh.ops.delete(bm, geom=gone, context="FACES")
         bm.to_mesh(lo.data); bm.free(); lo.data.update()

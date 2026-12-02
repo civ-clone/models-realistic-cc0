@@ -53,10 +53,15 @@ box('tower', (side, side, th), (tx, ty, deck + th / 2), red)
 for i in range(1, 12):
     box(f'band{i}', (side + 0.6, side + 0.6, 1.2), (tx, ty, deck + i * th / 12), redd)
 # its nine swing arms, each reaching the rocket's side where it is at its height (it narrows above the S-II)
-placed = np.array([tuple(o.matrix_world @ v.co) for o in rocket for v in o.data.vertices])
+from mathutils.bvhtree import BVHTree
+bm_ = bmesh.new()
+for o in rocket:
+    m_ = o.data.copy(); m_.transform(o.matrix_world); bm_.from_mesh(m_); bpy.data.meshes.remove(m_)
+tree = BVHTree.FromBMesh(bm_)
 def reach(z):
-    near = placed[np.abs(placed[:, 2] - z) < 1.5]
-    return float(near[:, 1].max()) if len(near) else 5.0
+    """Where the rocket's skin is, looking from the tower (+y) along its middle at height z."""
+    hit = tree.ray_cast(mathutils.Vector((tx, ty, z)), mathutils.Vector((0, -1, 0)))[0]
+    return hit.y if hit else 5.0
 for z in (20.0, 32.0, 44.0, 56.0, 66.0, 76.0, 86.0, 96.0, 104.0):
     y0 = reach(deck + z)
     box(f'arm{z}', (3.0, ty - side / 2 - y0, 2.4), (tx, (ty - side / 2 + y0) / 2, deck + z), redd)
