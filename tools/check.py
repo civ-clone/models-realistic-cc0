@@ -11,12 +11,15 @@
   engine names it (`Pyramids`), and drawn by one model, which draws nothing else: it has no scale, owner's colour,
   stance, rig or animations, as the map sizes it to its site and draws it still and as it is, and it stands on its
   origin, the middle of its footprint, or floats at a draught where the map lays it at sea (the Colossus, Magellan's
-  and Darwin's), and not both.
+  and Darwin's), and not both. Pond life (`duck`) is drawn by one model each, which draws nothing else: it has no
+  scale, owner's colour, stance, rig or animations, as the map sizes it and bobs it on its ponds, and it floats with
+  its origin at the waterline: at a draught, or cut flat there, with nothing below it.
 - **The manifest** is the set as civ.one's library reads it: schema 1, kind `models`, the roster's id, name, licence
   (with the credit to show, `licence.attribution`) and scale, and its credits as build.py writes them. Its models are
   the roster's, no more and no fewer, and each unit type is drawn by one model, the one the roster says; each special
-  by the model the roster says, or by the herd of them (`names.special`, where any model draws one); and each Wonder by
-  its model (`names.wonder`, where any model draws one).
+  by the model the roster says, or by the herd of them (`names.special`, where any model draws one); each Wonder by
+  its model (`names.wonder`, where any model draws one); and each kind of pond life by its model (`names.pond`, where
+  any model draws one).
 - **Each model's entry** names its file, that file's SHA-256, its triangles (no more than the roster's budget), how far
   it reaches (`extent`), its animations, its sources' pages and what was done to it, all as the file and the roster
   say.
@@ -140,6 +143,9 @@ WONDERS = {
     'UnitedNations', 'ApolloProgram', 'SetiProgram', 'CureForCancer',
 }
 AT_SEA = {'Colossus', 'MagellansExpedition', 'DarwinsVoyage'}
+# What civ.one's 3D map draws on its ponds, by the names its manifest's `names.pond` keys: each floats on the water,
+#  its origin at the waterline.
+POND = {'duck'}
 LICENCES = {
     'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
@@ -150,7 +156,7 @@ SHA = re.compile(r'[0-9a-f]{64}\Z')
 TOP = {'set', 'date', 'scale', 'generated', 'sources', 'models', 'extras'}
 SOURCE = {'work', 'author', 'url', 'licence', 'note', 'ai', 'ai_with', 'generated', 'made', 'prompt', 'file', 'sha256',
           'member'}
-MODEL = {'units', 'specials', 'wonders', 'source', 'drop', 'rigid', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'clips', 'scale',
+MODEL = {'units', 'specials', 'wonders', 'pond', 'source', 'drop', 'rigid', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'clips', 'scale',
          'budget', 'made'}
 GROUP = {'units', 'members', 'place', 'scale', 'budget', 'made'}
 MEMBER = {'source', 'drop', 'split', 'piece', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig'}
@@ -871,7 +877,7 @@ def has_uri(value):
 
 def expected_names(models):
     """The manifest's names: each unit type's model, and each special's (where any model draws one), one model or the
-    herd's, and each Wonder's (where any model draws one), in the roster's order."""
+    herd's, each Wonder's and each kind of pond life's (where any model draws one), in the roster's order."""
     names = {'unit': {u: mid for mid, e in models.items() for u in e['units']}}
     herds = {}
     for mid, e in models.items():
@@ -882,6 +888,9 @@ def expected_names(models):
     wonders = {w: mid for mid, e in models.items() for w in e.get('wonders', [])}
     if wonders:
         names['wonder'] = wonders
+    pond = {k: mid for mid, e in models.items() for k in e.get('pond', [])}
+    if pond:
+        names['pond'] = pond
     return names
 
 
@@ -1824,6 +1833,7 @@ def main():
     models = roster.get('models', {})
     drawn = {}
     raised = {}
+    floats = {}
     for mid, e in models.items():
         where = f'roster.models.{mid}'
         if not NAME.match(mid):
@@ -1837,10 +1847,33 @@ def main():
         if not isinstance(wonders, list) or ('wonders' in e and not wonders):
             problem(f'{where}: wonders should list the Wonders it draws')
             wonders = []
+        pond = e.get('pond', [])
+        if not isinstance(pond, list) or ('pond' in e and not pond):
+            problem(f'{where}: pond should list the pond life it draws')
+            pond = []
         if not isinstance(e.get('units'), list) or not isinstance(specials, list) or \
-                not (e.get('units') or specials or wonders or 'wonders' in e):
-            problem(f'{where}: units should be a list of unit types (empty where it draws specials or Wonders)')
+                not (e.get('units') or specials or wonders or 'wonders' in e or pond or 'pond' in e):
+            problem(f'{where}: units should be a list of unit types (empty where it draws specials, Wonders or pond life)')
             specials = []
+        for k in pond:
+            if k not in POND:
+                problem(f'{where}: {k!r} is not pond life civ.one\'s 3D map draws')
+            elif k in floats:
+                problem(f'{where}: {k} is already drawn by {floats[k]}')
+            else:
+                floats[k] = mid
+        if pond and (e.get('units') or specials or wonders):
+            problem(f'{where}: a model of pond life draws only pond life, as the map lays it on its ponds')
+        if pond:
+            for k, why in (('scale', 'the map sizes it'), ('owner', 'it belongs to no one'),
+                           ('stance', 'the map draws it as it is'), ('rig', 'the map draws it as it is'),
+                           ('clips', 'the map bobs it itself'), ('prop', 'it holds nothing')):
+                if k in e:
+                    problem(f'{where}: a model of pond life has no {k}: {why}')
+            stage_ = e.get('stage') if isinstance(e.get('stage'), dict) else {}
+            if not ('draught' in stage_ or stage_.get('clip')) or stage_.get('centre'):
+                problem(f'{where}: pond life floats with its origin at the waterline, at its draught (stage.draught) or '
+                        f'cut flat there (stage.clip)')
         for w in wonders:
             if w not in WONDERS:
                 problem(f'{where}: {w!r} is not one of the Wonders civ.one\'s 3D map lays on a site')
@@ -1905,7 +1938,7 @@ def main():
     for k in sorted(set(manifest) - set(head) - {'models', 'names'}):
         problem(f'manifest: says {k!r}, which build.py does not write')
     if manifest.get('names') != expected_names(models):
-        problem('manifest: names should map each unit type, each special and each Wonder to the models the roster says')
+        problem('manifest: names should map each unit type, special, Wonder and pond life to the models the roster says')
     mm = manifest.get('models', {})
     for mid in sorted(set(mm) ^ set(models)):
         problem(f'manifest: model {mid} is in only one of the manifest and the roster')

@@ -7,7 +7,7 @@
  "licence": {
   "name": "CC0 1.0",
   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+  "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
  },
  "credits": [
   {
@@ -77,6 +77,15 @@
    "work": "A Saturn V on its pad for the Apollo Program (made for civ.one, with NASA's Saturn V)",
    "author": "dom111 (CC0), with NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US)",
    "url": "https://science.nasa.gov/3d-resources/saturn-v/",
+   "licence": {
+    "name": "CC0 1.0",
+    "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+   }
+  },
+  {
+   "work": "I photorealistic male mallard peacefully swimming",
+   "author": "simon (Meshy community)",
+   "url": "https://www.meshy.ai/posts/019d8cab-fb5f-7065-ba39-3a602599e055",
    "licence": {
     "name": "CC0 1.0",
     "url": "https://creativecommons.org/publicdomain/zero/1.0/"
@@ -1222,6 +1231,26 @@
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
    "made": "made in Blender; baked"
+  },
+  "mallard": {
+   "file": "models/mallard.glb",
+   "sha256": "a3c5f5aad698ac1317a52cfcc3873e7bd79c66a2985d39519bee1b34641d7bfe",
+   "extent": {
+    "across": [
+     -0.137,
+     0.137
+    ],
+    "along": [
+     -0.29,
+     0.29
+    ],
+    "height": 0.272
+   },
+   "triangles": 2231,
+   "from": [
+    "https://www.meshy.ai/posts/019d8cab-fb5f-7065-ba39-3a602599e055"
+   ],
+   "made": "simplified; cut flat at the waterline, its legs and belly under the water left out"
   }
  },
  "names": {
@@ -1275,6 +1304,9 @@
    "LeonardosWorkshop": "leonardos-workshop",
    "IsaacNewtonsCollege": "great-gate",
    "AdamSmithsTradingCompany": "trading-house"
+  },
+  "pond": {
+   "duck": "mallard"
   }
  }
 }
