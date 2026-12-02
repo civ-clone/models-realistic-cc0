@@ -14,7 +14,7 @@ They come from these sources, all CC0 but NASA's Saturn V, which NASA publishes 
   generate on a paid plan mine, and I dedicate them to the public domain. They're made with AI.
 - **Four Meshy community models:** the Frigate, and the mallard by simon (a post with no title, its page titled by its
   prompt, "I photorealistic male mallard peacefully swimming…"), are posts on Meshy's community, CC0 under section 3.3
-  of Meshy's Terms of Service (as updated on 19 September 2026), as the posts' own records say. The Settlers' shovel,
+  of Meshy's Terms of Service (as updated on 19 September 2026), as Meshy's records of them say. The Settlers' shovel,
   "Worn Iron Digging Shovel", by Nope, and the bison by miguel.parra2000.mp (a post with no title, its page titled by
   its prompt, "Hyper-realistic 3D model of an American bison…"), are posts their authors dedicated to the public domain
   under CC0, as their pages and their records say. All four are made with AI.
@@ -44,7 +44,8 @@ I made these changes, and dedicate them to the public domain under CC0 1.0 too:
 - **Format:** each is a glTF binary with JPEG textures (and that PNG), carrying its credit in `asset.copyright` and
   `asset.extras`.
 
-You may use, change and share them, for any purpose, with no conditions. A credit, though none is needed:
+You may use, change and share them, for any purpose, with no conditions (NASA's Saturn V as NASA allows: it's free of
+copyright in the US). A credit, though none is needed:
 
 > Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan
 > Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; five Wonders
