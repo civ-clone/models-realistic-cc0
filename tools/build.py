@@ -128,6 +128,11 @@ class Blender:
             os.makedirs(os.path.dirname(fixed), exist_ok=True)
             self.run('drop_parts.py', src, fixed, *entry['drop'])
             src = fixed
+        if entry.get('rigid'):  # its parts moved by morph targets made nodes moved the same (blender/rigid_morphs.py)
+            fixed = os.path.join(self.work, 'rigid', slug + '.glb')
+            os.makedirs(os.path.dirname(fixed), exist_ok=True)
+            self.run('rigid_morphs.py', src, fixed)
+            src = fixed
         piece, staging = None, {}
         if entry.get('split'):  # a piece fused to the figure, split off to be put back as its prop (or only dropped)
             body = os.path.join(self.work, 'split', slug + '-body.glb')
@@ -206,19 +211,26 @@ class Blender:
                 with open(rig, 'w', encoding='utf-8') as f:
                     json.dump(entry['rig'], f)
                 self.run('rig.py', out, weights, rule, rig, rigged_path(out))
-        if 'clips' in entry:  # its source's own skeleton and clips, staged as the model was (blender/clips.py)
+        if 'clips' in entry:  # its source's own clips, staged as the model was
             info = json.load(open(os.path.join(os.path.dirname(staged), slug + '.json'), encoding='utf-8'))
+            # Its source's own skeleton (blender/clips.py), or, for one whose parts `rigid` made nodes, its cut with
+            #  its parts kept as nodes, which its clips move (blender/node_clips.py).
+            nodes = bool(entry.get('rigid'))  # (its parts made nodes, and cut part by part, so they stay nodes)
             kept = os.path.join(self.work, 'kept', slug + '.glb')
             spec = os.path.join(self.work, 'kept', slug + '-stage.json')
             os.makedirs(os.path.dirname(kept), exist_ok=True)
             with open(spec, 'w', encoding='utf-8') as f:
-                json.dump({slug: {'src': src, 'measure': entry['stage']['measure'], 'size': entry['stage']['size'],
-                                  'keep': True, 'matrix': info['matrix'], 'out': os.path.basename(kept)}}, f)
+                json.dump({slug: {'src': cut if nodes else src, 'measure': entry['stage']['measure'],
+                                  'size': entry['stage']['size'], 'keep': True, 'matrix': info['matrix'],
+                                  'out': os.path.basename(kept)}}, f)
             self.run('normalise.py', spec, os.path.dirname(kept), slug)
             clips = os.path.join(self.work, 'kept', slug + '-clips.json')
             with open(clips, 'w', encoding='utf-8') as f:
                 json.dump({'pose': entry['stage'].get('pose'), 'clips': entry['clips']}, f)
-            self.run('clips.py', out, kept, clips, rigged_path(out))
+            if nodes:
+                self.run('node_clips.py', kept, clips, rigged_path(out))
+            else:
+                self.run('clips.py', out, kept, clips, rigged_path(out))
 
 
 def rigged_of(entry):

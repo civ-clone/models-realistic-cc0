@@ -128,7 +128,8 @@ for key, v in stage.items():
             ad.action_slot = act.slots[0]
         sc.frame_set(int(frame))
     else:
-        sc.frame_set(0)
+        # (one without a skeleton, its parts moved as nodes, stands as its pose's frame has them)
+        sc.frame_set(int(v["pose"][1]) if v.get("pose") and not arms else 0)
         for a in arms:
             a.data.pose_position = "REST" if not v.get("keep") else "POSE"
     bpy.context.view_layer.update()
