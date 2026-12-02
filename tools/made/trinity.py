@@ -27,7 +27,7 @@ def smooth(k):
 noise = sum(smooth(k) / (i + 1) for i, k in enumerate((64, 32, 16, 8, 4)))
 noise = (noise - noise.mean()) / noise.std()
 a = np.arctan2(y, x)
-r = np.hypot(x, y) + 1.6 * np.sin(7 * a) + 1.2 * noise
+r = np.hypot(x, y) + 0.5 * np.sin(7 * a) + 1.2 * noise
 stops = [(0.0, (0.2, 0.42, 0.24)), (6.0, (0.16, 0.32, 0.18)), (9.5, (0.1, 0.12, 0.09)), (15.0, (0.26, 0.23, 0.19)),
          (22.0, (0.43, 0.35, 0.26)), (28.0, (0.72, 0.6, 0.44))]
 rgb = np.zeros((size, size, 3))

@@ -7,6 +7,7 @@ MODE "parts" (default) cuts each part separately and keeps parts, hierarchy and 
 MODE "rewrap" wraps the whole model in one new surface (a voxel remesh, its voxels the model's size / 2^DEPTH, DEPTH
 defaulting to 9; REWRAP_SOLIDIFY first thickens thin sheets by that fraction of its size), cuts that,
 and bakes from all the original parts: for models with too many parts to cut each one far enough.
+REWRAP_ISLANDS drops the loose pieces of the new surface smaller than that share of it (a fleck, a sliver).
 REWRAP_CLOSE wraps it instead in what reaches that fraction of its size round it, then pulls that back in by as much
 (a closing, with OpenVDB): it seals slits and hollows up to twice that across, such as those along a piece split.py
 cut off a figure, which an open surface's voxels would leave a sliver of, and keeps the rest of the shape to about a
@@ -357,6 +358,28 @@ if mode == "rewrap":
     bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT")
     bpy.ops.mesh.remove_doubles(threshold=size * 1e-4); bpy.ops.object.mode_set(mode="OBJECT")
     print("remeshed", stats["tris_remeshed"])
+    if os.environ.get("REWRAP_ISLANDS"):  # loose pieces smaller than this share of the surface (a fleck) dropped
+        share = float(os.environ["REWRAP_ISLANDS"])
+        bm = bmesh.new(); bm.from_mesh(lo.data); bm.faces.ensure_lookup_table()
+        seen, gone, pieces = set(), [], []
+        for f in bm.faces:
+            if f.index in seen:
+                continue
+            piece, stack = [], [f]; seen.add(f.index)
+            while stack:
+                g = stack.pop(); piece.append(g)
+                for e in g.edges:
+                    for h in e.link_faces:
+                        if h.index not in seen:
+                            seen.add(h.index); stack.append(h)
+            pieces.append(piece)
+        biggest = max(pieces, key=len)  # (kept, whatever its size, so nothing's left empty)
+        for piece in pieces:
+            if piece is not biggest and len(piece) < share * len(bm.faces):
+                gone += piece
+        bmesh.ops.delete(bm, geom=gone, context="FACES")
+        bm.to_mesh(lo.data); bm.free(); lo.data.update()
+        stats["islands"] = share; stats["islands_dropped"] = len(gone)
     decimate_to(lo, target)
     for p_ in lo.data.polygons: p_.use_smooth = False
     for o in objs:

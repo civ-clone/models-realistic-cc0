@@ -75,7 +75,7 @@
   },
   {
    "work": "A Saturn V on its pad for the Apollo Program (made for civ.one, with NASA's Saturn V)",
-   "author": "dom111, with NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources)",
+   "author": "dom111 (CC0), with NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US)",
    "url": "https://science.nasa.gov/3d-resources/saturn-v/",
    "licence": {
     "name": "CC0 1.0",
@@ -985,7 +985,7 @@
   },
   "trinity": {
    "file": "models/trinity.glb",
-   "sha256": "5bfc93716d9d34c6d5bc0d47cf72d05a24a9fb3d8d6edd7203df7a5850208301",
+   "sha256": "9872358b29b7ff12f8daced49d8db1fa04d2f511fec84df29b04af835f0c9b59",
    "extent": {
     "across": [
      -30.0,
@@ -1045,7 +1045,7 @@
   },
   "apollo": {
    "file": "models/apollo.glb",
-   "sha256": "6820eb648da43318d561830db858e19284e22f0dbdd51bfd38992f28740469b6",
+   "sha256": "cb6a7efb738d20fa503a84bf4e95b6ef8262f823ee713b06ad0bb5a721c56599",
    "extent": {
     "across": [
      -55.0,
@@ -1057,7 +1057,7 @@
     ],
     "height": 149.6
    },
-   "triangles": 6927,
+   "triangles": 6859,
    "from": [
     "https://science.nasa.gov/3d-resources/saturn-v/"
    ],
@@ -1065,7 +1065,7 @@
   },
   "leonardos-workshop": {
    "file": "models/leonardos-workshop.glb",
-   "sha256": "58f568e1283f59cc789625c4cc5310885901149500bf830f8b137a3282e24961",
+   "sha256": "ef582f179a7afb0b1df5daabbf7d44561c68bcec19605df9b0fc93265f14bb6a",
    "extent": {
     "across": [
      -7.589,
@@ -1077,11 +1077,11 @@
     ],
     "height": 16.0
    },
-   "triangles": 7966,
+   "triangles": 8000,
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "generated; rewrapped"
+   "made": "generated; rewrapped, its specks dropped"
   },
   "great-gate": {
    "file": "models/great-gate.glb",
@@ -1105,23 +1105,23 @@
   },
   "trading-house": {
    "file": "models/trading-house.glb",
-   "sha256": "6c81e288419facf04f013caa29d72def26f70cfc9d51b9194f68bd4e590e99cc",
+   "sha256": "c137bdb30cc51612d701401e171e0330e35bc88e7578fff720838ce7f2d442ce",
    "extent": {
     "across": [
-     -14.308,
-     14.308
+     -15.276,
+     15.276
     ],
     "along": [
-     -6.975,
-     6.975
+     -7.446,
+     7.446
     ],
     "height": 24.0
    },
-   "triangles": 7992,
+   "triangles": 8000,
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
-   "made": "generated; rewrapped"
+   "made": "generated; rewrapped, its specks dropped"
   },
   "gold-quartz": {
    "file": "models/gold-quartz.glb",
