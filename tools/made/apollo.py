@@ -52,11 +52,22 @@ th = 116.0
 box('tower', (side, side, th), (tx, ty, deck + th / 2), red)
 for i in range(1, 12):
     box(f'band{i}', (side + 0.6, side + 0.6, 1.2), (tx, ty, deck + i * th / 12), redd)
-# its nine swing arms, reaching to the rocket
+# its nine swing arms, each reaching the rocket's side where it is at its height (it narrows above the S-II)
+placed = np.array([tuple(o.matrix_world @ v.co) for o in rocket for v in o.data.vertices])
+def reach(z):
+    near = placed[np.abs(placed[:, 2] - z) < 1.5]
+    return float(near[:, 1].max()) if len(near) else 5.0
 for z in (20.0, 32.0, 44.0, 56.0, 66.0, 76.0, 86.0, 96.0, 104.0):
-    box(f'arm{z}', (3.0, ty - side / 2 - 5.0, 2.4), (tx, (ty - side / 2 + 5.0) / 2, deck + z), redd)
+    y0 = reach(deck + z)
+    box(f'arm{z}', (3.0, ty - side / 2 - y0, 2.4), (tx, (ty - side / 2 + y0) / 2, deck + z), redd)
 # the hammerhead crane on top
 box('crane_mast', (4.0, 4.0, 10.0), (tx, ty, deck + th + 5.0), red)
 box('crane_jib', (4.0, 34.0, 3.0), (tx, ty - 6.0, deck + th + 11.5), red)
 rod('lightning_mast', (tx, ty + 4.0, deck + th + 10.0), (tx, ty + 4.0, deck + th + 24.0), 0.6, steel, verts=6)
+# the boxes' undersides, never seen, taken off, so the bake gives the rocket more of its texture
+for o in bpy.context.scene.objects:
+    if o.type == 'MESH' and o not in rocket:
+        bm = bmesh.new(); bm.from_mesh(o.data)
+        bmesh.ops.delete(bm, geom=[f for f in bm.faces if f.normal.z < -0.99], context='FACES')
+        bm.to_mesh(o.data); bm.free()
 export(out)

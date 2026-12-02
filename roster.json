@@ -584,7 +584,7 @@
       "note": "Made in Blender 4.5 from a script, tools/made/trinity.py, which builds this file exactly; not made with AI.",
       "made": "built in Blender by tools/made/trinity.py: a scorched square round ground zero, the shot tower's footings and the obelisk, bunkers, sheds and observation towers",
       "file": "tools/made/trinity.py's output",
-      "sha256": "1699447904c7f66c25110ebef7baa2d395050cdbdc165074c16725f5ef6e50d8",
+      "sha256": "ee54863594b9250c9d6ec405257f0873a74b3542b5d343c0398b92eec77f2ab7",
       "ai": false
     },
     "made-seti": {
@@ -617,7 +617,7 @@
     },
     "made-apollo": {
       "work": "A Saturn V on its pad for the Apollo Program (made for civ.one, with NASA's Saturn V)",
-      "author": "dom111, with NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources)",
+      "author": "dom111 (CC0), with NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US)",
       "url": "https://science.nasa.gov/3d-resources/saturn-v/",
       "licence": {
         "name": "CC0 1.0",
@@ -626,7 +626,7 @@
       "note": "Made in Blender 4.5 from a script, tools/made/apollo.py, which builds this file exactly (from Saturn V.glb, sha256 6c44497bce54ee0b09d0edb8e33a6f484762a320dab1c54b383e434f5bba06b5); not made with AI. Its rocket is NASA's Saturn V, cut down to about 6,000 triangles, from NASA's 3D Resources (https://science.nasa.gov/3d-resources/saturn-v/), which NASA publishes free and without copyright (NASA content is not subject to copyright in the US); its navy band is repainted white. The rest is mine.",
       "made": "built in Blender by tools/made/apollo.py: NASA's Saturn V on a Mobile Launcher beside a red umbilical tower, on a concrete pad",
       "file": "tools/made/apollo.py's output",
-      "sha256": "82831794c2fb5dd2f8e94b1dad6a042a942dc78af2927c63f49dd15568d458cb",
+      "sha256": "d7fc3b13eb224e0cb9a30345a054af2432f912a3d8ba861eb0f7ffa9be35e824",
       "ai": false
     },
     "generated-leonardos-workshop": {
@@ -28482,7 +28482,8 @@
         "mode": "rewrap",
         "tris": 8000,
         "texture": 1024,
-        "depth": 8
+        "depth": 8,
+        "islands": 0.002
       },
       "stage": {
         "measure": "height",
@@ -28522,7 +28523,8 @@
         "mode": "rewrap",
         "tris": 8000,
         "texture": 1024,
-        "depth": 8
+        "depth": 8,
+        "islands": 0.002
       },
       "stage": {
         "measure": "height",

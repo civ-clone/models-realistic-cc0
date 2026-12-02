@@ -152,7 +152,7 @@ PLACE_NAME = re.compile(r'^[A-Za-z][A-Za-z0-9_]*$')
 MEMBER_NAME = re.compile(r'^[a-z][a-z0-9]*$')
 EXTRA = {'source', 'drop', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'made'}
 SPLIT = {'chains', 'drop', 'keep', 'depth', 'mirror'}
-CUT = {'mode', 'tris', 'texture', 'depth', 'solidify', 'close', 'trim'}
+CUT = {'mode', 'tris', 'texture', 'depth', 'solidify', 'close', 'trim', 'islands'}
 STAGE = {'measure', 'size', 'turn', 'mirror', 'draught', 'centre', 'tint', 'pose', 'keep', 'clip'}
 TINT = {'within', 'h', 's', 'v'}
 PROP = {'mode', 'source', 'options', 'cut'}
@@ -337,6 +337,8 @@ def check_cut(where, cut):
                 f'at least one and a half voxels (1.5 / 2^depth)')
     if 'trim' in cut and not (isinstance(cut['trim'], int) and not isinstance(cut['trim'], bool) and 1 <= cut['trim'] <= 12):
         problem(f'{where}: trim is how many cuts each edge of a see-through card gets to trace its outline, 1 to 12')
+    if 'islands' in cut and not (cut.get('mode') == 'rewrap' and number(cut['islands'], 0) and cut['islands'] < 0.2):
+        problem(f'{where}: islands is for a rewrap, a share of its surface over 0 and under 0.2: loose pieces smaller are dropped')
     if 'close' in cut and 'solidify' in cut:
         problem(f'{where}: a rewrap closes or solidifies, not both')
 

@@ -9,6 +9,6 @@ Models generated for civ.one by dom111 with Meshy, three Meshy community models,
 - "A Spanish treasure galleon" by acaley (https://www.meshy.ai/posts/019caa3e-aa4e-7bf8-8a8c-5bdb282295bf), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
 - "Hyper-realistic 3D model of an American bison" by miguel.parra2000.mp (Meshy community) (https://www.meshy.ai/posts/019691d1-dd2d-7b9c-b3fa-a0b6a22337fa), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
 - "CC0 キハダ 🐟 Yellowfin Tuna, Thunnus albacares" by ffish.asia / floraZia.com (https://sketchfab.com/3d-models/cc0-yellowfin-tuna-thunnus-albacares-d4eeea976932414d91fc786ce6cec547), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
-- "A Saturn V on its pad for the Apollo Program (made for civ.one, with NASA's Saturn V)" by dom111, with NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources) (https://science.nasa.gov/3d-resources/saturn-v/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
+- "A Saturn V on its pad for the Apollo Program (made for civ.one, with NASA's Saturn V)" by dom111 (CC0), with NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US) (https://science.nasa.gov/3d-resources/saturn-v/), CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/)
 
 Each model's own credit is also in its file's `asset.extras`.
