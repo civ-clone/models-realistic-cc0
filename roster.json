@@ -5,7 +5,7 @@
     "licence": {
       "name": "CC0 1.0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "Models generated for civ.one by dom111 with Meshy, three Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+      "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
     }
   },
   "date": "22 November 2026",
@@ -65,6 +65,19 @@
       "ai": true,
       "file": "the GLB from its Meshy page's Download (Meshy_AI_Weathered_Garden_Spade_20260910_texture.glb)",
       "sha256": "474491d400e1da95735b9e99bb764eba6dee450111488f1aa6692785e17c6c10"
+    },
+    "meshy-mallard": {
+      "work": "I photorealistic male mallard peacefully swimming",
+      "author": "simon (Meshy community)",
+      "url": "https://www.meshy.ai/posts/019d8cab-fb5f-7065-ba39-3a602599e055",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "A Meshy community model, CC0 under section 3.3 of Meshy's Terms of Service, as Meshy's record of it says (its author is on the free plan). Made with AI (Meshy 6) from a prompt alone. Its post has no title of its own: its page is titled by its prompt, whose first sentence this is.",
+      "ai": true,
+      "file": "the GLB from its Meshy page's Download (Meshy_AI_I_photorealistic_male_mallard_peacefully_20260414_texture.glb)",
+      "sha256": "7ace648cebefa9a8e637bde086f3d9c61db1a30a58cdae085e9f68a1e993679e"
     },
     "generated-warrior": {
       "work": "Ancient tribal warrior for Warriors (generated for civ.one)",
@@ -28628,6 +28641,26 @@
       },
       "budget": 1600,
       "made": "made in Blender; baked"
+    },
+    "mallard": {
+      "units": [],
+      "pond": [
+        "duck"
+      ],
+      "source": "meshy-mallard",
+      "cut": {
+        "mode": "parts",
+        "tris": 3000,
+        "texture": 1024
+      },
+      "stage": {
+        "measure": "along",
+        "size": 0.58,
+        "turn": 0,
+        "clip": 0.33
+      },
+      "budget": 3000,
+      "made": "simplified; cut flat at the waterline, its legs and belly under the water left out"
     }
   },
   "extras": {}

@@ -312,8 +312,10 @@ def finish(roster, built):
         f.write(check.credits_md(roster, credits))
     specials = len(manifest['names'].get('special', {}))
     wonders = len(manifest['names'].get('wonder', {}))
+    pond = len(manifest['names'].get('pond', {}))
     print(f'{s["id"]}: {len(models)} models, {len(names)} unit types, ' + (f'{specials} specials, ' if specials else '')
-          + (f'{wonders} Wonder{"s" if wonders > 1 else ""}, ' if wonders else '') + f'{len(credits)} credits')
+          + (f'{wonders} Wonder{"s" if wonders > 1 else ""}, ' if wonders else '')
+          + (f'{pond} pond life, ' if pond else '') + f'{len(credits)} credits')
 
 
 def main():
