@@ -780,7 +780,7 @@
           "cut": {
             "mode": "rewrap",
             "tris": 950,
-            "texture": 512,
+            "texture": 256,
             "depth": 8
           },
           "stage": {
@@ -2652,7 +2652,7 @@
           "cut": {
             "mode": "rewrap",
             "tris": 950,
-            "texture": 512,
+            "texture": 256,
             "depth": 8
           },
           "stage": {
@@ -3507,7 +3507,7 @@
           "cut": {
             "mode": "rewrap",
             "tris": 700,
-            "texture": 512,
+            "texture": 256,
             "depth": 8
           },
           "stage": {
@@ -4964,7 +4964,7 @@
           "cut": {
             "mode": "rewrap",
             "tris": 1350,
-            "texture": 1024,
+            "texture": 512,
             "depth": 7
           },
           "stage": {
@@ -5182,7 +5182,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 2000,
-        "texture": 512,
+        "texture": 256,
         "depth": 8
       },
       "stage": {
@@ -6734,7 +6734,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 3000,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8
       },
       "stage": {
@@ -8705,7 +8705,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 2000,
-        "texture": 512,
+        "texture": 256,
         "depth": 8
       },
       "stage": {
@@ -9838,7 +9838,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 3500,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8,
         "solidify": 0.006
       },
@@ -10095,7 +10095,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1660,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "height",
@@ -11988,7 +11988,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 2820,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8
       },
       "stage": {
@@ -13323,7 +13323,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 1700,
-        "texture": 512,
+        "texture": 256,
         "depth": 8
       },
       "stage": {
@@ -15187,7 +15187,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1800,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "height",
@@ -16684,7 +16684,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 2000,
-        "texture": 512,
+        "texture": 256,
         "depth": 8
       },
       "stage": {
@@ -17816,7 +17816,7 @@
       "cut": {
         "mode": "parts",
         "tris": 2500,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "along",
@@ -17860,7 +17860,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 3500,
-        "texture": 1024,
+        "texture": 512,
         "depth": 9
       },
       "stage": {
@@ -17893,7 +17893,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 3000,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8
       },
       "stage": {
@@ -19600,7 +19600,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 1700,
-        "texture": 512,
+        "texture": 256,
         "depth": 8
       },
       "stage": {
@@ -21472,7 +21472,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 2750,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8
       },
       "stage": {
@@ -23093,7 +23093,7 @@
       "cut": {
         "mode": "parts",
         "tris": 3500,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "along",
@@ -23135,7 +23135,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 1700,
-        "texture": 512,
+        "texture": 256,
         "depth": 8
       },
       "stage": {
@@ -25401,7 +25401,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 2000,
-        "texture": 512,
+        "texture": 256,
         "depth": 8
       },
       "stage": {
@@ -26521,7 +26521,7 @@
       "cut": {
         "mode": "parts",
         "tris": 2500,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "along",
@@ -26557,7 +26557,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 3500,
-        "texture": 1024,
+        "texture": 512,
         "depth": 9
       },
       "stage": {
@@ -26591,7 +26591,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1000,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "height",
@@ -26882,7 +26882,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1000,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "height",
@@ -27154,7 +27154,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1000,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "height",
@@ -27432,7 +27432,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1000,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "height",
@@ -27719,7 +27719,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1000,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "along",
@@ -28051,7 +28051,7 @@
       "cut": {
         "mode": "parts",
         "tris": 800,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "height",
@@ -28317,7 +28317,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 300,
-        "texture": 512,
+        "texture": 256,
         "depth": 8,
         "solidify": 0.01
       },
@@ -28339,7 +28339,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 8000,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8
       },
       "stage": {
@@ -28359,7 +28359,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 8000,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8
       },
       "stage": {
@@ -28379,7 +28379,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 8000,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8
       },
       "stage": {
@@ -28399,7 +28399,7 @@
       "cut": {
         "mode": "parts",
         "tris": 8000,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "height",
@@ -28418,7 +28418,7 @@
       "cut": {
         "mode": "parts",
         "tris": 8000,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "height",
@@ -28437,7 +28437,7 @@
       "cut": {
         "mode": "parts",
         "tris": 8000,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "height",
@@ -28456,7 +28456,7 @@
       "cut": {
         "mode": "parts",
         "tris": 8000,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "height",
@@ -28475,7 +28475,7 @@
       "cut": {
         "mode": "parts",
         "tris": 8000,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "height",
@@ -28494,7 +28494,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 8000,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8,
         "islands": 0.002
       },
@@ -28515,7 +28515,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 8000,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8
       },
       "stage": {
@@ -28535,7 +28535,7 @@
       "cut": {
         "mode": "rewrap",
         "tris": 8000,
-        "texture": 1024,
+        "texture": 512,
         "depth": 8,
         "islands": 0.002
       },
@@ -28556,7 +28556,7 @@
       "cut": {
         "mode": "parts",
         "tris": 800,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "along",
@@ -28575,7 +28575,7 @@
       "cut": {
         "mode": "parts",
         "tris": 800,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "along",
@@ -28594,7 +28594,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1500,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "height",
@@ -28613,7 +28613,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1500,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "height",
@@ -28632,7 +28632,7 @@
       "cut": {
         "mode": "parts",
         "tris": 1600,
-        "texture": 512
+        "texture": 256
       },
       "stage": {
         "measure": "height",
@@ -28651,7 +28651,7 @@
       "cut": {
         "mode": "parts",
         "tris": 3000,
-        "texture": 1024
+        "texture": 512
       },
       "stage": {
         "measure": "along",
