@@ -29,11 +29,11 @@ map draws each type from one set.
 
 ## What's here
 
-- **`models/*.glb`:** one glTF binary for each model, facing `+z`, with one baked colour texture (JPEG, 512 px or 1024
-  px, as `roster.json` says: 512 px for most people and animals), and, for a unit, a PNG at half that size for its
+- **`models/*.glb`:** one glTF binary for each model, facing `+z`, with one baked colour texture (JPEG, 256 px or 512
+  px, as `roster.json` says: 256 px for most people and animals), and, for a unit, a PNG at half that size for its
   owner's colour; the Partisans, Riflemen, Marines, Musketmen, Alpine Troops, Cavalry and Dragoons have a second JPEG
   (256 px), for their molotov, rifle, musket, sabre or carbine. The Settlers, a group, have one for each member: the
-  man, the woman and the boy (512 px), the man's shovel and the cart's wheel (256 px) and the cart (1024 px). Each was
+  man, the woman, the boy, the man's shovel and the cart's wheel (256 px) and the cart (512 px). Each was
   cut down to its budget where it was over (2,000 triangles for a person, 3,000 for a rider, 4,500 for the Settlers,
   2,500 for an aircraft, 3,500 for a ship, 300 to 1,000 for an animal, 3,000 for the duck and 8,000 for a Wonder), and
   its colour baked into the texture. Each carries its credit in `asset.copyright`, and its credit, licence and what was
@@ -291,6 +291,10 @@ Building the models again needs [Blender](https://www.blender.org) (4.5 was used
 ```bash
 python3 -I tools/build.py --blender /path/to/blender --originals /path/to/originals
 ```
+
+The textures were baked at twice their size at first, and halved afterwards (`tools/halve.py`, once, standard library
+and macOS's `sips`): the map draws a person under 200 device px tall, so the smaller textures look the same there. A
+build bakes at the roster's sizes, so it needs no halving.
 
 Name models to build only those. Blender runs with its factory settings and with scripts in files turned off, and
 reads the originals only as data. Without `--originals`, `build.py` only writes each model's `asset.copyright` and

@@ -96,7 +96,7 @@
  "models": {
   "settlers": {
    "file": "models/settlers.glb",
-   "sha256": "1d35e8adafab94051816b6020c4929a2a26f6ce77bc3c89436c644b76cc34f25",
+   "sha256": "65c612f60d9ed6330518772b54715efa6b84f1ec589105dfd9d889b9c3493a17",
    "extent": {
     "across": [
      -1.213,
@@ -117,7 +117,7 @@
    "made": "generated; the man, the woman and the boy taken from the three, the cart cut free of the old Settlers and its wheel split off; rewrapped; the owner's colour on the cart's load; posed, the man with a shovel to dig; joined, the wheel rounded and put on both sides",
    "rigged": {
     "file": "models/rigged/settlers.glb",
-    "sha256": "9c5e047d342c6f87b278ba01ced005ceaa4bbe5cae64c780e4551c4761e3dd37",
+    "sha256": "a2041626d4bedb81dd15539a6e96e2982c6f7585dfa4ec2103e32369e9c5fd21",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -129,7 +129,7 @@
   },
   "warrior": {
    "file": "models/warrior.glb",
-   "sha256": "a898e7cb500879e9ded952a1e00b5ca1c3f4ff27d2d7c8ef54dcdf6c8f148951",
+   "sha256": "9e4833ba0990f87a4dc13b8bb66ea24c6362daf9f195931da7566f61369bfffb",
    "extent": {
     "across": [
      -0.553,
@@ -148,7 +148,7 @@
    "made": "generated; rewrapped; the owner's colour on the cloak; posed, his club and shield held whole",
    "rigged": {
     "file": "models/rigged/warrior.glb",
-    "sha256": "6ea67e877ebf31b1c72b886efa0a9d072fb0ca3b01dc5e0b65a0ebe730232494",
+    "sha256": "2e8d7fa330890759af7eb100f5e31b38476b95d2b91af7aad352a693c5154be2",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -163,7 +163,7 @@
   "knight": {
    "file": "models/knight.glb",
    "scale": 0.0875,
-   "sha256": "ce1ae1776683788dd114bb52978240ddb9fbe7c9ec966f3f051a1ed2654b867d",
+   "sha256": "396653ba4843683995eb3772b909c3c025122c39fd4aa863c741991086beac33",
    "extent": {
     "across": [
      -0.497,
@@ -182,7 +182,7 @@
    "made": "generated; his lance's foot dropped; rewrapped; the owner's colour on the caparison; posed, on his horse, his lance held whole",
    "rigged": {
     "file": "models/rigged/knight.glb",
-    "sha256": "376b3b4404532c50451e5c1e477406f338568114e391e88c870817f40422a458",
+    "sha256": "f5f1ca2bc008af96e6a89928e833b2ed6cae0b0e8be094f1a7031c4ef0a09429",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -196,7 +196,7 @@
   },
   "explorer": {
    "file": "models/explorer.glb",
-   "sha256": "73ab988771fb457136e13ccfa06b21936a14ff75e2e51ce42709d4ddad97b39b",
+   "sha256": "71a4ccc485baafdc05369f4f3afee2ef598b8a075104cc12673f4d5512339b9b",
    "extent": {
     "across": [
      -0.395,
@@ -215,7 +215,7 @@
    "made": "generated; his coil of rope dropped; rewrapped; the owner's colour on the jacket; posed, his arms at his sides",
    "rigged": {
     "file": "models/rigged/explorer.glb",
-    "sha256": "5c5c3e5b350e7c72109822f916359faae5bfadf3e1b69116d1b64322c765cd80",
+    "sha256": "db2d9f357602611df54c020e97bc76c59680adf2f76552c1f52ed9125aa688d0",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -226,7 +226,7 @@
   "sail": {
    "file": "models/sail.glb",
    "scale": 0.013636,
-   "sha256": "aa81c2f273f580d0e60b0278c5a3785d94f88471e67acb2542d9a046a800c750",
+   "sha256": "1be828124bfe32cc4f99a2bcae6a4d20091bed1b9ae703fe3d7ae74678d3b03b",
    "extent": {
     "across": [
      -5.085,
@@ -247,7 +247,7 @@
   },
   "rifleman": {
    "file": "models/rifleman.glb",
-   "sha256": "a2e2bd28bf39484fa928f5692e0de4292a1dd9df5ac0396fd221e45942f10cdb",
+   "sha256": "274f770317b676eb47620b8949177b15bb4fb80b7f7fba9b16b23637618d07d0",
    "extent": {
     "across": [
      -0.393,
@@ -266,7 +266,7 @@
    "made": "generated; simplified; the rifle split off, made whole from its mirror image and put in his right hand; the owner's colour on the tunic; posed, his arms at his sides and his rifle grounded by his right foot",
    "rigged": {
     "file": "models/rigged/rifleman.glb",
-    "sha256": "5c62b34fefba58114fee69a8f0dbfafce746c7ea5ec5311eb72b750c21447c41",
+    "sha256": "1077475c206c909a53418ff0c57d62cfc8dc64c812f6063c3c1a760897024a55",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -287,7 +287,7 @@
   "cavalry": {
    "file": "models/cavalry.glb",
    "scale": 0.090284,
-   "sha256": "6d24932653341f231708eaabb5c4102f0a4f3840d0d163cfbb04223ec7b695d7",
+   "sha256": "00904f7ac67c1eac0b81a9f0597c2f5cafa0bfdd32177657c309bc6b2c297fed",
    "extent": {
     "across": [
      -0.451,
@@ -307,7 +307,7 @@
    "made": "generated; mirrored; his sabre's hilt dropped; rewrapped; a sabre put in his right hand; the owner's colour on the uniform and saddle cloth; posed, on his horse, his sabre at the carry",
    "rigged": {
     "file": "models/rigged/cavalry.glb",
-    "sha256": "d84a5c6ee33dc0450e65b442fe1a96703f794a1538c341d7b249ad748884cded",
+    "sha256": "a17e5014949e6f21298de90cdedbcfdeae7253b7c3a6d4e6da830c76f5f11512",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -321,7 +321,7 @@
   },
   "alpine-trooper": {
    "file": "models/alpine-trooper.glb",
-   "sha256": "bae3cdd8b97f33ea31c039c09ebca5e6fe04ab1147c1cdf62448aced5db40173",
+   "sha256": "7d38b57d6f51cdcc2baf33804feb2191f181a0b8fc5f4689bbc1e0c3f3bbfb58",
    "extent": {
     "across": [
      -0.387,
@@ -341,7 +341,7 @@
    "made": "generated; rewrapped; his rifle generated apart and put in his right hand; the owner's colour on the smock; posed, his arms at his sides and his rifle at the trail in his right hand",
    "rigged": {
     "file": "models/rigged/alpine-trooper.glb",
-    "sha256": "93dd411ae49eb0380ddd2ac0f7e9b193fa3c322fc126b049567162187870e395",
+    "sha256": "bb05c75d08132e20a28c5596eb97b5a9fce992ed2f02bdf2a9abe6135b5cb7d2",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -361,7 +361,7 @@
   },
   "partisan": {
    "file": "models/partisan.glb",
-   "sha256": "0a9aa0efd230733c67b0b708c44879eb5a6411815ac0be4ddc488a664545b4c6",
+   "sha256": "8d0fa70bc7af43301fe99b4f54d03d6c3a2334772f92f95e681893654822e517",
    "extent": {
     "across": [
      -0.409,
@@ -381,7 +381,7 @@
    "made": "generated figure, simplified; the molotov put in his right hand; the owner's colour on the hoodie; posed, his arms at his sides and the molotov held low",
    "rigged": {
     "file": "models/rigged/partisan.glb",
-    "sha256": "1db485da883d63564021aaddc4ce8d2b7317f38d098bddcebfdee1305366c46e",
+    "sha256": "c1a7dc92eaeb387da1d7ef8c2aedb48a16a6d4f0ba65bb5da8c05ac8fc6a904d",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -400,7 +400,7 @@
   },
   "spy": {
    "file": "models/spy.glb",
-   "sha256": "57dfe832fe74bb0afc12dbc44b2525198a6851553f2bfa3efd83d9d967d9bec5",
+   "sha256": "b5eda8cd72353b2dbbf6297b860386c4b86327203d62a8c632e9979d7e6eaee5",
    "extent": {
     "across": [
      -0.376,
@@ -419,7 +419,7 @@
    "made": "generated; rewrapped; the owner's colour on the coat; posed, her arms at her sides",
    "rigged": {
     "file": "models/rigged/spy.glb",
-    "sha256": "c07d08bf093f2ecdd2eb1a0f3a7c7ef9b146bfab409fd164da5bbe05da820053",
+    "sha256": "12bee52198854834ffb46d161346f9da795ce96728f030c35677302c2c2964f9",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -430,7 +430,7 @@
   "bomber": {
    "file": "models/bomber.glb",
    "scale": 0.008095,
-   "sha256": "fd6fcf56fb5199981864eca508d0bcb8ed727812bfeff1f8c6b6791c37d80fe4",
+   "sha256": "c260d0481bcf3a63aaa62ce8804996356e7bc567d391709f9e74084646caadb5",
    "extent": {
     "across": [
      -14.969,
@@ -451,7 +451,7 @@
   "ironclad": {
    "file": "models/ironclad.glb",
    "scale": 0.005167,
-   "sha256": "ffc35a9d4627c3694000ba6d07fa5a13b7b1c77118a5b5071f3e4431691835d0",
+   "sha256": "4a5f795d07f0f90f0d2aa10ac04708bed5b3b37a38d1e5e7ce9ac88912c7a1a0",
    "extent": {
     "across": [
      -7.719,
@@ -473,7 +473,7 @@
   "crusader": {
    "file": "models/crusader.glb",
    "scale": 0.087866,
-   "sha256": "db5ce64700fd6767dbb162df99413039639b33358d7965e30f9965cba99cc849",
+   "sha256": "e54c0d2556bbb26766a019ef5a5fb81d630c5905af22e331370ce1771edf6922",
    "extent": {
     "across": [
      -0.491,
@@ -492,7 +492,7 @@
    "made": "generated; rewrapped; the owner's colour on the surcoat, caparison and shield; posed, on his horse, his sword held whole",
    "rigged": {
     "file": "models/rigged/crusader.glb",
-    "sha256": "006a52057bf4f13ac621e17a7545baad1ff927159a6a39fa897fce8e99dba4dd",
+    "sha256": "62ddc4e778e74291f6d3e5c360dfd4b7bf1ec69f5db53d4259b37cdab54789f0",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -506,7 +506,7 @@
   },
   "musketman": {
    "file": "models/musketman.glb",
-   "sha256": "695c91c1b691e0a7fdcc1fbd55dfe723ec970140bbc55bff2baa20b323fa3a7b",
+   "sha256": "e8141c8b45f2ea32e35ceadab355c0bba6455354ff42356e261436ce983c6acc",
    "extent": {
     "across": [
      -0.385,
@@ -526,7 +526,7 @@
    "made": "generated; rewrapped; his musket generated apart and put in his right hand; the owner's colour on the coat; posed, his arms at his sides and his musket grounded by his right foot",
    "rigged": {
     "file": "models/rigged/musketman.glb",
-    "sha256": "3cf6291807a99118558bd0d92c73f63edbb93c5f7c81ddb1f61c1c90d6ceb284",
+    "sha256": "80f2731e626bdc8754ca09d95e4aa612a07dd106bd0f2bb9fc3ac13a2b280ec5",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -547,7 +547,7 @@
   "dragoon": {
    "file": "models/dragoon.glb",
    "scale": 0.094,
-   "sha256": "833780f54cc8a2d51384f7b253f3376fbf7e0aea9d9e99dbffe67598083043b7",
+   "sha256": "361376e1edae9fb12920d3c7d7c169209392dee699ac8aafa4ec1ea860124824",
    "extent": {
     "across": [
      -0.422,
@@ -567,7 +567,7 @@
    "made": "generated; rewrapped; a carbine (the Musketmen's musket, scaled down) put in his right hand; the owner's colour on the coat and saddle cloth; posed, on his horse, his carbine at the advance",
    "rigged": {
     "file": "models/rigged/dragoon.glb",
-    "sha256": "528b575417b0d81f16707d3b6c6f070b03217e6a4ee36bb5ba1dd7a495fb5ada",
+    "sha256": "1f62da40a70f3f18df3511acbe34caf0d0f939efb2eacb95ee61cfc659c59d81",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -588,7 +588,7 @@
   "frigate": {
    "file": "models/frigate.glb",
    "scale": 0.007778,
-   "sha256": "cd44a195c2748acdd698e533a51658cd333c40d577ab2097773604e472d94374",
+   "sha256": "3106bc5841986387d998f25c379ce9de7ffb887ca166f0974c24024ccfecdc70",
    "extent": {
     "across": [
      -9.16,
@@ -609,7 +609,7 @@
   },
   "marine": {
    "file": "models/marine.glb",
-   "sha256": "daa89400d96283d3546602f721018573d052b05684849efb7d3af09ebfae82c8",
+   "sha256": "583c4443936263428aeac01d2b8442562a3ec280513f64d026a05be3898714b1",
    "extent": {
     "across": [
      -0.313,
@@ -629,7 +629,7 @@
    "made": "generated; rewrapped; his rifle generated apart and put in his right hand; the owner's colour on the shirt and vest; posed, his arms at his sides and his rifle held by its grip, muzzle down",
    "rigged": {
     "file": "models/rigged/marine.glb",
-    "sha256": "74ab525394b7d482a78d21b96be985f399ecfde6d7a918ab3bad119e3dfc3961",
+    "sha256": "00f25da147c00a2997a55bed54e89103e31e3438d810c17040c3129572cf38df",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -659,7 +659,7 @@
   },
   "engineer": {
    "file": "models/engineer.glb",
-   "sha256": "777c2d43479784a518f6cbd5f2717adfb9812222f198da8190e9aecacd416cfe",
+   "sha256": "d617f4eed5589e2996bf0c2d94d655a835e822bcfaf82a3ed93144e7b88d9e44",
    "extent": {
     "across": [
      -0.353,
@@ -678,7 +678,7 @@
    "made": "generated; rewrapped; the owner's colour on the vest; posed, his rolled drawing held whole",
    "rigged": {
     "file": "models/rigged/engineer.glb",
-    "sha256": "8ee1e4046cfdc855b2a281f49d70a274bbbcdfc8b4cc69361553c541a8aac523",
+    "sha256": "a41c9bdd94ac1cf420ddf4efa1283a0eac47c7499918fbfb3740e672ee7784c6",
     "clips": {
      "idle": "idle",
      "move": "move",
@@ -689,7 +689,7 @@
   "stealth-bomber": {
    "file": "models/stealth-bomber.glb",
    "scale": 0.004743,
-   "sha256": "e95ef3fff76ec76ce6bf196ce01fe0a92a93de55769b8b32b7c7539791fb7658",
+   "sha256": "eac3c06dc266f6234a9067e3ed4a9949533c68ebc943e3fd8d5aa737e5be2d40",
    "extent": {
     "across": [
      -25.285,
@@ -710,7 +710,7 @@
   "transport": {
    "file": "models/transport.glb",
    "scale": 0.002815,
-   "sha256": "5855c8355385cfabace142dc7dc70d9ace6f167851b20372a2a8a02f945eec55",
+   "sha256": "2c9214cdfebe04a533e9aaa630164527c81071557bb9c8acbbf4b582c07bdaca",
    "extent": {
     "across": [
      -10.093,
@@ -731,7 +731,7 @@
   },
   "horse-bay": {
    "file": "models/horse-bay.glb",
-   "sha256": "8fc0f56049e1d0dd8776e736b2095a948b43da1c070aeb106a0ed3d39f2102b8",
+   "sha256": "ce98f0b919da2c794d5554594534fa55927019ea852f83a8d803799f535d5d61",
    "extent": {
     "across": [
      -0.315,
@@ -750,7 +750,7 @@
    "made": "generated; simplified; recoloured a bay; posed as it stands",
    "rigged": {
     "file": "models/rigged/horse-bay.glb",
-    "sha256": "e9e1fdadde938407feca8044217083c45e3b594e83de48cbe78c5bd1f7580a55",
+    "sha256": "d257662f3583b9e9a52477ff52b36ad2296a5b8c5df69ad08950a345eaaea599",
     "clips": {
      "idle": "idle"
     }
@@ -758,7 +758,7 @@
   },
   "horse-chestnut": {
    "file": "models/horse-chestnut.glb",
-   "sha256": "171de97be3504ce944c14be8b53b0f40b068f27b7f299c01225746088ecdfc75",
+   "sha256": "e30ccb65593e54fdc82929c04cea1667c459bc8f139f40cc13aab47a74cea7ab",
    "extent": {
     "across": [
      -0.315,
@@ -777,7 +777,7 @@
    "made": "generated; simplified; posed as it stands",
    "rigged": {
     "file": "models/rigged/horse-chestnut.glb",
-    "sha256": "74f77d765c8a35404f182d6e432df0ede03228ee7730dfff182b64b6409abcaa",
+    "sha256": "8f99a8e20b40fbfb8f56b65c27d1faba4d5b8b7d2c3470bbdcda013003c681d7",
     "clips": {
      "idle": "idle"
     }
@@ -785,7 +785,7 @@
   },
   "horse-grey": {
    "file": "models/horse-grey.glb",
-   "sha256": "42b51f95d6ca77b5da92217e6dec652044dc5bd76bb1d3104d6cca9765626dfc",
+   "sha256": "9e52c4c645b6c2b6fbf0076d32cae7338369ebf95050fde7ba3f69628362c79e",
    "extent": {
     "across": [
      -0.315,
@@ -804,7 +804,7 @@
    "made": "generated; simplified; recoloured a grey; posed as it stands",
    "rigged": {
     "file": "models/rigged/horse-grey.glb",
-    "sha256": "7b45e9e3d03f67d4abb0f8377f706a73a2f4d85dc117fb08b3ef0112f702072f",
+    "sha256": "74412ac44bda681523decb2f92347f595bd92040d1e68a1418ea908c5043f48f",
     "clips": {
      "idle": "idle"
     }
@@ -812,7 +812,7 @@
   },
   "bison": {
    "file": "models/bison.glb",
-   "sha256": "aedc48b44fc35ccb9747fa8b840cadf9b2a3e40b82af753bc117a4bf7f1fe4a8",
+   "sha256": "0870dc56192aa4c7b16662e0c1abcbe86d60ca80bbba7565d87f124a5bee5c10",
    "extent": {
     "across": [
      -0.522,
@@ -831,7 +831,7 @@
    "made": "simplified; posed as it stands",
    "rigged": {
     "file": "models/rigged/bison.glb",
-    "sha256": "2d51cd7000b585305be4d3942560c4a30d9a48476c26cbd2b80d2cf890145644",
+    "sha256": "17d3a50800ce0242efe0cb84a243d0ff011b091651eb6483f667eb93687aa6dc",
     "clips": {
      "idle": "idle"
     }
@@ -839,7 +839,7 @@
   },
   "caribou": {
    "file": "models/caribou.glb",
-   "sha256": "220e0fd25e4174deaafbbc7eaadd6a752be9481460fdf422bff609af6f7fce00",
+   "sha256": "6300d2b7839722703e491cb933820503b55748e2175359adf018fd8b7838be3c",
    "extent": {
     "across": [
      -0.409,
@@ -858,7 +858,7 @@
    "made": "generated; simplified; posed as it stands",
    "rigged": {
     "file": "models/rigged/caribou.glb",
-    "sha256": "c6b753aa9a4e6118550875dce260032b7283bac732ef0a45f0cc172b991577cf",
+    "sha256": "a9fe11396f1b28d6514d603f095d8be32f6f7078594d63d5b99a3620640115ab",
     "clips": {
      "idle": "idle"
     }
@@ -866,7 +866,7 @@
   },
   "fox": {
    "file": "models/fox.glb",
-   "sha256": "e1bd8d7cc00ef5aea593ca69a5a770b2cb30aed4ff0db2b7aa8619f2e930d450",
+   "sha256": "2fdfd13d010d544858c31d179c48dd3db3238859c24c72390f5604d4499958fe",
    "extent": {
     "across": [
      -0.143,
@@ -885,7 +885,7 @@
    "made": "generated; simplified; posed as it stands",
    "rigged": {
     "file": "models/rigged/fox.glb",
-    "sha256": "18a93e531fa9952ed22f9b40835e2ddc69be5e24d999cb0b2815715b14d996dc",
+    "sha256": "08b0f7cec329f7c290b59ada163eb3056eb457e490e4e434644181c3da54c43b",
     "clips": {
      "idle": "idle"
     }
@@ -893,7 +893,7 @@
   },
   "tuna": {
    "file": "models/tuna.glb",
-   "sha256": "56256da92e3dcdcccf92cd70714960cd86a9614ff5d6019aee9eee4857339d7e",
+   "sha256": "8680d23d19483c2042ece24a8ca29ecbac6e076e7c1150aef9bb060b0d1fd257",
    "extent": {
     "across": [
      -0.287,
@@ -914,7 +914,7 @@
   },
   "st-peters": {
    "file": "models/st-peters.glb",
-   "sha256": "6b6279b7328f644fa2958ec053724d4535810270d8011abbd144f14eb6990334",
+   "sha256": "b857ceae5d4a7890351f5c1ac46442d851f393c68b26f0ce5c061b283750d637",
    "extent": {
     "across": [
      -62.816,
@@ -934,7 +934,7 @@
   },
   "doges-palace": {
    "file": "models/doges-palace.glb",
-   "sha256": "1e9ea6a815458f9da8510925d70fee99306e7b2a6948314619ad358577f0477b",
+   "sha256": "42d54da597b1f3020c41a74b517b16a1e34100b9b7f4be12e6e2aa868def79e8",
    "extent": {
     "across": [
      -25.891,
@@ -954,7 +954,7 @@
   },
   "thomaskirche": {
    "file": "models/thomaskirche.glb",
-   "sha256": "bdef3359035dde558c0d27aedded2c423c0f2fedc7fb116d11321d2d449e0e2c",
+   "sha256": "0bc8d0c32f25364e4c9d9e9a5fa416fb37ee44514f3488c491d4edec6bae70bf",
    "extent": {
     "across": [
      -33.846,
@@ -974,7 +974,7 @@
   },
   "dna": {
    "file": "models/dna.glb",
-   "sha256": "198224690bd4d83186b4b09cba7932c408ef43dda444bb4dba4a1db3ea07f5ec",
+   "sha256": "c88ce2bf3e3168c7327347d968ce1b244ce3642cb9a5757ed881d1d0cc16d2e2",
    "extent": {
     "across": [
      -3.5,
@@ -994,7 +994,7 @@
   },
   "trinity": {
    "file": "models/trinity.glb",
-   "sha256": "9872358b29b7ff12f8daced49d8db1fa04d2f511fec84df29b04af835f0c9b59",
+   "sha256": "83e7d937f86d2deb30e9cc002f2dee941eb69f17a49898070f45ea01dc34e2df",
    "extent": {
     "across": [
      -30.0,
@@ -1014,7 +1014,7 @@
   },
   "seti": {
    "file": "models/seti.glb",
-   "sha256": "642d211748f5ec774c3a4af49fe5a351f42a52d6722637eafe1c3506ad9f456c",
+   "sha256": "b417a15f6ee3295aae5393fb2c97d52a6115621944b4ab0d0dbede00e6c2f571",
    "extent": {
     "across": [
      -50.0,
@@ -1034,7 +1034,7 @@
   },
   "un": {
    "file": "models/un.glb",
-   "sha256": "f60306fac1922a3d88a9ef979945f3d78aa35962c27b5cb71f99f77ae8d2026e",
+   "sha256": "14cf2d6da63c58a7ace08608569d8def638cf2a6784c0f52cc4a984da89631e0",
    "extent": {
     "across": [
      -95.0,
@@ -1054,7 +1054,7 @@
   },
   "apollo": {
    "file": "models/apollo.glb",
-   "sha256": "cb6a7efb738d20fa503a84bf4e95b6ef8262f823ee713b06ad0bb5a721c56599",
+   "sha256": "04baddc0e0d673f7c967cc37746874489b8635a68cb9fd5cc1f1eff8857a9507",
    "extent": {
     "across": [
      -55.0,
@@ -1074,7 +1074,7 @@
   },
   "leonardos-workshop": {
    "file": "models/leonardos-workshop.glb",
-   "sha256": "ef582f179a7afb0b1df5daabbf7d44561c68bcec19605df9b0fc93265f14bb6a",
+   "sha256": "57c722e4531dbd0c3360bb091033d0b9a27942cd0b23af18140411add5c255fb",
    "extent": {
     "across": [
      -7.589,
@@ -1094,7 +1094,7 @@
   },
   "great-gate": {
    "file": "models/great-gate.glb",
-   "sha256": "d63da4b3c90d8ed5fd10e9d74ee13df9f9e5229b3bf38151b568ab66ec46d25f",
+   "sha256": "6a29932bc5965e2968fee888f7b9add7916f773ffa329f7e2d7dd0438026d02f",
    "extent": {
     "across": [
      -13.835,
@@ -1114,7 +1114,7 @@
   },
   "trading-house": {
    "file": "models/trading-house.glb",
-   "sha256": "c137bdb30cc51612d701401e171e0330e35bc88e7578fff720838ce7f2d442ce",
+   "sha256": "f501a9ddbb63e32ba5f6d6d70ecef9554f2d6354c1824a1f96c0b5dbc7af818f",
    "extent": {
     "across": [
      -15.276,
@@ -1134,7 +1134,7 @@
   },
   "gold-quartz": {
    "file": "models/gold-quartz.glb",
-   "sha256": "9109f4012e2b025df2fd7fa3de420dbc713e1b497a7b12bdac87d5cac65339af",
+   "sha256": "755d4800bf8e92bed5e4b49ae2043312623cd3bcb8051a823bdfb4ea42f6fe35",
    "extent": {
     "across": [
      -2.071,
@@ -1154,7 +1154,7 @@
   },
   "ironstone": {
    "file": "models/ironstone.glb",
-   "sha256": "d9438218634ff63089fcdb6cb5d02b1d80048b358a6c91c13009662660d1634e",
+   "sha256": "1992d438fd235b3bee15123fcd312429d4294554e7a97cdf4fa2fdf9b4f5c9e4",
    "extent": {
     "across": [
      -2.113,
@@ -1174,7 +1174,7 @@
   },
   "mulberry": {
    "file": "models/mulberry.glb",
-   "sha256": "a9ab47f3f9341f1e9e329dde4c0325e641e65d478150f73d43f341dc14568933",
+   "sha256": "50e309e2d8a910fa979e1795caa5b6b28c1c68a716d1cfafd73d2fd883aa3ccd",
    "extent": {
     "across": [
      -1.185,
@@ -1194,7 +1194,7 @@
   },
   "grapevine": {
    "file": "models/grapevine.glb",
-   "sha256": "4a1b3f379dcf7229d3e380413a31e66cdca7d0c1da3818c8b327c6b376508972",
+   "sha256": "fce3954e803a3fbee1c0127ffb052b50920582d776ad99a564662c6fea21d82d",
    "extent": {
     "across": [
      -1.129,
@@ -1214,7 +1214,7 @@
   },
   "swamp-derrick": {
    "file": "models/swamp-derrick.glb",
-   "sha256": "5231a68fc45115f166ed28843dddf3c562acb2630554cd1a493f0870bcff7d1b",
+   "sha256": "809295daeb0e895077428f0729ed862e194da43058288e10f4ae1d76bfa43707",
    "extent": {
     "across": [
      -2.708,
@@ -1234,7 +1234,7 @@
   },
   "mallard": {
    "file": "models/mallard.glb",
-   "sha256": "a3c5f5aad698ac1317a52cfcc3873e7bd79c66a2985d39519bee1b34641d7bfe",
+   "sha256": "571e8588a65c53bcf6e4bb184600fbc195f16a53b52943d0132d21134196fbbe",
    "extent": {
     "across": [
      -0.137,
