@@ -6,8 +6,9 @@ Every model whose roster entry's baked texture (`cut.texture`) is over 256 px ha
 smaller than 256: a group's member that small is left), and its files (the model, its rigged one where it has one, and
 each extra) have each of their JPEGs over that size halved to match, and each owner's colour over half of it: a JPEG
 by macOS's `sips`; the owner's colour, a PNG, here, each 2 x 2 of its pixels averaged, colour and alpha apart,
-so where the owner's colour is all there is (alpha 0) the colour under it stays as light as the light it's made of. Nothing else in a file
-changes: its meshes, clips and extras are as they were, its binary chunk laid out again round the smaller images. The
+so where the owner's colour is all there is (alpha 0) the colour under it stays as light as what it's made of.
+Nothing else in a file changes: its meshes, clips and extras are as they were, its binary chunk laid out again round
+the smaller images. The
 manifest's `sha256` of each changed file is written again. A new build from the originals bakes at the roster's size
 in the first place, so this is run once: run again, it would halve them again.
 """
