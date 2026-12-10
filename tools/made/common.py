@@ -42,3 +42,71 @@ def export(path):
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True, export_apply=True)
     n = sum(len(p.vertices) - 2 for o in bpy.context.scene.objects if o.type == 'MESH' for p in o.data.polygons)
     print('EXPORTED', path, 'triangles', n)
+def lathe(name, profile, at, m, segs=16, cap=True, uv_v=None):
+    # A solid turned about z from a profile of (radius, height) from the bottom up, built here (in the same order each
+    #  run), with texture coordinates: u round it, v up it (or as uv_v gives, one per profile point). Closed at the
+    #  top where its last radius is over 0, and at the bottom (cap).
+    bm = bmesh.new(); uv = bm.loops.layers.uv.new('UVMap')
+    rows = []
+    for r, z in profile:
+        if r <= 0:
+            rows.append([bm.verts.new((at[0], at[1], at[2] + z))])
+        else:
+            rows.append([bm.verts.new((at[0] + r * math.cos(2 * math.pi * j / segs), at[1] + r * math.sin(2 * math.pi * j / segs),
+                                       at[2] + z)) for j in range(segs)])
+    vs = uv_v or [k / max(1, len(profile) - 1) for k in range(len(profile))]
+    def face(vs_, uvs):
+        f = bm.faces.new(vs_)
+        for l, t in zip(f.loops, uvs):
+            l[uv].uv = t
+    for k in range(len(rows) - 1):
+        a, b = rows[k], rows[k + 1]
+        for j in range(segs):
+            u0, u1 = j / segs, (j + 1) / segs
+            if len(a) == 1:
+                face((a[0], b[j], b[(j + 1) % segs]), ((u0, vs[k]), (u0, vs[k + 1]), (u1, vs[k + 1])))
+            elif len(b) == 1:
+                face((a[j], a[(j + 1) % segs], b[0]), ((u0, vs[k]), (u1, vs[k]), (u0, vs[k + 1])))
+            else:
+                face((a[j], a[(j + 1) % segs], b[(j + 1) % segs], b[j]), ((u0, vs[k]), (u1, vs[k]), (u1, vs[k + 1]), (u0, vs[k + 1])))
+    if len(rows[-1]) > 1:
+        face(rows[-1], [(0.5 + 0.5 * math.cos(2 * math.pi * j / segs), 0.5 + 0.5 * math.sin(2 * math.pi * j / segs)) for j in range(segs)])
+    if cap and len(rows[0]) > 1:
+        face(rows[0][::-1], [(0.5 + 0.5 * math.cos(-2 * math.pi * j / segs), 0.5 + 0.5 * math.sin(-2 * math.pi * j / segs)) for j in range(segs)])
+    me = bpy.data.meshes.new(name); bm.to_mesh(me); bm.free()
+    o = bpy.data.objects.new(name, me); bpy.context.collection.objects.link(o); me.materials.append(m); return o
+def planar_uv(o, scale):
+    # Texture coordinates projected flat on each face from the axis it faces most, `scale` metres to the texture,
+    #  so a tiled texture keeps its size on every face.
+    me = o.data
+    if not me.uv_layers:
+        me.uv_layers.new(name='UVMap')
+    uv = me.uv_layers.active.data
+    for p in me.polygons:
+        n = p.normal; ax = max(range(3), key=lambda i: abs(n[i]))
+        a, b = [(1, 2), (0, 2), (0, 1)][ax]
+        for li in p.loop_indices:
+            v = me.vertices[me.loops[li].vertex_index].co
+            uv[li].uv = (v[a] / scale, v[b] / scale)
+def noise_image(name, size, base, spread, rng, cells=(4, 8, 16, 32), streaks=0.0):
+    # A tiling texture of smooth value noise round a colour (several scales of random cells, each taken between its
+    #  points smoothly and wrapping round), and, with streaks, darker runs down it, as rain leaves on a mud wall.
+    import numpy as np
+    acc = np.zeros((size, size))
+    for k, c in enumerate(cells):
+        g = rng.random((c, c))
+        t = np.arange(size) * c / size; i = np.floor(t).astype(int); f = t - i; f = f * f * (3 - 2 * f)
+        rows = g[i] * (1 - f)[:, None] + g[(i + 1) % c] * f[:, None]
+        acc += (rows[:, i] * (1 - f)[None, :] + rows[:, (i + 1) % c] * f[None, :]) / (k + 1)
+    acc = (acc - acc.mean()) / (acc.std() + 1e-9)
+    if streaks:
+        acc -= streaks * np.repeat(rng.random((1, size)) ** 4, size, 0) * 3
+    rgb = np.clip(np.array(base)[None, None, :] * (1 + spread * acc[:, :, None]), 0, 1)
+    img = bpy.data.images.new(name, size, size)
+    img.pixels = np.concatenate([rgb, np.ones((size, size, 1))], 2).astype(np.float32).ravel()
+    img.file_format = 'PNG'; img.pack(); return img
+def tex_mat(name, img, rough=0.9):
+    m = bpy.data.materials.new(name); m.use_nodes = True
+    t = m.node_tree.nodes.new('ShaderNodeTexImage'); t.image = img
+    p = m.node_tree.nodes['Principled BSDF']; p.inputs['Roughness'].default_value = rough
+    m.node_tree.links.new(t.outputs['Color'], p.inputs['Base Color']); return m

@@ -5,7 +5,7 @@
     "licence": {
       "name": "CC0 1.0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+      "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; eight Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the thirteen made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
     }
   },
   "date": "22 November 2026",
@@ -758,6 +758,48 @@
       "made": "built in Blender by tools/made/swamp_oil.py: a timber derrick on a plank platform on piles, an engine shed, a pipe and reeds",
       "file": "tools/made/swamp_oil.py's output",
       "sha256": "1c03b1256f05bed11ea54a3d2dc9c88c5a0b487345497a04f05ae9f211ce5589",
+      "ai": false
+    },
+    "made-great-mosque-of-djenne": {
+      "work": "The Great Mosque of Djenné for the Religion plugin (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/djenne.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/djenne.py: the mud-brick mosque on its plinth, three ribbed towers on its qibla wall crowned with cones and ostrich eggs, buttress pilasters rising to cones and rows of palm-wood torons",
+      "file": "tools/made/djenne.py's output",
+      "sha256": "26875955aca3340347f50c76d42b4af459dab7191a17cd75a07c37e1660c855e",
+      "ai": false
+    },
+    "made-hagia-sophia": {
+      "work": "Hagia Sophia for the Religion plugin (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/hagia_sophia.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/hagia_sophia.py: the great dome on its windowed drum, the half-domes and exedrae along the nave, the buttressed block and four minarets",
+      "file": "tools/made/hagia_sophia.py's output",
+      "sha256": "67e76e4e890c1d86fe908fa7d5719b9a9a1ce4c67b72e29aa85305869e030199",
+      "ai": false
+    },
+    "made-borobudur": {
+      "work": "Borobudur for the Religion plugin (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/borobudur.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/borobudur.py: five stepped square terraces with balustrades and gates, three round terraces of 72 bell stupas round the great stupa",
+      "file": "tools/made/borobudur.py's output",
+      "sha256": "be987b5e60b8cc07cb2e08ffef481236af45d6248bfeb0d1be668ed9a7abc94d",
       "ai": false
     }
   },
@@ -28661,6 +28703,63 @@
       },
       "budget": 3000,
       "made": "simplified; cut flat at the waterline, its legs and belly under the water left out"
+    },
+    "great-mosque-of-djenne": {
+      "units": [],
+      "wonders": [
+        "GreatMosqueOfDjenne"
+      ],
+      "source": "made-great-mosque-of-djenne",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 31.45,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "hagia-sophia": {
+      "units": [],
+      "wonders": [
+        "HagiaSophia"
+      ],
+      "source": "made-hagia-sophia",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 65.4,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "borobudur": {
+      "units": [],
+      "wonders": [
+        "Borobudur"
+      ],
+      "source": "made-borobudur",
+      "cut": {
+        "mode": "parts",
+        "tris": 8000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 53.86,
+        "turn": 0
+      },
+      "budget": 8000,
+      "made": "made in Blender; baked"
     }
   },
   "extras": {}

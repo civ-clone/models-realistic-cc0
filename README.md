@@ -6,22 +6,25 @@ Realistic units, animals for its specials, some of its Wonders and a duck for it
 Most of these I made for civ.one in [Meshy](https://www.meshy.ai): from each text prompt, Meshy made an image with
 Google's Nano Banana, then a model from the image. The rest are four Meshy community models (the Frigate, the Settlers'
 shovel, the bison and the mallard), a molotov from OpenGameArt, the Cavalry's sabre from Poly Haven and a scan of a
-yellowfin tuna from Sketchfab, all CC0, and five Wonders and five specials I made in Blender (below). All but the
-molotov, the sabre, the tuna and those ten are made with AI, and each file says so. The set draws 20 unit types:
+yellowfin tuna from Sketchfab, all CC0, and eight Wonders and five specials I made in Blender (below). All but the
+molotov, the sabre, the tuna and those thirteen are made with AI, and each file says so. The set draws 20 unit types:
 Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons, Alpine Troops,
 Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also draws the animals
 of five specials: horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the tundra), foxes (Furs) and
 tuna (Fish). Five more I made in Blender from scripts in `tools/made/`, not with AI: gold in a quartz vein, banded
 ironstone (Iron), a mulberry bush hung with cocoons (Silk, the bush Poly Haven's), a grapevine on its wire (Wine) and a
-timber oil derrick in a swamp (Civ1's Oil there). And it draws 11 Wonders, each laid on its site in a city as the map
+timber oil derrick in a swamp (Civ1's Oil there). And it draws 14 Wonders, each laid on its site in a city as the map
 lays a Wonder: still and as it is, sized to the site. Six are generated as the units are: St. Peter's Basilica
 (Michelangelo's Chapel), the Doge's Palace (Marco Polo's Embassy), Leipzig's St. Thomas Church (J.S. Bach's Cathedral),
 a Florentine bottega (Leonardo's Workshop), Trinity College's Great Gate (Isaac Newton's College) and a trading
-company's house after East India House (Adam Smith's Trading Co.). Five I made in Blender from scripts in `tools/made/`,
-not with AI: a double helix monument (the Cure for Cancer), the Trinity test site after the shot (the Manhattan
-Project), a radio telescope after Green Bank's (SETI), the United Nations' headquarters, and a Saturn V on its pad (the
-Apollo Program), its rocket NASA's own model (by NASA/Michael D. Carbajal), which NASA publishes free of copyright in
-the US. Last, a mallard drake swims on the map's ponds.
+company's house after East India House (Adam Smith's Trading Co.). Eight I made in Blender from scripts in
+`tools/made/`, not with AI: a double helix monument (the Cure for Cancer), the Trinity test site after the shot (the
+Manhattan Project), a radio telescope after Green Bank's (SETI), the United Nations' headquarters, and a Saturn V on its
+pad (the Apollo Program), its rocket NASA's own model (by NASA/Michael D. Carbajal), which NASA publishes free of
+copyright in the US; and, for the Religion plugin, Hagia Sophia with its dome, half-domes and four minarets, Borobudur's
+terraces and stupas (built half as tall again as it is, to read at the map's size) and the Great Mosque of Djenné, its
+mud-brick walls ribbed with pilasters and bristling with palm-wood torons. Last, a mallard drake swims on the map's
+ponds.
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D
@@ -272,7 +275,7 @@ map draws each type from one set.
   bigger than life, so the rest have scales of their own, close to models-cimpletoon's sizes: riders 0.21 to 0.22
   squares long, aircraft about 0.24 across their wings, ships 0.30 to 0.38 long.
 - **`tools/`:** the build (`build.py`, with the Blender scripts it runs in `tools/blender/`), the check CI runs
-  (`check.py`), and the Blender scripts I made five Wonders' originals with (`tools/made/`: each builds its original
+  (`check.py`), and the Blender scripts I made eight Wonders' originals with (`tools/made/`: each builds its original
   exactly, as `blender -b --factory-startup -P tools/made/dna.py -- dna.glb`; the Saturn V's also takes NASA's
   `Saturn V.glb`).
 - **`CREDITS.md`:** everyone whose work is here.
