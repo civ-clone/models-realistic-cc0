@@ -117,7 +117,7 @@ import imgsize  # noqa: E402
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 problems = []
 
-# The engine's unit types, by their class names (Civilization and Civilization II).
+# The engine's unit types, by their class names (Civilization and Civilization II, and the Religion plugin's).
 UNITS = {
     'Artillery', 'Battleship', 'Bomber', 'Cannon', 'Caravan', 'Carrier', 'Catapult', 'Chariot', 'Cruiser', 'Diplomat',
     'Fighter', 'Frigate', 'Horseman', 'Ironclad', 'Knight', 'MechanizedInfantry', 'Musketman', 'Nuclear', 'Rifleman',
@@ -125,6 +125,7 @@ UNITS = {
     'AlpineTrooper', 'Archer', 'Cavalry', 'CruiseMissile', 'Crusader', 'Destroyer', 'Dragoon', 'Elephant', 'Engineer',
     'Explorer', 'Fanatic', 'Freight', 'Galleon', 'Helicopter', 'Howitzer', 'Marine', 'MissileCruiser', 'Paratrooper',
     'Partisan', 'Pikeman', 'Spy', 'StealthBomber', 'StealthFighter',
+    'Missionary', 'GreatProphet',
 }
 # The specials civ.one's 3D map draws (web-renderer's models-builtin/specials.ts), by the engine's names for them. A
 #  set names one as a feature (`Horse`) or as that feature on a terrain of its own (`Tundra:Game`, the terrain's name
@@ -135,13 +136,14 @@ SPECIALS = {
 }
 SPECIAL = re.compile(r'(?:[A-Z][A-Za-z]*:)?([A-Za-z]+)\Z')
 # The Wonders civ.one's 3D map lays on their sites, by the engine's names for them (the Great Wall it draws along a
-#  city's edge itself), and those it lays at sea, with their origins at the waterline.
+#  city's edge itself; the Religion plugin's four last), and those it lays at sea, with their origins at the waterline.
 WONDERS = {
     'Pyramids', 'HangingGardens', 'Colossus', 'Lighthouse', 'GreatLibrary', 'Oracle', 'SunTzusWarAcademy',
     'KingRichardsCrusade', 'MarcoPolosEmbassy', 'MichelangelosChapel', 'CopernicusObservatory', 'MagellansExpedition',
     'ShakespearesTheatre', 'LeonardosWorkshop', 'JsBachsCathedral', 'IsaacNewtonsCollege', 'AdamSmithsTradingCompany',
     'DarwinsVoyage', 'StatueOfLiberty', 'EiffelTower', 'WomensSuffrage', 'HooverDam', 'ManhattanProject',
     'UnitedNations', 'ApolloProgram', 'SetiProgram', 'CureForCancer',
+    'Stonehenge', 'HagiaSophia', 'Borobudur', 'GreatMosqueOfDjenne',
 }
 AT_SEA = {'Colossus', 'MagellansExpedition', 'DarwinsVoyage'}
 # What civ.one's 3D map draws on its ponds, by the names its manifest's `names.pond` keys: each floats on the water,

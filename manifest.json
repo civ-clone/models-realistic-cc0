@@ -7,7 +7,7 @@
  "licence": {
   "name": "CC0 1.0",
   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; five Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the ten made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+  "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; eight Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the thirteen made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
  },
  "credits": [
   {
@@ -1251,6 +1251,66 @@
     "https://www.meshy.ai/posts/019d8cab-fb5f-7065-ba39-3a602599e055"
    ],
    "made": "simplified; cut flat at the waterline, its legs and belly under the water left out"
+  },
+  "great-mosque-of-djenne": {
+   "file": "models/great-mosque-of-djenne.glb",
+   "sha256": "18f72b06aff56350f445d687e92bddbd28c82e4463139ddfe6c1047627f90349",
+   "extent": {
+    "across": [
+     -45.6,
+     45.6
+    ],
+    "along": [
+     -33.8,
+     33.8
+    ],
+    "height": 31.45
+   },
+   "triangles": 7470,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
+  },
+  "hagia-sophia": {
+   "file": "models/hagia-sophia.glb",
+   "sha256": "1481b3689b18ce1d1d648f38777fc223815bb14c2cfc1aa4b8f424625b086575",
+   "extent": {
+    "across": [
+     -54.0,
+     54.0
+    ],
+    "along": [
+     -45.2,
+     45.2
+    ],
+    "height": 65.4
+   },
+   "triangles": 3430,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
+  },
+  "borobudur": {
+   "file": "models/borobudur.glb",
+   "sha256": "0158d85f4f873eb634612069eb1fbc31fe7343dde307efb163d4ede386478199",
+   "extent": {
+    "across": [
+     -66.0,
+     66.0
+    ],
+    "along": [
+     -66.0,
+     66.0
+    ],
+    "height": 53.86
+   },
+   "triangles": 7998,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
   }
  },
  "names": {
@@ -1303,7 +1363,10 @@
    "ApolloProgram": "apollo",
    "LeonardosWorkshop": "leonardos-workshop",
    "IsaacNewtonsCollege": "great-gate",
-   "AdamSmithsTradingCompany": "trading-house"
+   "AdamSmithsTradingCompany": "trading-house",
+   "GreatMosqueOfDjenne": "great-mosque-of-djenne",
+   "HagiaSophia": "hagia-sophia",
+   "Borobudur": "borobudur"
   },
   "pond": {
    "duck": "mallard"
