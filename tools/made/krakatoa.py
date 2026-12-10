@@ -22,9 +22,9 @@ AX, AY = -4.0, 2.0  # Anak Krakatau
 
 def anak(x, y):
     d = np.hypot(x - AX, y - AY) * (1 + 0.04 * fbm(x, y, 3, (4, 8)))
-    z = (H + DEEP) * np.clip(1 - d / 19.0, 0, 1) ** 1.15
-    z = np.minimum(z, H + DEEP - 0.0 * d)
-    return z - 3.0 * np.clip(1 - (d / 3.6) ** 2, 0, 1)  # the crater
+    z = (H + DEEP + 4.0) * np.clip(1 - d / 19.0, 0, 1) ** 1.15
+    z = np.minimum(z, H + DEEP)  # cut off flat at its rim
+    return z - 3.0 * np.clip(1 - (d / 3.8) ** 2, 0, 1) ** 0.5  # the crater, 3 m deep in its rim
 
 
 def arc(x, y, r, a0, a1, w, h, seed):
@@ -47,7 +47,7 @@ def rakata(x, y):
 def height(x, y):
     z = np.maximum.reduce([anak(x, y), rakata(x, y), arc(x, y, 40.0, 120, 205, 7.0, 5.0, 5),
                            arc(x, y, 38.0, 20, 75, 5.0, 3.5, 7)])
-    return z - DEEP + 0.3 * fbm(x, y, 9, (16, 32))
+    return z - DEEP + 0.3 * fbm(x, y, 9, (16, 32)) * (z > 0.5)  # (the sea floor round them left flat, so left out)
 
 
 def paint(x, y, z, slope):
@@ -63,7 +63,7 @@ surface('krakatoa', height, paint, mats, n=110, floor=-DEEP)
 # the smoke: puffs rising from the crater and drifting downwind (east), widening and paling as they rise
 for i in range(8):
     t = i / 7
-    puff(f'smoke{i}', (AX + 1.5 + 13.0 * t ** 1.4, AY + 1.0 * math.sin(i * 1.7), H + 2.0 + 18.0 * t), 2.6 + 4.5 * t,
+    puff(f'smoke{i}', (AX + 0.5 + 13.0 * t ** 1.4, AY + 1.0 * math.sin(i * 1.7), H - 1.0 + 21.0 * t), 2.6 + 4.5 * t,
          smoke[0 if t < 0.3 else 1 if t < 0.7 else 2], 100 + i, lump=0.22, squash=0.8)
 join_all('krakatoa')
 export(out)

@@ -7,17 +7,17 @@ Most of these I made for civ.one in [Meshy](https://www.meshy.ai): from each tex
 Google's Nano Banana, then a model from the image. The rest are four Meshy community models (the Frigate, the Settlers'
 shovel, the bison and the mallard), a molotov from OpenGameArt, the Cavalry's sabre from Poly Haven and a scan of a
 yellowfin tuna from Sketchfab, all CC0, and eight Wonders, five specials, a Holy Site and nine natural wonders I made in
-Blender (below). All but the molotov, the sabre, the tuna and those twenty-three are made with AI, and each file says so. The set draws 20 unit
-types: Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons, Alpine Troops,
-Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also draws the animals
-of five specials: horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the tundra), foxes (Furs) and
-tuna (Fish). Five more I made in Blender from scripts in `tools/made/`, not with AI: gold in a quartz vein, banded
-ironstone (Iron), a mulberry bush hung with cocoons (Silk, the bush Poly Haven's), a grapevine on its wire (Wine) and a
-timber oil derrick in a swamp (Civ1's Oil there). And it draws 14 Wonders, each laid on its site in a city as the map
-lays a Wonder: still and as it is, sized to the site. Six are generated as the units are: St. Peter's Basilica
-(Michelangelo's Chapel), the Doge's Palace (Marco Polo's Embassy), Leipzig's St. Thomas Church (J.S. Bach's Cathedral),
-a Florentine bottega (Leonardo's Workshop), Trinity College's Great Gate (Isaac Newton's College) and a trading
-company's house after East India House (Adam Smith's Trading Co.). Eight I made in Blender from scripts in
+Blender (below). All but the molotov, the sabre, the tuna and those twenty-three are made with AI, and each file says
+so. The set draws 20 unit types: Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry,
+Dragoons, Alpine Troops, Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It
+also draws the animals of five specials: horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the
+tundra), foxes (Furs) and tuna (Fish). Five more I made in Blender from scripts in `tools/made/`, not with AI: gold in a
+quartz vein, banded ironstone (Iron), a mulberry bush hung with cocoons (Silk, the bush Poly Haven's), a grapevine on
+its wire (Wine) and a timber oil derrick in a swamp (Civ1's Oil there). And it draws 14 Wonders, each laid on its site
+in a city as the map lays a Wonder: still and as it is, sized to the site. Six are generated as the units are: St.
+Peter's Basilica (Michelangelo's Chapel), the Doge's Palace (Marco Polo's Embassy), Leipzig's St. Thomas Church (J.S.
+Bach's Cathedral), a Florentine bottega (Leonardo's Workshop), Trinity College's Great Gate (Isaac Newton's College) and
+a trading company's house after East India House (Adam Smith's Trading Co.). Eight I made in Blender from scripts in
 `tools/made/`, not with AI: a double helix monument (the Cure for Cancer), the Trinity test site after the shot (the
 Manhattan Project), a radio telescope after Green Bank's (SETI), the United Nations' headquarters, and a Saturn V on its
 pad (the Apollo Program), its rocket NASA's own model (by NASA/Michael D. Carbajal), which NASA publishes free of
@@ -49,19 +49,22 @@ map draws each type from one set.
   px, as `roster.json` says: 256 px for most people and animals), and, for a unit, a PNG at half that size for its
   owner's colour; the Partisans, Riflemen, Marines, Musketmen, Alpine Troops, Cavalry and Dragoons have a second JPEG
   (256 px), for their molotov, rifle, musket, sabre or carbine. The Settlers, a group, have one for each member: the
-  man, the woman, the boy, the man's shovel and the cart's wheel (256 px) and the cart (512 px). Each was
-  cut down to its budget where it was over (2,000 triangles for a person, 3,000 for a rider, 4,500 for the Settlers,
-  2,500 for an aircraft, 3,500 for a ship, 300 to 1,000 for an animal, 3,000 for the duck and 8,000 for a Wonder), and
-  its colour baked into the texture. Each carries its credit in `asset.copyright`, and its credit, licence and what was
-  done to it in `asset.extras`.
+  man, the woman, the boy, the man's shovel and the cart's wheel (256 px) and the cart (512 px). Each was cut down to
+  its budget where it was over (2,000 triangles for a person, 3,000 for a rider, 4,500 for the Settlers, 2,500 for an
+  aircraft, 3,500 for a ship, 300 to 1,000 for an animal, 3,000 for the duck, 8,000 for a Wonder and 6,000 for a natural
+  wonder), and its colour baked into the texture. Each carries its credit in `asset.copyright`, and its credit, licence
+  and what was done to it in `asset.extras`.
 - **Standing and floating:** a model stands on its origin, centred across and along, at its real size in metres (a
   Wonder at its real height, its footprint as it came; a group, the Settlers, stands where its members are placed
   about it). A ship floats with its origin at the waterline, its draught under it (`extent.draught`). A fish, the tuna,
   has its origin at its middle (`centre`), as the map's shoals swim and leap about it, so half its height is under it
   (`extent.draught` too). The duck floats with its origin at the waterline, cut flat there (`clip`), its legs and belly
   under the water left out, so nothing is under it. A natural wonder is built on a square 100 m across (its sizes made
-  up, not real), centred on it, so the map can fit each to its square alike: its foot comes down to the ground at its
-  edge, with no base or walls, for the map's own terrain to meet. The Great Barrier Reef and Krakatoa, which the map
+  up, not real), so the map can fit each to its square alike: the map draws 100 m of it as one square, ignoring the
+  set's scale, and doesn't size it by its extent (Uluru is long and narrow, the reefs and Old Faithful's pines don't
+  reach the corners). It's centred on its bounding box, as every model here is, which puts its middle within a metre
+  or so of the square's. Its foot comes down to the ground at its edge, with no base or walls, for the map's own
+  terrain to meet. The Great Barrier Reef and Krakatoa, which the map
   lays at sea, have their origins at the waterline, their reefs' and islands' feet going down 3 m under it
   (`extent.draught`); the reef's flats lie at the waterline, its lagoons under it, and its coral heads and cay above.
 - **The owner's colour:** each unit's model takes its owner's colour on one part, as models-0ad and models-cimpletoon
@@ -274,18 +277,19 @@ map draws each type from one set.
   - each source: its page, author and licence, where its file came from and that file's SHA-256, and, for the ones I
     made, the prompt; whether it's made with AI (`ai`), and with what where it isn't Meshy (`ai_with`);
   - each model: the unit types it draws, or the specials (`specials`), Wonders (`wonders`), pond life (`pond`), tile
-    improvements (`improvements`) or natural wonders (`naturalWonders`), its source, a piece its original fuses to the figure and how it's split off (`split`:
-    the Rifleman's rifle, made whole from its mirror image) or what's dropped before it's cut (the Explorer's rope), how
-    it's cut (its see-through cards, such as leaves, first cut to their outline, `trim`; part by part, or wrapped in one
-    new surface, which can be closed over a split piece's slits, its loose specks dropped (`islands`)), how it's turned
-    (or mirrored) and sized, how much of its foot is cut away to stand it flat (`clip`, a share of its height: a
-    building on a hill, or the duck at the waterline), how deep a ship floats (or a fish centred), how its texture is
-    tinted (`tint`: the bay and grey horses, from the chestnut), the prop put in (the Partisan's molotov, a weapon
-    generated apart, or the piece split off), turned to be held as the figure is posed, where its owner's colour goes,
-    how a figure is posed, how it's rigged and its clips (or the clips of its source's own that it keeps, `clips`: its
-    skeleton's, by `tools/blender/clips.py`, or, with `rigid`, its parts' as nodes, by `tools/blender/rigid_morphs.py`
-    and `tools/blender/node_clips.py`; none here yet, but models-realistic-by's elephant, elk, pheasant and blue whale
-    (`clips`) and pumpjack (`rigid`)), its budget, and its scale where it isn't the set's;
+    improvements (`improvements`) or natural wonders (`naturalWonders`), its source, a piece its original fuses to the
+    figure and how it's split off (`split`: the Rifleman's rifle, made whole from its mirror image) or what's dropped
+    before it's cut (the Explorer's rope), how it's cut (its see-through cards, such as leaves, first cut to their
+    outline, `trim`; part by part, or wrapped in one new surface, which can be closed over a split piece's slits, its
+    loose specks dropped (`islands`)), how it's turned (or mirrored) and sized, how much of its foot is cut away to
+    stand it flat (`clip`, a share of its height: a building on a hill, or the duck at the waterline), how deep a ship
+    floats (or a fish centred), how its texture is tinted (`tint`: the bay and grey horses, from the chestnut), the prop
+    put in (the Partisan's molotov, a weapon generated apart, or the piece split off), turned to be held as the figure
+    is posed, where its owner's colour goes, how a figure is posed, how it's rigged and its clips (or the clips of its
+    source's own that it keeps, `clips`: its skeleton's, by `tools/blender/clips.py`, or, with `rigid`, its parts' as
+    nodes, by `tools/blender/rigid_morphs.py` and `tools/blender/node_clips.py`; none here yet, but
+    models-realistic-by's elephant, elk, pheasant and blue whale (`clips`) and pumpjack (`rigid`)), its budget, and its
+    scale where it isn't the set's;
   - a group (the Settlers): its members, each as a model is (one taken from an original with several by `keep`, or
     the piece split off, `piece`), and where each is placed (`place`: a figure where it stands, a thing that rolls
     following a figure's hands or keyed, and its wheels).
@@ -295,8 +299,8 @@ map draws each type from one set.
   squares long, aircraft about 0.24 across their wings, ships 0.30 to 0.38 long.
 - **`tools/`:** the build (`build.py`, with the Blender scripts it runs in `tools/blender/`), the check CI runs
   (`check.py`), and the Blender scripts I made eight Wonders', five specials', the Holy Site's and the natural wonders'
-  originals with (`tools/made/`, the natural wonders' sharing `natural.py`: each builds its original exactly, as `blender -b --factory-startup -P tools/made/dna.py -- dna.glb`;
-  the Saturn V's also takes NASA's `Saturn V.glb`).
+  originals with (`tools/made/`, the natural wonders' sharing `natural.py`: each builds its original exactly, as
+  `blender -b --factory-startup -P tools/made/dna.py -- dna.glb`; the Saturn V's also takes NASA's `Saturn V.glb`).
 - **`CREDITS.md`:** everyone whose work is here.
 
 ## Building them again

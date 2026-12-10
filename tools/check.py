@@ -171,6 +171,7 @@ NATURAL_WONDERS = {
     'SriPada',
 }
 NATURAL_AT_SEA = {'GreatBarrierReef', 'Krakatoa'}
+# (Each is built on a square 100 m across, which the map draws as one square, whatever the set's scale: see the README.)
 LICENCES = {
     'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',

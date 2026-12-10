@@ -1415,20 +1415,20 @@
   },
   "krakatoa": {
    "file": "models/krakatoa.glb",
-   "sha256": "80047647ca2a57d5fd0e82c6e8e5ff460a0dbcf9352ac6eb11194376c88c0272",
+   "sha256": "f9f60c45c359b4d2e380a245feb5a01fc74c8a7be8be2a96f2181396cb65ee70",
    "extent": {
     "across": [
-     -49.969,
-     49.969
+     -45.895,
+     45.895
     ],
     "along": [
-     -49.969,
-     49.969
+     -43.168,
+     43.168
     ],
     "height": 45.62,
     "draught": 3.0
    },
-   "triangles": 5999,
+   "triangles": 6000,
    "from": [
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
