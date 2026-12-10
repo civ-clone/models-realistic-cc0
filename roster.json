@@ -5,7 +5,7 @@
     "licence": {
       "name": "CC0 1.0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; eight Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the thirteen made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+      "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; eight Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0); and a Holy Site dom111 made in Blender: reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the fourteen made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
     }
   },
   "date": "22 November 2026",
@@ -800,6 +800,20 @@
       "made": "built in Blender by tools/made/borobudur.py: five stepped square terraces with balustrades and gates, three round terraces of 72 bell stupas round the great stupa",
       "file": "tools/made/borobudur.py's output",
       "sha256": "be987b5e60b8cc07cb2e08ffef481236af45d6248bfeb0d1be668ed9a7abc94d",
+      "ai": false
+    },
+    "made-holy-site": {
+      "work": "A Holy Site for the Religion plugin (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/holy_site.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/holy_site.py: a small domed shrine of pale stone with a dark doorway and a gold finial, on a low stepped platform in a ring of eight standing stones",
+      "file": "tools/made/holy_site.py's output",
+      "sha256": "6e52edbae5d51d3485e6fa4b5f3a0dc5152a7c41bae467293a6316c4fa102efe",
       "ai": false
     }
   },
@@ -28759,6 +28773,25 @@
         "turn": 0
       },
       "budget": 8000,
+      "made": "made in Blender; baked"
+    },
+    "holy-site": {
+      "units": [],
+      "improvements": [
+        "HolySite"
+      ],
+      "source": "made-holy-site",
+      "cut": {
+        "mode": "parts",
+        "tris": 1000,
+        "texture": 256
+      },
+      "stage": {
+        "measure": "height",
+        "size": 8.1,
+        "turn": 0
+      },
+      "budget": 1000,
       "made": "made in Blender; baked"
     }
   },
