@@ -2,8 +2,8 @@
 
 - **The roster** says only what build.py reads, with values of the right kind. Each model is named as civ.one's build
   takes it (lowercase letters, digits and dashes), draws unit types the engine has, or specials civ.one's 3D map draws
-  (or both), or Wonders, or pond life, or tile improvements, and is built from sources the roster lists, each with its
-  page, licence, where its file came from (and, for a zip, the GLB in it) and that file's SHA-256. Every source's
+  (or both), or Wonders, or pond life, or tile improvements, or natural wonders, and is built from sources the roster
+  lists, each with its page, licence, where its file came from (and, for a zip, the GLB in it) and that file's SHA-256. Every source's
   licence is one this set's licence allows. A source made with AI says so (`ai`), and with what where it isn't Meshy
   (`ai_with`, "" where its page doesn't say; a generated one is Meshy's). A special is named by its feature, or by its
   feature on a terrain (`Tundra:Game`, capitalised as the engine's terrains are), never `River`; a model that draws only
@@ -17,13 +17,19 @@
   prop), its texture is no bigger than POND_TEXTURE and its budget no more than POND_BUDGET, as the map asks. A tile
   improvement is named as the engine names it (`HolySite`) and drawn by one model, which draws nothing else: like a
   Wonder's, it has no scale, owner's colour, stance, rig or animations, holds nothing, and stands on its origin, the
-  middle of its footprint.
+  middle of its footprint. A natural wonder is named as the engine names it (`MountFuji`) and drawn by one model, which
+  draws nothing else: like a Wonder's, it has no scale, owner's colour, stance, rig or animations and holds nothing, as
+  the map fits it to its square and draws it still and as it is; it stands on its origin, the middle of its footprint,
+  or, for one the map lays at sea (the Great Barrier Reef, Krakatoa), floats with its origin at the waterline, at a
+  draught, and not both. A model draws from one of these tables only (unit types and specials, Wonders, pond life, tile
+  improvements or natural wonders).
 - **The manifest** is the set as civ.one's library reads it: schema 1, kind `models`, the roster's id, name, licence
   (with the credit to show, `licence.attribution`) and scale, and its credits as build.py writes them. Its models are
   the roster's, no more and no fewer, and each unit type is drawn by one model, the one the roster says; each special
   by the model the roster says, or by the herd of them (`names.special`, where any model draws one); each Wonder by
   its model (`names.wonder`, where any model draws one); each kind of pond life by its model (`names.pond`, where
-  any model draws one); and each tile improvement by its model (`names.improvement`, where any model draws one).
+  any model draws one); each tile improvement by its model (`names.improvement`, where any model draws one); and each
+  natural wonder by its model (`names.naturalWonder`, where any model draws one).
 - **Each model's entry** names its file, that file's SHA-256, its triangles (no more than the roster's budget), how far
   it reaches (`extent`), its animations, its sources' pages and what was done to it, all as the file and the roster
   say.
@@ -157,6 +163,15 @@ POND_BUDGET = 3000  # the most triangles a model of pond life has, as the map as
 # The tile improvements civ.one's 3D map draws from a set, by the engine's names for them (the Religion plugin's Holy
 #  Site), and the names its manifest's `names.improvement` keys: each stands on part of its square, as a mine does.
 IMPROVEMENTS = {'HolySite'}
+# The natural wonders civ.one's 3D map draws from a set, by the engine's names for them, and the names its manifest's
+#  `names.naturalWonder` keys: each fills its square, fitted to it; and those it lays at sea, with their origins at the
+#  waterline.
+NATURAL_WONDERS = {
+    'MountFuji', 'GreatBarrierReef', 'OldFaithful', 'Uluru', 'Krakatoa', 'Kilimanjaro', 'MountSinai', 'MountKailash',
+    'SriPada',
+}
+NATURAL_AT_SEA = {'GreatBarrierReef', 'Krakatoa'}
+# (Each is built on a square 100 m across, which the map draws as one square, whatever the set's scale: see the README.)
 LICENCES = {
     'CC0 1.0': 'https://creativecommons.org/publicdomain/zero/1.0/',
     'CC BY 4.0': 'https://creativecommons.org/licenses/by/4.0/',
@@ -167,7 +182,7 @@ SHA = re.compile(r'[0-9a-f]{64}\Z')
 TOP = {'set', 'date', 'scale', 'generated', 'sources', 'models', 'extras'}
 SOURCE = {'work', 'author', 'url', 'licence', 'note', 'ai', 'ai_with', 'generated', 'made', 'prompt', 'file', 'sha256',
           'member'}
-MODEL = {'units', 'specials', 'wonders', 'pond', 'improvements', 'source', 'drop', 'rigid', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'clips', 'scale',
+MODEL = {'units', 'specials', 'wonders', 'pond', 'improvements', 'naturalWonders', 'source', 'drop', 'rigid', 'split', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig', 'clips', 'scale',
          'budget', 'made'}
 GROUP = {'units', 'members', 'place', 'scale', 'budget', 'made'}
 MEMBER = {'source', 'drop', 'split', 'piece', 'cut', 'stage', 'prop', 'owner', 'stance', 'rig'}
@@ -888,8 +903,8 @@ def has_uri(value):
 
 def expected_names(models):
     """The manifest's names: each unit type's model, and each special's (where any model draws one), one model or the
-    herd's, each Wonder's, each kind of pond life's and each tile improvement's (where any model draws one), in the
-    roster's order."""
+    herd's, each Wonder's, each kind of pond life's, each tile improvement's and each natural wonder's (where any model
+    draws one), in the roster's order."""
     names = {'unit': {u: mid for mid, e in models.items() for u in e['units']}}
     herds = {}
     for mid, e in models.items():
@@ -906,6 +921,9 @@ def expected_names(models):
     improvements = {k: mid for mid, e in models.items() for k in e.get('improvements', [])}
     if improvements:
         names['improvement'] = improvements
+    natural = {k: mid for mid, e in models.items() for k in e.get('naturalWonders', [])}
+    if natural:
+        names['naturalWonder'] = natural
     return names
 
 
@@ -1850,6 +1868,7 @@ def main():
     raised = {}
     floats = {}
     built = {}
+    shown = {}
     for mid, e in models.items():
         where = f'roster.models.{mid}'
         if not NAME.match(mid):
@@ -1871,12 +1890,44 @@ def main():
         if not isinstance(improvements, list) or ('improvements' in e and not improvements):
             problem(f'{where}: improvements should list the tile improvements it draws')
             improvements = []
+        natural = e.get('naturalWonders', [])
+        if not isinstance(natural, list) or ('naturalWonders' in e and not natural):
+            problem(f'{where}: naturalWonders should list the natural wonders it draws')
+            natural = []
         if not isinstance(e.get('units'), list) or not isinstance(specials, list) or \
                 not (e.get('units') or specials or wonders or 'wonders' in e or pond or 'pond' in e or improvements
-                     or 'improvements' in e):
-            problem(f'{where}: units should be a list of unit types (empty where it draws specials, Wonders, pond life or '
-                    f'tile improvements)')
+                     or 'improvements' in e or natural or 'naturalWonders' in e):
+            problem(f'{where}: units should be a list of unit types (empty where it draws specials, Wonders, pond life, '
+                    f'tile improvements or natural wonders)')
             specials = []
+        tables = [k for k, v in (('units or specials', e.get('units') or specials), ('wonders', wonders),
+                                 ('pond', pond), ('improvements', improvements), ('naturalWonders', natural)) if v]
+        if len(tables) > 1:
+            problem(f'{where}: draws from {" and ".join(tables)}: a model draws from one table only')
+        for k in natural:
+            if not isinstance(k, str) or k not in NATURAL_WONDERS:
+                problem(f'{where}: {k!r} is not a natural wonder civ.one\'s 3D map draws from a set')
+            elif shown.get(k) == mid:
+                problem(f'{where}: names {k} twice')
+            elif k in shown:
+                problem(f'{where}: {k} is already drawn by {shown[k]}')
+            else:
+                shown[k] = mid
+        natural = [k for k in natural if isinstance(k, str)]
+        if natural:
+            for k, why in (('scale', 'the map fits it to its square'), ('owner', 'the map draws it as it is'),
+                           ('stance', 'the map draws it still'), ('rig', 'the map draws it still'),
+                           ('clips', 'the map draws it still'), ('prop', 'it holds nothing')):
+                if k in e:
+                    problem(f'{where}: a natural wonder\'s model has no {k}: {why}')
+            stage_ = e.get('stage') if isinstance(e.get('stage'), dict) else {}
+            if set(natural) & NATURAL_AT_SEA and set(natural) - NATURAL_AT_SEA:
+                problem(f'{where}: a model draws natural wonders on land or at sea, not both, as one floats and the other '
+                        f'stands')
+            elif set(natural) & NATURAL_AT_SEA and ('draught' not in stage_ or stage_.get('centre')):
+                problem(f'{where}: a natural wonder at sea has its origin at the waterline (stage.draught)')
+            if not set(natural) & NATURAL_AT_SEA and ('draught' in stage_ or stage_.get('centre')):
+                problem(f'{where}: a natural wonder on land stands on its origin, the middle of its footprint')
         for k in pond:
             if not isinstance(k, str) or k not in POND:
                 problem(f'{where}: {k!r} is not pond life civ.one\'s 3D map draws')
@@ -1990,8 +2041,8 @@ def main():
     for k in sorted(set(manifest) - set(head) - {'models', 'names'}):
         problem(f'manifest: says {k!r}, which build.py does not write')
     if manifest.get('names') != expected_names(models):
-        problem('manifest: names should map each unit type, special, Wonder, pond life and tile improvement to the models '
-                'the roster says')
+        problem('manifest: names should map each unit type, special, Wonder, pond life, tile improvement and natural '
+                'wonder to the models the roster says')
     mm = manifest.get('models', {})
     for mid in sorted(set(mm) ^ set(models)):
         problem(f'manifest: model {mid} is in only one of the manifest and the roster')
@@ -2052,6 +2103,8 @@ def main():
                 problem(f'models/{rel}: a model of pond life is still, as the map bobs it itself, but it has animations')
             if entry.get('improvements'):
                 problem(f'models/{rel}: a tile improvement\'s model is still, as the map draws it, but it has animations')
+            if entry.get('naturalWonders'):
+                problem(f'models/{rel}: a natural wonder\'s model is still, as the map draws it, but it has animations')
         rig = rig_of(entry)
         if rig:
             rp = os.path.join(ROOT, 'models', 'rigged', rel)

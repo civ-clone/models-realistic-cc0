@@ -314,10 +314,12 @@ def finish(roster, built):
     wonders = len(manifest['names'].get('wonder', {}))
     pond = len(manifest['names'].get('pond', {}))
     improvements = len(manifest['names'].get('improvement', {}))
+    natural = len(manifest['names'].get('naturalWonder', {}))
     print(f'{s["id"]}: {len(models)} models, {len(names)} unit types, ' + (f'{specials} specials, ' if specials else '')
           + (f'{wonders} Wonder{"s" if wonders > 1 else ""}, ' if wonders else '')
           + (f'{pond} pond life, ' if pond else '')
           + (f'{improvements} tile improvement{"s" if improvements > 1 else ""}, ' if improvements else '')
+          + (f'{natural} natural wonder{"s" if natural > 1 else ""}, ' if natural else '')
           + f'{len(credits)} credits')
 
 
