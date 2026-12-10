@@ -1,13 +1,13 @@
 # models-realistic-cc0
 
-Realistic units, animals for its specials, some of its Wonders, a duck for its ponds and a Holy Site, for
-[civ.one](https://civ.one)'s 3D map, under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
+Realistic units, animals for its specials, some of its Wonders, a duck for its ponds, a Holy Site and nine natural
+wonders, for [civ.one](https://civ.one)'s 3D map, under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/).
 
 Most of these I made for civ.one in [Meshy](https://www.meshy.ai): from each text prompt, Meshy made an image with
 Google's Nano Banana, then a model from the image. The rest are four Meshy community models (the Frigate, the Settlers'
 shovel, the bison and the mallard), a molotov from OpenGameArt, the Cavalry's sabre from Poly Haven and a scan of a
-yellowfin tuna from Sketchfab, all CC0, and eight Wonders, five specials and a Holy Site I made in Blender (below). All
-but the molotov, the sabre, the tuna and those fourteen are made with AI, and each file says so. The set draws 20 unit
+yellowfin tuna from Sketchfab, all CC0, and eight Wonders, five specials, a Holy Site and nine natural wonders I made in
+Blender (below). All but the molotov, the sabre, the tuna and those twenty-three are made with AI, and each file says so. The set draws 20 unit
 types: Settlers, Warriors, Knights, Explorer, Sail, Crusaders, Musketmen, Riflemen, Cavalry, Dragoons, Alpine Troops,
 Partisans, Spy, Marines, Engineers, Bomber, Stealth Bomber, Frigate, Ironclad and Transport. It also draws the animals
 of five specials: horses (a bay, a chestnut and a grey), bison (Buffalo), caribou (game on the tundra), foxes (Furs) and
@@ -27,6 +27,17 @@ mud-brick walls ribbed with pilasters and bristling with palm-wood torons. A mal
 Last, for the Religion plugin's Holy Site, a tile improvement, I made in Blender a small domed shrine of pale stone with
 a dark doorway and a gold finial, on a low stepped platform in a ring of eight standing stones, with no symbol of any
 one faith, as the plugin's players may follow any.
+
+And it draws nine natural wonders, each filling its square, which I made in Blender from scripts in `tools/made/`, not
+with AI, shaped by hand after the real places (from what's published of their heights and shapes, not from anyone's
+model, map or picture), their heights made up to read at the map's size: Mount Fuji's snow-capped cone with the Hoei
+crater on its flank; Kilimanjaro's massif, Kibo's broad flat top with its crater and the last of its glaciers between
+Shira's plateau and Mawenzi's jagged peak; Mount Kailash's four-sided peak under its snow, its south face banded and
+split by a gash; Mount Sinai's (Jebel Musa's) craggy red granite; Sri Pada's (Adam's Peak's) sharp cone above forested
+hills; Uluru's red monolith, fluted and streaked; Old Faithful erupting from its mound of sinter among lodgepole pines;
+Krakatoa's child, Anak Krakatau, smoking in the ring of islands the 1883 eruption left; and the Great Barrier Reef at
+low tide, its reefs round their lagoons and a sand cay. Nothing built by people is on any of them (no shrine, temple,
+chapel or steps on the sacred mountains). A geyser's plume and a volcano's smoke are solid, as the map draws a model.
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D
@@ -48,7 +59,11 @@ map draws each type from one set.
   about it). A ship floats with its origin at the waterline, its draught under it (`extent.draught`). A fish, the tuna,
   has its origin at its middle (`centre`), as the map's shoals swim and leap about it, so half its height is under it
   (`extent.draught` too). The duck floats with its origin at the waterline, cut flat there (`clip`), its legs and belly
-  under the water left out, so nothing is under it.
+  under the water left out, so nothing is under it. A natural wonder is built on a square 100 m across (its sizes made
+  up, not real), centred on it, so the map can fit each to its square alike: its foot comes down to the ground at its
+  edge, with no base or walls, for the map's own terrain to meet. The Great Barrier Reef and Krakatoa, which the map
+  lays at sea, have their origins at the waterline, their reefs' and islands' feet going down 3 m under it
+  (`extent.draught`); the reef's flats lie at the waterline, its lagoons under it, and its coral heads and cay above.
 - **The owner's colour:** each unit's model takes its owner's colour on one part, as models-0ad and models-cimpletoon
   do (the animals and the Wonders are drawn as they are):
   - **people and riders:** their coat, jacket or other main garment, the Cavalry's and Dragoons' saddle cloths, the
@@ -252,13 +267,14 @@ map draws each type from one set.
     (`names.special`, by the engine's names for them, or as a special on a terrain of its own, `Tundra:Game`): one
     model, or a herd's models, drawn in turn (the three horses); which Wonders (`names.wonder`, by the engine's
     names for them, `JsBachsCathedral`): one model each; what swims on the map's ponds (`names.pond`, `duck`): one
-    model each; and which tile improvements (`names.improvement`, by the engine's names for them, `HolySite`): one model
+    model each; which tile improvements (`names.improvement`, by the engine's names for them, `HolySite`): one model
+    each; and which natural wonders (`names.naturalWonder`, by the engine's names for them, `MountFuji`): one model
     each.
 - **`roster.json`:** what's built, and how:
   - each source: its page, author and licence, where its file came from and that file's SHA-256, and, for the ones I
     made, the prompt; whether it's made with AI (`ai`), and with what where it isn't Meshy (`ai_with`);
-  - each model: the unit types it draws, or the specials (`specials`), Wonders (`wonders`), pond life (`pond`) or tile
-    improvements (`improvements`), its source, a piece its original fuses to the figure and how it's split off (`split`:
+  - each model: the unit types it draws, or the specials (`specials`), Wonders (`wonders`), pond life (`pond`), tile
+    improvements (`improvements`) or natural wonders (`naturalWonders`), its source, a piece its original fuses to the figure and how it's split off (`split`:
     the Rifleman's rifle, made whole from its mirror image) or what's dropped before it's cut (the Explorer's rope), how
     it's cut (its see-through cards, such as leaves, first cut to their outline, `trim`; part by part, or wrapped in one
     new surface, which can be closed over a split piece's slits, its loose specks dropped (`islands`)), how it's turned
@@ -278,8 +294,8 @@ map draws each type from one set.
   bigger than life, so the rest have scales of their own, close to models-cimpletoon's sizes: riders 0.21 to 0.22
   squares long, aircraft about 0.24 across their wings, ships 0.30 to 0.38 long.
 - **`tools/`:** the build (`build.py`, with the Blender scripts it runs in `tools/blender/`), the check CI runs
-  (`check.py`), and the Blender scripts I made eight Wonders', five specials' and the Holy Site's originals with
-  (`tools/made/`: each builds its original exactly, as `blender -b --factory-startup -P tools/made/dna.py -- dna.glb`;
+  (`check.py`), and the Blender scripts I made eight Wonders', five specials', the Holy Site's and the natural wonders'
+  originals with (`tools/made/`, the natural wonders' sharing `natural.py`: each builds its original exactly, as `blender -b --factory-startup -P tools/made/dna.py -- dna.glb`;
   the Saturn V's also takes NASA's `Saturn V.glb`).
 - **`CREDITS.md`:** everyone whose work is here.
 

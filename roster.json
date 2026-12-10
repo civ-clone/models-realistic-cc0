@@ -5,7 +5,7 @@
     "licence": {
       "name": "CC0 1.0",
       "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-      "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; eight Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0); and a Holy Site dom111 made in Blender: reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the fourteen made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+      "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; eight Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0); and a Holy Site and nine natural wonders dom111 made in Blender: reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the twenty-three made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
     }
   },
   "date": "22 November 2026",
@@ -814,6 +814,132 @@
       "made": "built in Blender by tools/made/holy_site.py: a small domed shrine of pale stone with a dark doorway and a gold finial, on a low stepped platform in a ring of eight standing stones",
       "file": "tools/made/holy_site.py's output",
       "sha256": "6e52edbae5d51d3485e6fa4b5f3a0dc5152a7c41bae467293a6316c4fa102efe",
+      "ai": false
+    },
+    "made-mount-fuji": {
+      "work": "Mount Fuji, a natural wonder (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/mount_fuji.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/mount_fuji.py: Mount Fuji's cone, its flanks curving up to the summit crater, snow down its gullies, bare scree below, forest on its lower slopes and the Hoei crater on its south-east flank, its height made up to read at map scale",
+      "file": "tools/made/mount_fuji.py's output",
+      "sha256": "37becc405620296d0318cbe8d0c41d9ea193635265c275ace2b306583ff6c4b5",
+      "ai": false
+    },
+    "made-great-barrier-reef": {
+      "work": "The Great Barrier Reef, a natural wonder (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/great_barrier_reef.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/great_barrier_reef.py: reefs at low tide, their flats awash and patched with corals round lagoons of pale sand, coral heads breaking the surface, falling away to deep water at their edges, and a sand cay green with scrub; its origin at the waterline",
+      "file": "tools/made/great_barrier_reef.py's output",
+      "sha256": "32965e9e2abf6ef5a48fa59e38c11c7f8fee2750e7c36043ac51f065b88ac074",
+      "ai": false
+    },
+    "made-old-faithful": {
+      "work": "Old Faithful, a natural wonder (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/old_faithful.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/old_faithful.py: the geyser erupting, its column of water and steam (solid) rising from the vent on its low mound of sinter, a hot pool beside it, runoff channels stained orange and brown, and lodgepole pines round about",
+      "file": "tools/made/old_faithful.py's output",
+      "sha256": "49a200cc8d50155a706cc4d9cd955d867dd9a3ffaed6a8ad5957941eed451dde",
+      "ai": false
+    },
+    "made-uluru": {
+      "work": "Uluru, a natural wonder (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/uluru.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/uluru.py: the red sandstone monolith, long and low, its sides rising sheer and rounding over to its top, fluted with gullies and streaked dark where rain runs, caves at its foot, on red sand and spinifex, its height made up to read at map scale",
+      "file": "tools/made/uluru.py's output",
+      "sha256": "93bb620735c29d95dec3bdfc68e7859215197fdd472b99fc961d740f11bd6261",
+      "ai": false
+    },
+    "made-krakatoa": {
+      "work": "Krakatoa, a natural wonder (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/krakatoa.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/krakatoa.py: Anak Krakatau's black ash cone rising from the sea, smoking from its crater (the smoke solid), in the ring of what was left of the old volcano: Rakata's forested island with its cliff, and Sertung's and Panjang's low arcs; its origin at the waterline",
+      "file": "tools/made/krakatoa.py's output",
+      "sha256": "cd476dc141d2d0847f0fd11117f6a16d7da5b7d7c80fe31dc6a3e06496be4f78",
+      "ai": false
+    },
+    "made-kilimanjaro": {
+      "work": "Kilimanjaro, a natural wonder (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/kilimanjaro.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/kilimanjaro.py: the massif with Shira's plateau, Kibo's broad flat-topped cone, its crater and glacier remnants, and Mawenzi's jagged peak, in belts of savanna, forest, heath and alpine desert, its height made up to read at map scale",
+      "file": "tools/made/kilimanjaro.py's output",
+      "sha256": "deb11f78590c02c24811bf9ddbfdbc5e4db470d2470a5dd2f7f2c4a1eb1b2ffc",
+      "ai": false
+    },
+    "made-mount-sinai": {
+      "work": "Mount Sinai, a natural wonder (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/mount_sinai.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/mount_sinai.py: Jebel Musa's rugged massif of red and pink granite, its craggy summit above bare domes and ridges cut by a sandy wadi, nothing built on it, its height made up to read at map scale",
+      "file": "tools/made/mount_sinai.py's output",
+      "sha256": "3c6b78f07bcf1962f578eb3804b4be30ede89204d979cee713ce3cbae68b0e68",
+      "ai": false
+    },
+    "made-mount-kailash": {
+      "work": "Mount Kailash, a natural wonder (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/mount_kailash.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/mount_kailash.py: the lone four-sided peak under its dome of snow, its south face banded with layers of rock and split by a snow-filled gash, above a ring of lower brown ridges and the steppe, nothing built on it, its height made up to read at map scale",
+      "file": "tools/made/mount_kailash.py's output",
+      "sha256": "01c064c3bd1ee413c13aa2b9f5784373b0530237288cca2d34edc3641c46f671",
+      "ai": false
+    },
+    "made-sri-pada": {
+      "work": "Sri Pada (Adam's Peak), a natural wonder (made for civ.one)",
+      "author": "dom111",
+      "url": "https://github.com/civ-clone/models-realistic-cc0",
+      "licence": {
+        "name": "CC0 1.0",
+        "url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      "note": "Made in Blender 4.5 from a script, tools/made/sri_pada.py, which builds this file exactly; not made with AI.",
+      "made": "built in Blender by tools/made/sri_pada.py: the peak's steep, sharp cone above forested hills, rainforest up its ridges and grass and bare rock at its narrow summit, nothing built on it, its height made up to read at map scale",
+      "file": "tools/made/sri_pada.py's output",
+      "sha256": "54b840a78635600ee03b9254777563117ea1630f9acb514720bd30069abacf9c",
       "ai": false
     }
   },
@@ -28792,6 +28918,179 @@
         "turn": 0
       },
       "budget": 1000,
+      "made": "made in Blender; baked"
+    },
+    "mount-fuji": {
+      "units": [],
+      "naturalWonders": [
+        "MountFuji"
+      ],
+      "source": "made-mount-fuji",
+      "cut": {
+        "mode": "parts",
+        "tris": 6000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 36.307,
+        "turn": 0
+      },
+      "budget": 6000,
+      "made": "made in Blender; baked"
+    },
+    "great-barrier-reef": {
+      "units": [],
+      "naturalWonders": [
+        "GreatBarrierReef"
+      ],
+      "source": "made-great-barrier-reef",
+      "cut": {
+        "mode": "parts",
+        "tris": 6000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 5.773,
+        "turn": 0,
+        "draught": 3
+      },
+      "budget": 6000,
+      "made": "made in Blender; baked"
+    },
+    "old-faithful": {
+      "units": [],
+      "naturalWonders": [
+        "OldFaithful"
+      ],
+      "source": "made-old-faithful",
+      "cut": {
+        "mode": "parts",
+        "tris": 6000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 58.82,
+        "turn": 0
+      },
+      "budget": 6000,
+      "made": "made in Blender; baked"
+    },
+    "uluru": {
+      "units": [],
+      "naturalWonders": [
+        "Uluru"
+      ],
+      "source": "made-uluru",
+      "cut": {
+        "mode": "parts",
+        "tris": 6000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 19.76,
+        "turn": 0
+      },
+      "budget": 6000,
+      "made": "made in Blender; baked"
+    },
+    "krakatoa": {
+      "units": [],
+      "naturalWonders": [
+        "Krakatoa"
+      ],
+      "source": "made-krakatoa",
+      "cut": {
+        "mode": "parts",
+        "tris": 6000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 48.62,
+        "turn": 0,
+        "draught": 3
+      },
+      "budget": 6000,
+      "made": "made in Blender; baked"
+    },
+    "kilimanjaro": {
+      "units": [],
+      "naturalWonders": [
+        "Kilimanjaro"
+      ],
+      "source": "made-kilimanjaro",
+      "cut": {
+        "mode": "parts",
+        "tris": 6000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 28.011,
+        "turn": 0
+      },
+      "budget": 6000,
+      "made": "made in Blender; baked"
+    },
+    "mount-sinai": {
+      "units": [],
+      "naturalWonders": [
+        "MountSinai"
+      ],
+      "source": "made-mount-sinai",
+      "cut": {
+        "mode": "parts",
+        "tris": 6000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 29.272,
+        "turn": 0
+      },
+      "budget": 6000,
+      "made": "made in Blender; baked"
+    },
+    "mount-kailash": {
+      "units": [],
+      "naturalWonders": [
+        "MountKailash"
+      ],
+      "source": "made-mount-kailash",
+      "cut": {
+        "mode": "parts",
+        "tris": 6000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 42.464,
+        "turn": 0
+      },
+      "budget": 6000,
+      "made": "made in Blender; baked"
+    },
+    "sri-pada": {
+      "units": [],
+      "naturalWonders": [
+        "SriPada"
+      ],
+      "source": "made-sri-pada",
+      "cut": {
+        "mode": "parts",
+        "tris": 6000,
+        "texture": 512
+      },
+      "stage": {
+        "measure": "height",
+        "size": 45,
+        "turn": 0
+      },
+      "budget": 6000,
       "made": "made in Blender; baked"
     }
   },
