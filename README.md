@@ -62,8 +62,8 @@ map draws each type from one set.
   under the water left out, so nothing is under it. A natural wonder is built on a square 100 m across (its sizes made
   up, not real), so the map can fit each to its square alike: the map draws 100 m of it as one square, ignoring the
   set's scale, and doesn't size it by its extent (Uluru is long and narrow, the reefs and Old Faithful's pines don't
-  reach the corners). It's centred on its bounding box, as every model here is, which puts its middle within a metre
-  or so of the square's. Its foot comes down to the ground at its edge, with no base or walls, for the map's own
+  reach the corners). It's centred on its bounding box, as every model here is, which puts its middle within two
+  metres of the square's. Its foot comes down to the ground at its edge, with no base or walls, for the map's own
   terrain to meet. The Great Barrier Reef and Krakatoa, which the map
   lays at sea, have their origins at the waterline, their reefs' and islands' feet going down 3 m under it
   (`extent.draught`); the reef's flats lie at the waterline, its lagoons under it, and its coral heads and cay above.

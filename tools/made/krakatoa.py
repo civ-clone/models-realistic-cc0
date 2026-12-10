@@ -22,9 +22,9 @@ AX, AY = -4.0, 2.0  # Anak Krakatau
 
 def anak(x, y):
     d = np.hypot(x - AX, y - AY) * (1 + 0.04 * fbm(x, y, 3, (4, 8)))
-    z = (H + DEEP + 4.0) * np.clip(1 - d / 19.0, 0, 1) ** 1.15
-    z = np.minimum(z, H + DEEP)  # cut off flat at its rim
-    return z - 3.0 * np.clip(1 - (d / 3.8) ** 2, 0, 1) ** 0.5  # the crater, 3 m deep in its rim
+    z = (H + DEEP + 8.0) * np.clip(1 - d / 19.0, 0, 1) ** 1.15
+    z = np.minimum(z, H + DEEP)  # cut off flat at its rim, a little wider than its crater
+    return z - 3.0 * np.clip(1 - (d / 3.8) ** 2, 0, 1) ** 0.5  # the crater, a bowl 3 m deep in its rim
 
 
 def arc(x, y, r, a0, a1, w, h, seed):
