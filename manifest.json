@@ -7,7 +7,7 @@
  "licence": {
   "name": "CC0 1.0",
   "url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; eight Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0): reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the thirteen made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
+  "attribution": "Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; eight Wonders dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright in the US); five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0); and a Holy Site dom111 made in Blender: reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the fourteen made in Blender are made with AI. Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md"
  },
  "credits": [
   {
@@ -1311,6 +1311,26 @@
     "https://github.com/civ-clone/models-realistic-cc0"
    ],
    "made": "made in Blender; baked"
+  },
+  "holy-site": {
+   "file": "models/holy-site.glb",
+   "sha256": "0fb58a9f1a81a9b7fb8cf932548ea400b92a2e872d5f8b3ce03a47b2192e76a1",
+   "extent": {
+    "across": [
+     -6.405,
+     6.405
+    ],
+    "along": [
+     -5.931,
+     5.931
+    ],
+    "height": 8.1
+   },
+   "triangles": 508,
+   "from": [
+    "https://github.com/civ-clone/models-realistic-cc0"
+   ],
+   "made": "made in Blender; baked"
   }
  },
  "names": {
@@ -1370,6 +1390,9 @@
   },
   "pond": {
    "duck": "mallard"
+  },
+  "improvement": {
+   "HolySite": "holy-site"
   }
  }
 }

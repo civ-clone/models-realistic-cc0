@@ -24,8 +24,8 @@ They come from these sources, all CC0 but NASA's Saturn V, which NASA publishes 
 - **Yellowfin Tuna:** a scan of a real fish by ffish.asia / floraZia.com on
   [Sketchfab](https://sketchfab.com/3d-models/cc0-yellowfin-tuna-thunnus-albacares-d4eeea976932414d91fc786ce6cec547),
   CC0, for the Fish special.
-- **Made in Blender:** eight Wonders and five specials I made in Blender from scripts in `tools/made/`, not with AI,
-  which I dedicate to the public domain. Two of them build on others' work:
+- **Made in Blender:** eight Wonders, five specials and a Holy Site I made in Blender from scripts in `tools/made/`, not
+  with AI, which I dedicate to the public domain. Two of them build on others' work:
   - the Apollo Program's rocket is NASA's [Saturn V](https://science.nasa.gov/3d-resources/saturn-v/) (NASA/Michael D.
     Carbajal, NASA 3D Resources), which NASA publishes free of copyright in the US;
   - the Silk special's mulberry is Poly Haven's [shrub_04](https://polyhaven.com/a/shrub_04) by Rico Cilliers, CC0.
@@ -50,9 +50,9 @@ copyright in the US). A credit, though none is needed:
 > Models generated for civ.one by dom111 with Meshy, four Meshy community models, Lucian Pavel's Lowpoly Molotov, Ulan
 > Cabanilla's Wooden Handle Saber (Poly Haven) and ffish.asia's scan of a yellowfin tuna, all CC0 1.0; eight Wonders
 > dom111 made in Blender, one of them on NASA's Saturn V (NASA/Michael D. Carbajal, NASA 3D Resources, free of copyright
-> in the US); and five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0):
-> reduced, rebaked, recoloured and converted by dom111. All but the molotov, the sabre, the tuna and the thirteen made in
-> Blender are made with AI.
+> in the US); five specials dom111 made in Blender, one of them on Poly Haven's shrub_04 by Rico Cilliers (CC0); and a
+> Holy Site dom111 made in Blender: reduced, rebaked, recoloured and converted by dom111. All but the molotov, the
+> sabre, the tuna and the fourteen made in Blender are made with AI.
 > Credits: https://github.com/civ-clone/models-realistic-cc0/blob/main/CREDITS.md
 
 [CREDITS.md](CREDITS.md) lists every source.
