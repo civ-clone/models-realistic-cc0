@@ -881,9 +881,9 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "note": "Made in Blender 4.5 from a script, tools/made/krakatoa.py, which builds this file exactly; not made with AI.",
-      "made": "built in Blender by tools/made/krakatoa.py: Anak Krakatau's black ash cone rising from the sea, its crater glowing (the map lays fire and smoke in it), in the ring of what was left of the old volcano: Rakata's forested island with its cliff, and Sertung's and Panjang's low arcs; its origin at the waterline",
+      "made": "built in Blender by tools/made/krakatoa.py: Anak Krakatau's black ash cone rising from the sea, its crater red with lava (the map lays fire and smoke in it), in the ring of what was left of the old volcano: Rakata's forested island with its cliff, and Sertung's and Panjang's low arcs; its origin at the waterline",
       "file": "tools/made/krakatoa.py's output",
-      "sha256": "6ee95a5b1d967848d2bb1c962c892efdfaf1170f664df0635b93d584f0c82f25",
+      "sha256": "d12b0f14a8f442ce9ccb78649c9b5b324ecc3d2235aafa6c881fab903b970ec4",
       "ai": false
     },
     "made-kilimanjaro": {
