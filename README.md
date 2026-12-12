@@ -35,9 +35,10 @@ crater on its flank; Kilimanjaro's massif, Kibo's broad flat top with its crater
 Shira's plateau and Mawenzi's jagged peak; Mount Kailash's four-sided peak under its snow, its south face banded and
 split by a gash; Mount Sinai's (Jebel Musa's) craggy red granite; Sri Pada's (Adam's Peak's) sharp cone above forested
 hills; Uluru's red monolith, fluted and streaked; Old Faithful erupting from its mound of sinter among lodgepole pines;
-Krakatoa's child, Anak Krakatau, smoking in the ring of islands the 1883 eruption left; and the Great Barrier Reef at
-low tide, its reefs round their lagoons and a sand cay. Nothing built by people is on any of them (no shrine, temple,
-chapel or steps on the sacred mountains). A geyser's plume and a volcano's smoke are solid, as the map draws a model.
+Krakatoa's child, Anak Krakatau, its crater red with lava, in the ring of islands the 1883 eruption left; and the Great
+Barrier Reef at low tide, its reefs round their lagoons and a sand cay. Nothing built by people is on any of them (no
+shrine, temple, chapel or steps on the sacred mountains). A geyser's plume is solid, as the map draws a model; a
+volcano's fire and smoke are the map's own, laid in its crater.
 
 [models-realistic-by](https://github.com/civ-clone/models-realistic-by) draws the later units made from CC BY models.
 Some of these types are drawn by [models-cimpletoon](https://github.com/civ-clone/models-cimpletoon) too. civ.one's 3D
@@ -67,6 +68,8 @@ map draws each type from one set.
   terrain to meet. The Great Barrier Reef and Krakatoa, which the map
   lays at sea, have their origins at the waterline, their reefs' and islands' feet going down 3 m under it
   (`extent.draught`); the reef's flats lie at the waterline, its lagoons under it, and its coral heads and cay above.
+  A volcano's crater (Krakatoa's) is at its model's middle, its rim the model's highest point, about 11 m across at
+  its lip and about 3.5 m deep: the map lays its fire in it and its smoke rising from it, so neither is modelled.
 - **The owner's colour:** each unit's model takes its owner's colour on one part, as models-0ad and models-cimpletoon
   do (the animals and the Wonders are drawn as they are):
   - **people and riders:** their coat, jacket or other main garment, the Cavalry's and Dragoons' saddle cloths, the
