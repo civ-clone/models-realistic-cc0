@@ -3,8 +3,8 @@ Sunda Strait, its crater red with lava, inside the ring of what the 1883 eruptio
 forested island with its sheer cliff facing the caldera, and the low arcs of Sertung and Panjang. Its outline after
 the real islands', its heights made up to read at map scale. Its origin is at the waterline, the islands' feet going
 down below it to the sea floor. Its crater is the model's middle, its rim its highest point, CRATER metres across and
-DEPTH deep, its floor red with lava: the map lays fire in it and smoke rising from it, so neither is modelled. Blender z up;
-south faces -y (the export's +z, the front). Args after --: OUT.glb"""
+DEPTH deep, its floor red with lava: the map lays fire in it and smoke rising from it, so neither is modelled.
+Blender z up; south faces -y (the export's +z, the front). Args after --: OUT.glb"""
 import bpy, sys, os
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__)); from natural import *
@@ -45,7 +45,8 @@ def rakata(x, y):
 
 def others(x, y):
     # The old volcano's islands, round Anak Krakatau.
-    return np.maximum.reduce([rakata(x, y), arc(x, y, 40.0, 120, 205, 7.0, 5.0, 5), arc(x, y, 38.0, 20, 75, 5.0, 3.5, 7)])
+    return np.maximum.reduce([rakata(x, y), arc(x, y, 40.0, 120, 205, 7.0, 5.0, 5),
+                              arc(x, y, 38.0, 20, 75, 5.0, 3.5, 7)])
 
 
 def outline_middle(n):
@@ -55,10 +56,11 @@ def outline_middle(n):
     X, Y = np.meshgrid(xs, xs, indexing='ij')
     z = others(X, Y)
     above = z - DEEP + 0.3 * fbm(X, Y, 9, (16, 32)) * (z > 0.5) > 1e-6 - DEEP
+    padded = np.pad(above, 1)  # (nothing past the grid's edge)
     kept = np.zeros_like(above)
-    for di in (-1, 0, 1):
-        for dj in (-1, 0, 1):
-            kept |= np.roll(np.roll(above, di, 0), dj, 1)
+    for di in (0, 1, 2):
+        for dj in (0, 1, 2):
+            kept |= padded[di:di + n + 1, dj:dj + n + 1]
     return (X[kept].min() + X[kept].max()) / 2, (Y[kept].min() + Y[kept].max()) / 2
 
 
