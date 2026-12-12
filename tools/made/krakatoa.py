@@ -1,10 +1,11 @@
 """Krakatoa, a natural wonder: Anak Krakatau, the child of Krakatoa, a cone of black ash rising out of the sea in the
-Sunda Strait, smoking from its crater, inside the ring of what the 1883 eruption left of the old volcano: Rakata's
+Sunda Strait, its crater glowing, inside the ring of what the 1883 eruption left of the old volcano: Rakata's
 forested island with its sheer cliff facing the caldera, and the low arcs of Sertung and Panjang. Its outline after
 the real islands', its heights made up to read at map scale. Its origin is at the waterline, the islands' feet going
-down below it to the sea floor. The smoke is solid, as the map draws a model. Blender z up; south faces -y (the
-export's +z, the front). Args after --: OUT.glb"""
-import bpy, sys, math, os
+down below it to the sea floor. Its crater is the model's middle, its rim its highest point, CRATER metres across and
+DEPTH deep, its floor glowing: the map lays fire in it and smoke rising from it, so neither is modelled. Blender z up;
+south faces -y (the export's +z, the front). Args after --: OUT.glb"""
+import bpy, sys, os
 import numpy as np
 sys.path.insert(0, os.path.dirname(__file__)); from natural import *
 out = sys.argv[sys.argv.index('--') + 1]
@@ -14,17 +15,18 @@ H = 20.0  # Anak Krakatau's rim
 mats = [texture('ash', (0.17, 0.16, 0.16), 0.12, 1), texture('ash_light', (0.30, 0.28, 0.27), 0.10, 2),
         texture('jungle', (0.14, 0.32, 0.13), 0.15, 3), texture('cliff', (0.38, 0.33, 0.28), 0.12, 4),
         texture('beach', (0.72, 0.66, 0.52), 0.06, 5), texture('black_sand', (0.22, 0.21, 0.20), 0.08, 6),
-        texture('shallows', (0.35, 0.42, 0.38), 0.08, 7)]
-smoke = [texture('smoke_dark', (0.30, 0.29, 0.29), 0.08, 11), texture('smoke', (0.52, 0.51, 0.50), 0.06, 12),
-         texture('smoke_light', (0.72, 0.71, 0.70), 0.05, 13)]
-AX, AY = -4.0, 2.0  # Anak Krakatau
+        texture('shallows', (0.35, 0.42, 0.38), 0.08, 7), texture('lava', (0.86, 0.32, 0.10), 0.10, 8)]
+# Anak Krakatau, at the middle of the islands' outline (the box of what's above the sea floor), so that its crater is
+#  the model's middle once it's centred on it.
+AX, AY = -1.36, -1.36
+CRATER, DEPTH = 11.0, 3.5  # its crater's width across its rim, and how deep it is
 
 
 def anak(x, y):
     d = np.hypot(x - AX, y - AY) * (1 + 0.04 * fbm(x, y, 3, (4, 8)))
-    z = (H + DEEP + 8.0) * np.clip(1 - d / 19.0, 0, 1) ** 1.15
+    z = (H + DEEP + 12.0) * np.clip(1 - d / 19.0, 0, 1) ** 1.15
     z = np.minimum(z, H + DEEP)  # cut off flat at its rim, a little wider than its crater
-    return z - 3.0 * np.clip(1 - (d / 3.8) ** 2, 0, 1) ** 0.5  # the crater, a bowl 3 m deep in its rim
+    return z - DEPTH * np.clip(1 - (d / (CRATER / 2)) ** 2, 0, 1) ** 0.5  # the crater, a bowl in its rim
 
 
 def arc(x, y, r, a0, a1, w, h, seed):
@@ -56,14 +58,10 @@ def paint(x, y, z, slope):
     k = np.where(on_anak, np.where(fbm(x, y, 11, (8, 16)) > 0.1, 1, 0),
                  np.where(slope > 0.55, 3, np.where(z > 1.2, 2, 4)))
     k = np.where(on_anak & (z < 1.0), 5, k)
+    k = np.where((da < CRATER / 2 * 0.8) & (z < H - DEPTH * 0.3), 7, k)  # the crater's floor, glowing
     return np.where(z < -0.4, 6, k)
 
 
 surface('krakatoa', height, paint, mats, n=110, floor=-DEEP)
-# the smoke: puffs rising from the crater and drifting downwind (east), widening and paling as they rise
-for i in range(8):
-    t = i / 7
-    puff(f'smoke{i}', (AX + 0.5 + 13.0 * t ** 1.4, AY + 1.0 * math.sin(i * 1.7), H - 1.0 + 21.0 * t), 2.6 + 4.5 * t,
-         smoke[0 if t < 0.3 else 1 if t < 0.7 else 2], 100 + i, lump=0.22, squash=0.8)
 join_all('krakatoa')
 export(out)

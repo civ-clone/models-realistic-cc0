@@ -1415,17 +1415,17 @@
   },
   "krakatoa": {
    "file": "models/krakatoa.glb",
-   "sha256": "6ef6bb77ade356f4f4cfdf9c87f7489323869db35453f22711543621824354b9",
+   "sha256": "8550708803908adcdffed5079bf17e30a7b4dc875ccdc60f43e30a2c7357601e",
    "extent": {
     "across": [
-     -45.896,
-     45.896
+     -45.89,
+     45.89
     ],
     "along": [
-     -43.169,
-     43.169
+     -43.165,
+     43.165
     ],
-    "height": 45.62,
+    "height": 20.101,
     "draught": 3.0
    },
    "triangles": 5999,
