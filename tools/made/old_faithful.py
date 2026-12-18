@@ -1,9 +1,9 @@
-"""Old Faithful, a natural wonder: the geyser in Yellowstone erupting, its column of water and steam rising from the
-vent at the top of its low mound of grey-white sinter, a hot pool beside the vent, runoff channels stained orange and
-brown by the mats that grow in them spreading down the mound, and lodgepole pines round about. Its outline after the
-real geyser's and its cone's, its sizes made up to read at map scale. Its vent is the model's middle, VENT metres up:
-the map lays the column of steam rising from it, so it isn't modelled. The pines, which reach furthest, are moved
-together so the model's box is centred on the vent, as the build centres every model on its box.
+"""Old Faithful, a natural wonder: the geyser in Yellowstone, its vent at the top of its low mound of grey-white sinter,
+a hot pool beside the vent, runoff channels stained orange and brown by the mats that grow in them spreading down the
+mound, and lodgepole pines round about. Its outline after the real geyser's and its cone's, its sizes made up to read
+at map scale. Its vent is the model's middle, VENT metres up: the map lays the column of steam rising from it, so it
+isn't modelled. The pines, which reach furthest, are moved together so the model's box is centred on the vent, as the
+build centres every model on its box.
 Blender z up; south faces -y (the export's +z, the front). Args after --: OUT.glb"""
 import bpy, sys, math, os
 import numpy as np
