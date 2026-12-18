@@ -1375,17 +1375,17 @@
   },
   "old-faithful": {
    "file": "models/old-faithful.glb",
-   "sha256": "e0981237cc8af1a3f0c91b0ca59cc05c39ac5b37a344e83839cb61d002a76c69",
+   "sha256": "f37ff6d0e8cf82a088a8bf755a45b7298dff797e9334e0cb9b2767062ae0c00d",
    "extent": {
     "across": [
-     -44.375,
-     44.375
+     -44.372,
+     44.372
     ],
     "along": [
-     -43.855,
-     43.855
+     -43.852,
+     43.852
     ],
-    "height": 58.82
+    "height": 12.172
    },
    "triangles": 5999,
    "from": [

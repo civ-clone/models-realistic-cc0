@@ -1,7 +1,9 @@
 """Old Faithful, a natural wonder: the geyser in Yellowstone erupting, its column of water and steam rising from the
 vent at the top of its low mound of grey-white sinter, a hot pool beside the vent, runoff channels stained orange and
 brown by the mats that grow in them spreading down the mound, and lodgepole pines round about. Its outline after the
-real geyser's and its cone's, its sizes made up to read at map scale. The plume is solid, as the map draws a model.
+real geyser's and its cone's, its sizes made up to read at map scale. Its vent is the model's middle, VENT metres up:
+the map lays the column of steam rising from it, so it isn't modelled. The pines, which reach furthest, are moved
+together so the model's box is centred on the vent, as the build centres every model on its box.
 Blender z up; south faces -y (the export's +z, the front). Args after --: OUT.glb"""
 import bpy, sys, math, os
 import numpy as np
@@ -12,9 +14,9 @@ mats = [texture('sinter', (0.84, 0.83, 0.79), 0.05, 1), texture('sinter_grey', (
         texture('mat_orange', (0.80, 0.48, 0.20), 0.10, 3), texture('mat_brown', (0.48, 0.32, 0.20), 0.10, 4),
         texture('pool', (0.25, 0.62, 0.72), 0.05, 5), texture('vent', (0.30, 0.30, 0.29), 0.06, 6),
         texture('meadow', (0.50, 0.53, 0.36), 0.08, 7)]  # the mound's grassy foot
-steam = [texture('water', (0.86, 0.90, 0.93), 0.03, 11), texture('steam', (0.95, 0.96, 0.97), 0.02, 12)]
 trunk = mat('pine_trunk', (0.30, 0.22, 0.15), 0.9); pine = texture('pine', (0.15, 0.27, 0.15), 0.12, 13)
 PX, PY = 4.0, 8.0  # the hot pool
+VENT = 4.7  # the vent's height, at the middle of its cone's mouth
 
 
 def channels(x, y):
@@ -43,16 +45,21 @@ def paint(x, y, z, slope):
 
 
 surface('old_faithful', height, paint, mats, n=110, uv=10.0)
-# the column: water low down, steam above it, puffs widening as it rises and leaning a little with the wind
-for i in range(11):
-    t = i / 10
-    puff(f'plume{i}', (1.6 * t ** 2, 0.6 * math.sin(i * 2.1) * t, 5.0 + 46.0 * t ** 1.1), 1.6 + 6.0 * t ** 1.3,
-         steam[0 if t < 0.35 else 1], 200 + i, lump=0.18 + 0.1 * t, squash=1.2 - 0.3 * t)
 # lodgepole pines round about, beyond the mound
 rng = np.random.default_rng(1870)
 for i in range(14):
     a = 2 * math.pi * i / 14 + 0.3 * rng.random(); r = 38.0 + 7.0 * rng.random()
     x, y = r * math.cos(a), r * math.sin(a)
     conifer(f'pine{i}', x, y, 9.0 + 4.0 * rng.random(), trunk, pine, z=0.0)
+# the pines moved together so the box round them, which is the model's, is centred on the vent
+pines = [o for o in bpy.context.scene.objects if o.type == 'MESH' and o.name.startswith('pine')]
+box = np.array([v.co[:2] for o in pines for v in o.data.vertices])
+shift = -(box.min(0) + box.max(0)) / 2
+for o in pines:
+    for v in o.data.vertices:
+        v.co.x += shift[0]; v.co.y += shift[1]
+every = np.array([v.co[:2] for o in bpy.context.scene.objects if o.type == 'MESH' for v in o.data.vertices])
+assert np.abs(every.min(0) + every.max(0)).max() < 1e-4, 'the mound reaches past the pines'
+assert abs(height(np.array(0.0), np.array(0.0)) - VENT) < 0.05, 'VENT is not the vent\'s height'
 join_all('old_faithful')
 export(out)

@@ -853,9 +853,9 @@
         "url": "https://creativecommons.org/publicdomain/zero/1.0/"
       },
       "note": "Made in Blender 4.5 from a script, tools/made/old_faithful.py, which builds this file exactly; not made with AI.",
-      "made": "built in Blender by tools/made/old_faithful.py: the geyser erupting, its column of water and steam (solid) rising from the vent on its low mound of sinter, a hot pool beside it, runoff channels stained orange and brown, and lodgepole pines round about",
+      "made": "built in Blender by tools/made/old_faithful.py: the geyser's low mound of sinter, its vent at the middle (the map lays its column of steam rising from it), a hot pool beside it, runoff channels stained orange and brown, and lodgepole pines round about",
       "file": "tools/made/old_faithful.py's output",
-      "sha256": "49a200cc8d50155a706cc4d9cd955d867dd9a3ffaed6a8ad5957941eed451dde",
+      "sha256": "6fe201d04a0db687e010fa369930bdbf76070805979bf77725a62240a78aab32",
       "ai": false
     },
     "made-uluru": {
@@ -28972,7 +28972,7 @@
       },
       "stage": {
         "measure": "height",
-        "size": 58.82,
+        "size": 12.172,
         "turn": 0
       },
       "budget": 6000,
